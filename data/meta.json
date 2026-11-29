@@ -12,62 +12,41 @@
    2711
   ],
   "495657895:h": [
-   "ab624c3d96aa",
-   "6c5f2af5ceec",
-   "be2bd29882a8",
-   "5881b2f00cd9",
-   "e4f553626340",
-   "76acbbac7317",
-   "00307bf89bcc",
-   "ae2a8b6cb199"
+   "8d103b46824d",
+   "a840051d9a89",
+   "e07a0744b772",
+   "846011651727",
+   "ecec7629041b",
+   "9b5670f9720c",
+   "5757d12078d1",
+   "b31797a7c7c3"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-11-28T21:53:35+00:00",
+ "cycle_started_at": "2026-11-29T03:17:07+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-11-28T21:53:35+00:00",
+ "last_cycle_done_at": "2026-11-29T03:17:07+00:00",
  "last_cycle_report": "2026-07-26",
  "last_obs_report": "2026-07-25",
  "last_run": {
-  "failed": 0,
+  "failed": 4,
   "legs": 720,
   "legs_new": 0,
-  "legs_ok": 607,
+  "legs_ok": 554,
   "naver_new": 0,
-  "rt_asked": 72,
-  "rt_cheaper": 44,
-  "rt_ok": 63,
-  "rt_pool": 348
+  "rt_asked": 71,
+  "rt_cheaper": 21,
+  "rt_ok": 32,
+  "rt_pool": 312
  },
  "naver_cursor": 63,
  "naver_day": "2026-11-29",
- "naver_dstat": {
-  "ret": [
-   5,
-   1533,
-   5
-  ],
-  "ret·왕복형": [
-   5,
-   1533,
-   0
-  ],
-  "세션1": [
-   5,
-   500,
-   5
-  ]
- },
+ "naver_dstat": {},
  "naver_last_run": "2026-11-29",
  "naver_remain": 0,
  "naver_runs": 1,
  "naver_total": 51,
  "recent_runs": [
-  {
-   "at": "2026-11-25T20:24:37+00:00",
-   "attempted": 860,
-   "failed": 1
-  },
   {
    "at": "2026-11-26T03:24:46+00:00",
    "attempted": 860,
@@ -112,21 +91,26 @@
    "at": "2026-11-28T22:02:47+00:00",
    "attempted": 720,
    "failed": 0
+  },
+  {
+   "at": "2026-11-29T03:32:09+00:00",
+   "attempted": 720,
+   "failed": 4
   }
  ],
  "rt_shape": {
-  "legs1": 317,
+  "legs1": 147,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 44,
-  "gain_sum": 11091329,
-  "ok": 63,
-  "targets": 72
+  "cheaper": 21,
+  "gain_sum": 5911977,
+  "ok": 32,
+  "targets": 71
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
  "startup_sent": true,
- "tg_offset": 74160423
+ "tg_offset": 74160431
 }
