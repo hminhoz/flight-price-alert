@@ -12,32 +12,32 @@
    2711
   ],
   "495657895:h": [
-   "8d103b46824d",
-   "a840051d9a89",
-   "e07a0744b772",
-   "846011651727",
-   "ecec7629041b",
-   "9b5670f9720c",
-   "5757d12078d1",
-   "b31797a7c7c3"
+   "6da2da2f5094",
+   "ab7e71c5ef73",
+   "ccfe5c83d215",
+   "a007bf0f967e",
+   "474a16d28b66",
+   "dbe117223a44",
+   "2e379024c49a",
+   "400d2c39e583"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-11-29T03:17:07+00:00",
+ "cycle_started_at": "2026-11-29T12:38:37+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-11-29T03:17:07+00:00",
+ "last_cycle_done_at": "2026-11-29T12:38:37+00:00",
  "last_cycle_report": "2026-07-26",
  "last_obs_report": "2026-07-25",
  "last_run": {
-  "failed": 4,
+  "failed": 19,
   "legs": 720,
   "legs_new": 0,
-  "legs_ok": 554,
+  "legs_ok": 535,
   "naver_new": 0,
-  "rt_asked": 71,
-  "rt_cheaper": 21,
-  "rt_ok": 32,
-  "rt_pool": 312
+  "rt_asked": 118,
+  "rt_cheaper": 4,
+  "rt_ok": 7,
+  "rt_pool": 295
  },
  "naver_cursor": 63,
  "naver_day": "2026-11-29",
@@ -47,11 +47,6 @@
  "naver_runs": 1,
  "naver_total": 51,
  "recent_runs": [
-  {
-   "at": "2026-11-26T03:24:46+00:00",
-   "attempted": 860,
-   "failed": 3
-  },
   {
    "at": "2026-11-26T13:26:22+00:00",
    "attempted": 860,
@@ -96,18 +91,23 @@
    "at": "2026-11-29T03:32:09+00:00",
    "attempted": 720,
    "failed": 4
+  },
+  {
+   "at": "2026-11-29T12:54:53+00:00",
+   "attempted": 720,
+   "failed": 19
   }
  ],
  "rt_shape": {
-  "legs1": 147,
+  "legs1": 43,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 21,
-  "gain_sum": 5911977,
-  "ok": 32,
-  "targets": 71
+  "cheaper": 4,
+  "gain_sum": 740350,
+  "ok": 7,
+  "targets": 118
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
