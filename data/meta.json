@@ -12,46 +12,41 @@
    2711
   ],
   "495657895:h": [
-   "6da2da2f5094",
-   "ab7e71c5ef73",
-   "ccfe5c83d215",
-   "a007bf0f967e",
-   "474a16d28b66",
-   "dbe117223a44",
-   "2e379024c49a",
-   "400d2c39e583"
+   "6380ecd82483",
+   "a00c3669d597",
+   "4291653ca39d",
+   "eb8aa55c3cb1",
+   "88e9af36a6de",
+   "f303eeeb970d",
+   "b8047505719f",
+   "e4cdb117fd12"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-11-29T12:38:37+00:00",
+ "cycle_started_at": "2026-11-29T20:56:26+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-11-29T12:38:37+00:00",
+ "last_cycle_done_at": "2026-11-29T20:56:26+00:00",
  "last_cycle_report": "2026-07-26",
  "last_obs_report": "2026-07-25",
  "last_run": {
-  "failed": 19,
+  "failed": 1,
   "legs": 720,
   "legs_new": 0,
-  "legs_ok": 535,
+  "legs_ok": 607,
   "naver_new": 0,
-  "rt_asked": 118,
-  "rt_cheaper": 4,
-  "rt_ok": 7,
-  "rt_pool": 295
+  "rt_asked": 143,
+  "rt_cheaper": 44,
+  "rt_ok": 72,
+  "rt_pool": 341
  },
  "naver_cursor": 63,
- "naver_day": "2026-11-29",
+ "naver_day": "2026-11-30",
  "naver_dstat": {},
- "naver_last_run": "2026-11-29",
+ "naver_last_run": "2026-11-30",
  "naver_remain": 0,
- "naver_runs": 1,
- "naver_total": 51,
+ "naver_runs": 0,
+ "naver_total": 50,
  "recent_runs": [
-  {
-   "at": "2026-11-26T13:26:22+00:00",
-   "attempted": 860,
-   "failed": 6
-  },
   {
    "at": "2026-11-26T22:49:11+00:00",
    "attempted": 820,
@@ -96,18 +91,23 @@
    "at": "2026-11-29T12:54:53+00:00",
    "attempted": 720,
    "failed": 19
+  },
+  {
+   "at": "2026-11-29T21:06:22+00:00",
+   "attempted": 720,
+   "failed": 1
   }
  ],
  "rt_shape": {
-  "legs1": 43,
+  "legs1": 392,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 4,
-  "gain_sum": 740350,
-  "ok": 7,
-  "targets": 118
+  "cheaper": 44,
+  "gain_sum": 12972236,
+  "ok": 72,
+  "targets": 143
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
