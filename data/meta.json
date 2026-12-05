@@ -13,63 +13,42 @@
    2806
   ],
   "495657895:h": [
-   "29837947c802",
-   "da78afd7e272",
-   "2c0e298eaa25",
-   "98f50eeb8e2c",
-   "6b90bb9b8be8",
-   "140e650cf56c",
-   "30ae7ecb62d2",
-   "0fc52226f763",
-   "745330ed4a4a"
+   "a4b4f332c789",
+   "10122b0bf7d9",
+   "b967fc494649",
+   "a29e859d7b27",
+   "29bdaee3bfc6",
+   "1807c66218e4",
+   "c1efa8c64969",
+   "72d3c9238cd4",
+   "254bf774d3a9"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-05T11:13:37+00:00",
+ "cycle_started_at": "2026-12-05T19:30:39+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-05T11:13:37+00:00",
+ "last_cycle_done_at": "2026-12-05T19:30:39+00:00",
  "last_cycle_report": "2026-07-26",
  "last_obs_report": "2026-07-25",
  "last_run": {
-  "failed": 14,
-  "legs": 600,
+  "failed": 1,
+  "legs": 540,
   "legs_new": 0,
-  "legs_ok": 439,
+  "legs_ok": 449,
   "naver_new": 0,
-  "rt_asked": 29,
-  "rt_cheaper": 21,
-  "rt_ok": 21,
-  "rt_pool": 256
+  "rt_asked": 20,
+  "rt_cheaper": 8,
+  "rt_ok": 9,
+  "rt_pool": 289
  },
  "naver_cursor": 63,
- "naver_day": "2026-12-05",
- "naver_dstat": {
-  "ret": [
-   3,
-   926,
-   3
-  ],
-  "ret·왕복형": [
-   3,
-   926,
-   0
-  ],
-  "세션1": [
-   3,
-   300,
-   3
-  ]
- },
- "naver_last_run": "2026-12-05",
+ "naver_day": "2026-12-06",
+ "naver_dstat": {},
+ "naver_last_run": "2026-12-06",
  "naver_remain": 0,
- "naver_runs": 2,
- "naver_total": 42,
+ "naver_runs": 0,
+ "naver_total": 40,
  "recent_runs": [
-  {
-   "at": "2026-11-30T03:07:16+00:00",
-   "attempted": 720,
-   "failed": 1
-  },
   {
    "at": "2026-11-30T14:49:52+00:00",
    "attempted": 720,
@@ -114,18 +93,23 @@
    "at": "2026-12-05T11:26:30+00:00",
    "attempted": 600,
    "failed": 14
+  },
+  {
+   "at": "2026-12-05T19:39:08+00:00",
+   "attempted": 540,
+   "failed": 1
   }
  ],
  "rt_shape": {
-  "legs1": 65,
+  "legs1": 27,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 21,
-  "gain_sum": 7829871,
-  "ok": 21,
-  "targets": 29
+  "cheaper": 8,
+  "gain_sum": 4735042,
+  "ok": 9,
+  "targets": 20
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
