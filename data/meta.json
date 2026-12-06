@@ -2,46 +2,51 @@
  "baseline_metric": "pay-v2",
  "board_ids": {
   "495657895": [
-   2837,
-   2838,
-   2839
+   2844,
+   2845,
+   2846,
+   2847,
+   2848,
+   2849,
+   2850,
+   2851
   ],
   "495657895:h": [
-   "f30ebb3e9ba4",
-   "305176202e11",
-   "f5fa036d69cc"
+   "ea4c5f758845",
+   "a326675039aa",
+   "0c23e38bf499",
+   "5bfbd5e6394c",
+   "4549de3af717",
+   "aae378c08039",
+   "90bf2552840a",
+   "fc4de26a62eb"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-06T09:29:01+00:00",
+ "cycle_started_at": "2026-12-06T18:16:32+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-06T09:29:01+00:00",
+ "last_cycle_done_at": "2026-12-06T18:16:32+00:00",
  "last_cycle_report": "2026-07-26",
  "last_obs_report": "2026-07-25",
  "last_run": {
-  "failed": 33,
+  "failed": 2,
   "legs": 540,
   "legs_new": 0,
-  "legs_ok": 64,
+  "legs_ok": 457,
   "naver_new": 0,
-  "rt_asked": 1,
-  "rt_cheaper": 0,
-  "rt_ok": 0,
-  "rt_pool": 22
+  "rt_asked": 114,
+  "rt_cheaper": 69,
+  "rt_ok": 107,
+  "rt_pool": 293
  },
  "naver_cursor": 63,
- "naver_day": "2026-12-06",
+ "naver_day": "2026-12-07",
  "naver_dstat": {},
- "naver_last_run": "2026-12-06",
+ "naver_last_run": "2026-12-07",
  "naver_remain": 0,
- "naver_runs": 1,
- "naver_total": 40,
+ "naver_runs": 0,
+ "naver_total": 39,
  "recent_runs": [
-  {
-   "at": "2026-12-02T00:33:19+00:00",
-   "attempted": 720,
-   "failed": 0
-  },
   {
    "at": "2026-12-02T22:13:22+00:00",
    "attempted": 680,
@@ -86,21 +91,26 @@
    "at": "2026-12-06T09:49:19+00:00",
    "attempted": 540,
    "failed": 33
+  },
+  {
+   "at": "2026-12-06T18:24:08+00:00",
+   "attempted": 540,
+   "failed": 2
   }
  ],
  "rt_shape": {
-  "legs1": 0,
+  "legs1": 538,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 0,
-  "gain_sum": 0,
-  "ok": 0,
-  "targets": 1
+  "cheaper": 69,
+  "gain_sum": 22386556,
+  "ok": 107,
+  "targets": 114
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
  "startup_sent": true,
- "tg_offset": 74160483
+ "tg_offset": 74160486
 }
