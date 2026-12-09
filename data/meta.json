@@ -2,86 +2,69 @@
  "baseline_metric": "pay-v2",
  "board_ids": {
   "495657895": [
-   2880,
-   2881,
-   2882,
-   2883,
-   2884,
-   2885,
-   2886,
-   2887,
-   2888,
-   2889
+   2900,
+   2901,
+   2902,
+   2903,
+   2904,
+   2905,
+   2906,
+   2907,
+   2908
   ],
   "495657895:h": [
-   "7b538a9d9fbe",
-   "b703eceb90be",
-   "676379d0e60a",
-   "94e1e98b03dd",
-   "d48d8ea44ce9",
-   "c2b6e0cfa046",
-   "c1ece5ae3206",
-   "77afdb878d67",
-   "84dde9168933",
-   "6ee73fa1264a"
+   "4fa634353654",
+   "32e523826dea",
+   "ec352dc2ee0d",
+   "98f6e3c98f48",
+   "941ec6f69bec",
+   "acff4bc38089",
+   "a769ad88d281",
+   "896c2d5a847e",
+   "863cb7a4b3f4"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-08T20:53:12+00:00",
+ "cycle_started_at": "2026-12-09T06:10:34+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-08T20:53:12+00:00",
+ "last_cycle_done_at": "2026-12-09T06:10:34+00:00",
  "last_cycle_report": "2026-07-26",
  "last_obs_report": "2026-07-25",
  "last_run": {
-  "failed": 2,
+  "failed": 9,
   "legs": 540,
   "legs_new": 0,
-  "legs_ok": 445,
+  "legs_ok": 421,
   "naver_new": 0,
-  "rt_asked": 130,
-  "rt_cheaper": 42,
-  "rt_ok": 75,
-  "rt_pool": 271
+  "rt_asked": 68,
+  "rt_cheaper": 23,
+  "rt_ok": 44,
+  "rt_pool": 254
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-09",
  "naver_dstat": {
-  "out": [
-   1,
-   318,
-   1
-  ],
-  "out·왕복형": [
-   1,
-   318,
-   0
-  ],
   "ret": [
-   3,
-   848,
-   3
+   5,
+   1441,
+   5
   ],
   "ret·왕복형": [
-   3,
-   848,
+   5,
+   1441,
    0
   ],
   "세션1": [
-   4,
-   400,
-   4
+   5,
+   500,
+   5
   ]
  },
  "naver_last_run": "2026-12-09",
  "naver_remain": 0,
- "naver_runs": 1,
+ "naver_runs": 2,
  "naver_total": 37,
  "recent_runs": [
-  {
-   "at": "2026-12-05T11:26:30+00:00",
-   "attempted": 600,
-   "failed": 14
-  },
   {
    "at": "2026-12-05T19:39:08+00:00",
    "attempted": 540,
@@ -126,21 +109,26 @@
    "at": "2026-12-08T21:00:33+00:00",
    "attempted": 540,
    "failed": 2
+  },
+  {
+   "at": "2026-12-09T06:20:12+00:00",
+   "attempted": 540,
+   "failed": 9
   }
  ],
  "rt_shape": {
-  "legs1": 336,
+  "legs1": 199,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 42,
-  "gain_sum": 11257302,
-  "ok": 75,
-  "targets": 130
+  "cheaper": 23,
+  "gain_sum": 4867507,
+  "ok": 44,
+  "targets": 68
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
  "startup_sent": true,
- "tg_offset": 74160503
+ "tg_offset": 74160513
 }
