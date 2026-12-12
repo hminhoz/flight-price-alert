@@ -12,20 +12,20 @@
    2966
   ],
   "495657895:h": [
-   "6f0ea39a91dc",
-   "b1b1262d8933",
-   "fc3e4ab689e5",
-   "05e9fd875c6e",
-   "6cebf93fc696",
-   "d66c68868ffd",
-   "d2ca492f8022",
-   "5dc43034d0ad"
+   "7d54df6473b0",
+   "c0a75cf249b1",
+   "339008730d3d",
+   "fc31fe4a2513",
+   "e2f93a1d5907",
+   "b8ea221205ad",
+   "176f699d512f",
+   "b4e887d394d7"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-11T22:26:08+00:00",
+ "cycle_started_at": "2026-12-12T11:59:17+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-11T22:26:08+00:00",
+ "last_cycle_done_at": "2026-12-12T11:59:17+00:00",
  "last_cycle_report": "2026-07-26",
  "last_obs_report": "2026-07-25",
  "last_run": {
@@ -34,60 +34,35 @@
   "legs_new": 0,
   "legs_ok": 306,
   "naver_new": 0,
-  "rt_asked": 88,
-  "rt_cheaper": 32,
-  "rt_ok": 43,
-  "rt_pool": 215
+  "rt_asked": 120,
+  "rt_cheaper": 52,
+  "rt_ok": 76,
+  "rt_pool": 213
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-12",
  "naver_dstat": {
-  "out": [
-   1,
-   147,
-   1
-  ],
-  "out·왕복형": [
-   1,
-   147,
-   0
-  ],
   "ret": [
-   15,
-   3690,
-   12
+   8,
+   2049,
+   7
   ],
   "ret·왕복형": [
-   15,
-   3690,
-   0
-  ],
-  "ret·왕복형(재시도)": [
-   1,
-   0,
+   8,
+   2049,
    0
   ],
   "세션1": [
-   12,
-   1100,
-   11
-  ],
-  "세션2": [
-   4,
-   400,
-   4
+   8,
+   800,
+   8
   ]
  },
  "naver_last_run": "2026-12-12",
  "naver_remain": 0,
- "naver_runs": 1,
+ "naver_runs": 2,
  "naver_total": 31,
  "recent_runs": [
-  {
-   "at": "2026-12-07T00:48:54+00:00",
-   "attempted": 540,
-   "failed": 2
-  },
   {
    "at": "2026-12-07T09:08:33+00:00",
    "attempted": 540,
@@ -132,21 +107,26 @@
    "at": "2026-12-11T22:36:16+00:00",
    "attempted": 420,
    "failed": 52
+  },
+  {
+   "at": "2026-12-12T12:08:40+00:00",
+   "attempted": 420,
+   "failed": 52
   }
  ],
  "rt_shape": {
-  "legs1": 195,
+  "legs1": 326,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 32,
-  "gain_sum": 12382993,
-  "ok": 43,
-  "targets": 88
+  "cheaper": 52,
+  "gain_sum": 18772494,
+  "ok": 76,
+  "targets": 120
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
  "startup_sent": true,
- "tg_offset": 74160541
+ "tg_offset": 74160549
 }
