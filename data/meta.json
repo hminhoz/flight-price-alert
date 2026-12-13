@@ -12,62 +12,57 @@
    2966
   ],
   "495657895:h": [
-   "7d54df6473b0",
-   "c0a75cf249b1",
-   "339008730d3d",
-   "fc31fe4a2513",
-   "e2f93a1d5907",
-   "b8ea221205ad",
-   "176f699d512f",
-   "b4e887d394d7"
+   "729dfa509536",
+   "8bccf50c2355",
+   "01ad0f79b409",
+   "ad51f0f742ed",
+   "c1b6a115eae7",
+   "bd9d1b158ab4",
+   "86b3a1e2bf79",
+   "f5d8c4f3e83c"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-12T11:59:17+00:00",
+ "cycle_started_at": "2026-12-13T04:55:02+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-12T11:59:17+00:00",
+ "last_cycle_done_at": "2026-12-13T04:55:02+00:00",
  "last_cycle_report": "2026-07-26",
  "last_obs_report": "2026-07-25",
  "last_run": {
-  "failed": 52,
-  "legs": 420,
+  "failed": 32,
+  "legs": 360,
   "legs_new": 0,
-  "legs_ok": 306,
+  "legs_ok": 275,
   "naver_new": 0,
-  "rt_asked": 120,
-  "rt_cheaper": 52,
-  "rt_ok": 76,
-  "rt_pool": 213
+  "rt_asked": 102,
+  "rt_cheaper": 19,
+  "rt_ok": 28,
+  "rt_pool": 201
  },
  "naver_cursor": 63,
- "naver_day": "2026-12-12",
+ "naver_day": "2026-12-13",
  "naver_dstat": {
   "ret": [
-   8,
-   2049,
-   7
+   1,
+   53,
+   0
   ],
   "ret·왕복형": [
-   8,
-   2049,
+   1,
+   53,
    0
   ],
   "세션1": [
-   8,
-   800,
-   8
+   1,
+   100,
+   1
   ]
  },
- "naver_last_run": "2026-12-12",
+ "naver_last_run": "2026-12-13",
  "naver_remain": 0,
- "naver_runs": 2,
- "naver_total": 31,
+ "naver_runs": 1,
+ "naver_total": 29,
  "recent_runs": [
-  {
-   "at": "2026-12-07T09:08:33+00:00",
-   "attempted": 540,
-   "failed": 3
-  },
   {
    "at": "2026-12-07T23:27:40+00:00",
    "attempted": 540,
@@ -112,18 +107,23 @@
    "at": "2026-12-12T12:08:40+00:00",
    "attempted": 420,
    "failed": 52
+  },
+  {
+   "at": "2026-12-13T05:02:48+00:00",
+   "attempted": 360,
+   "failed": 32
   }
  ],
  "rt_shape": {
-  "legs1": 326,
+  "legs1": 128,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 52,
-  "gain_sum": 18772494,
-  "ok": 76,
-  "targets": 120
+  "cheaper": 19,
+  "gain_sum": 5204659,
+  "ok": 28,
+  "targets": 102
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
