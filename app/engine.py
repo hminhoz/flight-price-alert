@@ -487,6 +487,10 @@ def run_status(cfg: Settings, state, combos: list[Combo]) -> str:
         parts.append(frac("왕복", known, r["rt_pool"], got))
     # 실패는 **0이어도 적는다.** 0을 봐야 정상임이 확인된다.
     parts.append(f"실패 {r.get('failed', 0):,}")
+    # 차단은 실패의 한 종류지만 대처가 다르다(코드 문제가 아님) — 따로 보인다 (v2.64)
+    if r.get("blocked"):
+        parts.append(f"구글 차단 {r['blocked']:,}"
+                     + (f"·중단 {r['skipped']:,}" if r.get("skipped") else ""))
     line = "🔎 " + " · ".join(parts)
     # 빈 구간은 **있을 때만** 둘째 줄로 (v2.62). 노선·방향별로 달을 모은다.
     try:
@@ -805,6 +809,15 @@ def failure_alert_needed(cfg: Settings, state: State) -> str | None:
             return None
     state.meta["last_failure_alert"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     rate = runs[-1]["failed"] / runs[-1]["attempted"] * 100
+    # 원인을 메시지에 바로 싣는다 (v2.64). 예전 문구는 "로그를 확인하라"였는데
+    # 로그는 밖에서 볼 수 없어 원인을 몰랐다.
+    kinds = ((state.meta.get("last_errors") or {}).get("kinds") or {})
+    why = " · ".join(f"{k} {n}" for k, n in list(kinds.items())[:3])
+    lr = state.meta.get("last_run") or {}
+    if lr.get("blocked"):
+        hint = ("구글이 실행 서버를 막고 있습니다(코드 문제 아님). 연속 차단 시 검색을 멈추고 "
+                "직전 가격을 유지합니다. 보통 며칠 안에 풀립니다.")
+    else:
+        hint = "구글 응답 형식이 바뀌었을 수 있습니다. 코드 점검이 필요합니다."
     return (f"⚠️ 가격 조회가 계속 실패하고 있어요 (최근 실패율 {rate:.0f}%).\n"
-            f"fast-flights 라이브러리 파손 또는 일시 차단 가능성이 있습니다. "
-            f"GitHub Actions 로그를 확인해주세요.")
+            + (f"원인: {why}\n" if why else "") + hint)

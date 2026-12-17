@@ -14,8 +14,9 @@ import os
 import sys
 
 from app import engine, notify
-from app.search import (NoFlightData, SearchError, polite_delay, search_leg,
-                        search_roundtrip, pop_rejected)
+from app.search import (Blocked, NoFlightData, SearchError, error_kinds,
+                        polite_delay, pop_rejected, search_leg,
+                        search_roundtrip)
 from app.settings import load
 from app.state import State
 
@@ -155,10 +156,16 @@ def main() -> int:
     from collections import defaultdict
     stats: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0])  # [가격확보, 조건불일치, 실패, 데이터없음]
     last_errors: dict[str, str] = {}
-    attempted = failed = 0
+    attempted = failed = blocked = skipped = 0
+    # **차단 감지 시 멈춘다** (v2.64). 연속 N건 차단이면 남은 다리는 검색하지
+    # 않는다 — 두드릴수록 차단이 길어지고, 실행 시간만 늘어 다음 예약 실행까지
+    # 밀린다. 안 찾은 다리는 직전 가격을 그대로 쓴다(신선도 기한 안에서).
+    brk = {"streak": 0, "stop": False}
 
     def work(leg):
         """네트워크 작업만 담당. 상태 기록은 메인 스레드에서 한다."""
+        if brk["stop"]:
+            return leg, None, "skip"
         polite_delay(cfg.request_delay_sec)
         preferred = cfg.window_for(leg.route.key, leg.direction)
         widened = cfg.fallback_window_for(leg.route.key, leg.direction)
@@ -176,7 +183,22 @@ def main() -> int:
             return leg, None, e
 
     def absorb(leg, res, err):
-        nonlocal failed
+        nonlocal failed, blocked, skipped
+        if err == "skip":
+            skipped += 1
+            return
+        if isinstance(err, Blocked):
+            blocked += 1
+            failed += 1
+            stats[leg.route.key][2] += 1
+            last_errors[leg.route.key] = f"차단: {err.why}"[:140]
+            brk["streak"] += 1
+            if brk["streak"] >= cfg.block_stop_after and not brk["stop"]:
+                brk["stop"] = True
+                log.warning("구글 차단 %d건 연속 → 남은 검색 중단 (직전 가격 유지)",
+                            brk["streak"])
+            return
+        brk["streak"] = 0
         if err is None:
             if res:
                 state.record_leg(leg.key, price=res.price, airline=res.airline,
@@ -213,13 +235,20 @@ def main() -> int:
             attempted += 1
             absorb(*work(leg))
 
+    attempted -= skipped          # 중단으로 건너뛴 다리는 시도가 아니다
     state.record_run_stats(attempted=attempted, failed=failed)
     # `legs_new`(처음 보는 노선·날짜)는 감시 대상 날짜가 고정이라 초기 이후
     # 영원히 0이었다 → 폐기. 대신 **가격을 실제로 확보한 건수**를 센다 (v2.36).
     state.meta.setdefault("last_run", {}).update({
         "legs": attempted, "legs_ok": sum(v[0] for v in stats.values()),
-        "failed": failed,
+        "failed": failed, "blocked": blocked, "skipped": skipped,
     })
+    # 실패 원인을 **데이터에 남긴다** (v2.64). Actions 로그는 밖에서 볼 수 없어
+    # 12월 실패 때 원인을 데이터로 짐작할 수밖에 없었다.
+    state.meta["last_errors"] = {
+        "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "kinds": error_kinds(), "by_route": dict(sorted(last_errors.items())),
+    }
     log.info("검색 완료: %d 시도 → 가격확보 %d / 조건불일치 %d / 실패 %d / 데이터없음 %d",
              attempted, sum(v[0] for v in stats.values()), sum(v[1] for v in stats.values()),
              failed, sum(v[3] for v in stats.values()))
@@ -416,6 +445,9 @@ def main() -> int:
         60개 중 한참 뒤였지만 구글 왕복으로는 18만이었다 (v2.09).
         """
         if not (cs and cfg.verify_roundtrip) or dry_skip_network():
+            return 0
+        if brk["stop"]:
+            log.info("편도 검색이 차단으로 중단돼 왕복 확인도 건너뜀")
             return 0
         if naver_probe or tfs_probe or brief or digest:
             return 0        # 보기·탐침 모드엔 왕복 확인이 필요 없다 — 10분 낭비 (v2.59)

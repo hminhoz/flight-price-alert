@@ -167,9 +167,12 @@ def search_leg(
             if attempt >= 1:
                 return None
             time.sleep(1.0 + random.uniform(0, 1.0))
+        except Blocked:
+            raise                # 차단은 재시도하지 않는다 — 두드릴수록 길어진다 (v2.64)
         except _soft:
             soft_fails += 1
             if soft_fails >= 2:
+                note_error("응답에 항공편 없음")
                 raise NoFlightData(f"{origin}-{dest} {date}")
             time.sleep(2 + random.uniform(0, 2))
         except Exception as e:  # noqa: BLE001 - 비공식 라이브러리, 광범위 방어
@@ -179,6 +182,7 @@ def search_leg(
                         origin, dest, date, attempt + 1, retries, e)
             time.sleep(wait)
     if last_err is not None:
+        note_error(f"오류 {type(last_err).__name__}")
         raise SearchError(f"{origin}-{dest} {date}: {last_err}") from last_err
     if soft_fails:
         raise NoFlightData(f"{origin}-{dest} {date}")
@@ -202,6 +206,63 @@ def _do_fetch(origin, dest, date, adults, currency, max_stops, korea_market=Fals
     return _run_query(q, korea_market)
 
 
+class Blocked(RuntimeError):
+    """구글이 결과 대신 차단·확인 페이지를 줬다 (v2.64).
+
+    12월 중순부터 실행마다 편도 검색의 70~100%가 실패했다. 실행에 따라 0%도
+    되고 60%도 되는 걸 보면(같은 코드·같은 날짜) 실행 서버 IP 단위로 막히는 것.
+    예전엔 응답 상태를 보지 않고 본문을 파서에 넣어, 차단 페이지가 '파싱 오류'로
+    둔갑해 다리마다 3번씩 재시도하며 차단을 더 깊게 만들었다.
+    """
+
+    def __init__(self, why: str):
+        super().__init__(why)
+        self.why = why
+
+
+_err_kinds: Counter = Counter()
+_err_lock = threading.Lock()
+
+
+def note_error(kind: str) -> None:
+    with _err_lock:
+        _err_kinds[kind] += 1
+
+
+def error_kinds() -> dict:
+    """이번 실행의 실패 종류별 건수. data/meta.json에 남긴다 — Actions 로그는
+    밖에서 못 보니 데이터에 있어야 원인을 안다 (v2.64)."""
+    with _err_lock:
+        return dict(_err_kinds.most_common())
+
+
+_BLOCK_MARKS = ("unusual traffic", "/sorry/", "detected unusual", "captcha",
+                "비정상적인 트래픽", "consent.google")
+
+
+def _get(params: dict) -> str:
+    """구글 항공권 페이지 1회 요청. **상태·차단 여부를 확인한 뒤** 본문을 준다."""
+    from primp import Client
+    client = Client(impersonate="chrome_145", impersonate_os="macos",
+                    referer=True, cookie_store=True)
+    res = client.get("https://www.google.com/travel/flights", params=params)
+    code = getattr(res, "status_code", 200) or 200
+    url = str(getattr(res, "url", "") or "")
+    if code == 429 or code == 403 or "/sorry/" in url:
+        note_error(f"차단 HTTP {code}")
+        raise Blocked(f"HTTP {code} {url[:80]}")
+    if code >= 500:
+        note_error(f"구글 HTTP {code}")
+        raise RuntimeError(f"HTTP {code}")
+    html = res.text
+    head = html[:20000].lower()
+    if "consent.google" in url or any(m in head for m in _BLOCK_MARKS):
+        if "ds:1" not in html:          # 정상 결과 페이지엔 데이터 블록이 있다
+            note_error("차단 확인페이지")
+            raise Blocked(f"확인 페이지 ({url[:60]})")
+    return html
+
+
 def _run_query(q, korea_market=False):
     """쿼리 1건 실행. 기본 파서가 죽으면 관대 파서로 한 번 더 시도한다.
 
@@ -213,17 +274,12 @@ def _run_query(q, korea_market=False):
     app/gparse.py 가 가격·시각만 다시 뽑는다. 구글이 진짜 오류를 준
     경우에는 관대 파서도 None을 주므로 기존 재시도 흐름이 그대로 살아 있다.
     """
-    if not korea_market:
-        from fast_flights import fetch_flights_html
-        html = fetch_flights_html(q)
-    else:
-        from primp import Client
-        client = Client(impersonate="chrome_145", impersonate_os="macos",
-                        referer=True, cookie_store=True)
-        params = {**q.params(), "gl": "KR"}
-        html = client.get("https://www.google.com/travel/flights",
-                          params=params).text
-    return _parse_both(html)
+    # 요청은 직접 한다 (v2.64). 라이브러리의 fetch_flights_html은 같은 primp
+    # 호출이지만 상태 코드를 버려 차단을 알아챌 수 없었다.
+    params = dict(q.params())
+    if korea_market:
+        params["gl"] = "KR"
+    return _parse_both(_get(params))
 
 
 def fetch_by_tfs(tfs: str, currency: str = "KRW", korea: bool = True):
@@ -232,15 +288,10 @@ def fetch_by_tfs(tfs: str, currency: str = "KRW", korea: bool = True):
     시간 필터 필드는 fast_flights 스키마에 없어 tfs를 손으로 만든다.
     응답 파싱은 기존 경로를 그대로 쓴다 (app/tfs.py 참고).
     """
-    from primp import Client
-    client = Client(impersonate="chrome_145", impersonate_os="macos",
-                    referer=True, cookie_store=True)
     params = {"tfs": tfs, "curr": currency, "hl": "ko"}
     if korea:
         params["gl"] = "KR"
-    html = client.get("https://www.google.com/travel/flights",
-                      params=params).text
-    return _parse_both(html)
+    return _parse_both(_get(params))
 
 
 def _parse_both(html):
@@ -362,6 +413,8 @@ def search_roundtrip(
             results = _do_fetch_rt(origin, dest, dep_date, ret_date,
                                    adults, currency, stops, korea_market,
                                    out_window=out_window, ret_window=ret_window)
+        except Blocked:
+            return None          # 차단이면 시장을 바꿔도 같은 IP다 (v2.64)
         except Exception as e:  # noqa: BLE001 - 검증 실패는 알림을 막지 않는다
             log.info("RTVERIFY %s-%s %s/%s 실패(korea=%s): %s",
                      origin, dest, dep_date, ret_date, korea_market, str(e)[:120])

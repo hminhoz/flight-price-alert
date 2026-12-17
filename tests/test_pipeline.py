@@ -180,6 +180,7 @@ def main():
     test_empty_slots_and_seen_times()
     test_bali_route()
     test_taipei_two_airports()
+    test_block_detection_and_stop()
 
     print("\n=== 전체 통과 ===")
 
@@ -2472,20 +2473,21 @@ def test_empty_slots_and_seen_times():
     st = State.__new__(State)
     st.legs, st.baselines, st.alerts_sent, st.meta, st.time_hist = {}, {}, {}, {}, {}
     st.naver_legs, st.rt_prices = {}, {}
-    today = dt.date(2026, 10, 13)
+    today = dt.date.today()          # run_status가 실제 오늘로 판정하므로 맞춘다
+    tm = (today + dt.timedelta(days=40)).month
     for leg in engine.all_legs(cfg, today):
-        if leg.route.key == "ICN-MYJ" and leg.direction == "ret" and leg.date.month == 11:
+        if leg.route.key == "ICN-MYJ" and leg.direction == "ret" and leg.date.month == tm:
             st.record_leg(leg.key, price=None, seen=["17:20"])
         else:
             st.record_leg(leg.key, price=100_000)
     slots = engine.empty_slots(cfg, st, today)
-    assert [(s["route"], s["dir"], s["month"]) for s in slots] == [("ICN-MYJ", "ret", 11)], slots
+    assert [(s["route"], s["dir"], s["month"]) for s in slots] == [("ICN-MYJ", "ret", tm)], slots
     assert slots[0]["seen"] == ["17:20"]
     s = engine.run_status(cfg, st, [])
-    assert "빈 구간: 마쓰야마 오는편 11월 (뜨는 편 17:20)" in s, s
+    assert f"빈 구간: 마쓰야마 오는편 {tm}월 (뜨는 편 17:20)" in s, s
     # 가격이 생기면 seen은 지워진다
     k = next(l.key for l in engine.all_legs(cfg, today)
-             if l.route.key == "ICN-MYJ" and l.direction == "ret" and l.date.month == 11)
+             if l.route.key == "ICN-MYJ" and l.direction == "ret" and l.date.month == tm)
     st.record_leg(k, price=1)
     assert "seen" not in st.legs[k]
     print("OK 빈 구간 감지 · 탈락 편 시각 기록")
@@ -2537,6 +2539,77 @@ def test_taipei_two_airports():
     # 일본 목록에서 가고시마가 빠지고 마쓰야마가 들어갔다
     assert "KOJ" not in cfg.countries["🇯🇵 일본"] and "MYJ" in cfg.countries["🇯🇵 일본"]
     print("OK 타이베이: 두 공항 한 도시 · 교차 · 대만 묶음")
+
+
+def test_block_detection_and_stop():
+    """구글 차단을 알아채고, 재시도하지 않고, 원인을 남긴다 (v2.64).
+
+    12월 중순 실행마다 70~100% 실패. 응답 상태를 안 봐서 차단 페이지가
+    파싱 오류로 둔갑, 다리마다 3번 재시도하며 차단을 키웠다.
+    """
+    from types import SimpleNamespace as NS
+    from app import search as S
+    import primp
+
+    class FakeClient:
+        def __init__(self, *a, **k): pass
+        def get(self, url, params=None):
+            return FakeClient.res
+
+    orig, calls = primp.Client, []
+    primp.Client = FakeClient
+    try:
+        # 1) 429 → Blocked, 재시도 없음
+        FakeClient.res = NS(status_code=429, url="https://www.google.com/sorry/index", text="")
+        orig_get = S._get
+        def counting(params):
+            calls.append(1)
+            return orig_get(params)
+        S._get = counting
+        try:
+            S.search_leg("ICN", "KIX", "2027-01-10", adults=2,
+                         window=(dt.time(6), dt.time(13)), retries=3)
+            assert False, "차단인데 예외가 없다"
+        except S.Blocked as e:
+            assert "429" in e.why
+        assert len(calls) == 1, f"차단을 {len(calls)}번 두드렸다"
+        S._get = orig_get
+        # 2) 200이지만 확인 페이지 → Blocked
+        FakeClient.res = NS(status_code=200, url="https://www.google.com/travel/flights",
+                            text="<html>Our systems have detected unusual traffic</html>")
+        try:
+            S._get({})
+            assert False
+        except S.Blocked:
+            pass
+        # 3) 정상 결과 페이지는 통과 (데이터 블록 ds:1이 있으면 문구가 있어도 정상)
+        FakeClient.res = NS(status_code=200, url="https://www.google.com/travel/flights",
+                            text="<script class=\"ds:1\">captcha-free</script>")
+        assert "ds:1" in S._get({})
+    finally:
+        primp.Client = orig
+        S._get = orig_get if 'orig_get' in dir() else S._get
+    kinds = S.error_kinds()
+    assert kinds.get("차단 HTTP 429", 0) >= 1 and kinds.get("차단 확인페이지", 0) >= 1, kinds
+
+    # 4) 상태줄·실패 알림에 차단이 원인으로 보인다
+    cfg = load()
+    st = State.__new__(State)
+    st.legs, st.baselines, st.alerts_sent, st.time_hist = {}, {}, {}, {}
+    st.naver_legs, st.rt_prices = {}, {}
+    st.meta = {"last_run": {"legs": 40, "legs_ok": 0, "failed": 40, "blocked": 12, "skipped": 280},
+               "last_errors": {"kinds": {"차단 HTTP 429": 12}},
+               "recent_runs": [{"at": "x", "attempted": 40, "failed": 40}] * 3}
+    s = engine.run_status(cfg, st, [])
+    assert "구글 차단 12·중단 280" in s, s
+    msg = engine.failure_alert_needed(cfg, st)
+    assert msg and "차단 HTTP 429 12" in msg and "코드 문제 아님" in msg, msg
+    # 5) main이 연속 차단에서 멈추고, 멈추면 왕복 확인도 건너뛴다
+    import pathlib
+    body = (pathlib.Path(__file__).resolve().parent.parent / "main.py").read_text()
+    assert 'brk["streak"] >= cfg.block_stop_after' in body
+    assert 'if brk["stop"]:\n            return leg, None, "skip"' in body
+    print("OK 구글 차단: 감지 · 재시도 안 함 · 연속이면 중단 · 원인 기록")
 
 
 if __name__ == "__main__":
