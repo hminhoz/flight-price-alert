@@ -5861,11 +5861,11 @@
   "price": null
  },
  "ICN-HAN|out|2026-12-18": {
-  "airline": "Korean Air",
-  "arr_time": "12:10",
-  "carrier": "KE",
-  "checked_at": "2026-12-16T03:17:19+00:00",
-  "dep_time": "09:10",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T21:31:18+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 483298,
    "2026-11-17": 483298,
@@ -5899,7 +5899,7 @@
    "2026-12-16": 1691600
   },
   "off_window": false,
-  "price": 1691600
+  "price": null
  },
  "ICN-HAN|out|2026-12-19": {
   "airline": "Korean Air",
@@ -8096,7 +8096,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-14T09:14:40+00:00",
+  "checked_at": "2026-12-17T21:31:14+00:00",
   "dep_time": "",
   "history": {
    "2026-10-08": 472600,
