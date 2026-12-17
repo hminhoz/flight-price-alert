@@ -1413,7 +1413,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-17T10:38:24+00:00",
+  "checked_at": "2026-12-17T12:50:02+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 461800,
@@ -9106,7 +9106,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-17T10:40:28+00:00",
+  "checked_at": "2026-12-17T12:50:03+00:00",
   "dep_time": "",
   "history": {
    "2026-11-09": 513400,
@@ -9145,11 +9145,11 @@
   "price": null
  },
  "ICN-MYJ|out|2026-12-18": {
-  "airline": "Jeju Air",
-  "arr_time": "08:35",
-  "carrier": "7C",
-  "checked_at": "2026-12-16T22:49:59+00:00",
-  "dep_time": "07:00",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T12:50:51+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-25": 501600,
    "2026-11-26": 501600,
@@ -9169,7 +9169,7 @@
    "2026-12-16": 582800
   },
   "off_window": false,
-  "price": 583800
+  "price": null
  },
  "ICN-MYJ|out|2026-12-19": {
   "airline": "Jeju Air",
@@ -10378,11 +10378,11 @@
   "price": null
  },
  "ICN-NRT|out|2026-12-18": {
-  "airline": "Air Seoul",
-  "arr_time": "10:25",
-  "carrier": "RS",
-  "checked_at": "2026-12-16T03:15:53+00:00",
-  "dep_time": "08:10",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T12:50:58+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 394800,
    "2026-11-17": 414800,
@@ -10417,7 +10417,7 @@
    "2026-12-16": 595200
   },
   "off_window": false,
-  "price": 595200
+  "price": null
  },
  "ICN-NRT|out|2026-12-19": {
   "airline": "Air Seoul",
@@ -12463,7 +12463,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-17T03:47:52+00:00",
+  "checked_at": "2026-12-17T12:50:32+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 636200,
@@ -12499,11 +12499,7 @@
    "2026-12-16": 660600
   },
   "off_window": false,
-  "price": null,
-  "seen": [
-   "13:50",
-   "20:15"
-  ]
+  "price": null
  },
  "ICN-TPE|out|2026-12-18": {
   "airline": "Korean Air",
