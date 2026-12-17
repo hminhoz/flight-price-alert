@@ -42,11 +42,11 @@
   "price": 98400
  },
  "GMP-CJU|out|2026-12-18": {
-  "airline": "Jin Air",
-  "arr_time": "07:20",
-  "carrier": "LJ",
-  "checked_at": "2026-12-16T03:16:11+00:00",
-  "dep_time": "06:05",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:44:18+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 138400,
    "2026-11-17": 140400,
@@ -81,7 +81,7 @@
    "2026-12-16": 126400
   },
   "off_window": false,
-  "price": 126400
+  "price": null
  },
  "GMP-CJU|out|2026-12-19": {
   "airline": "Jeju Air",
@@ -342,11 +342,11 @@
   "price": null
  },
  "GMP-CJU|ret|2026-12-20": {
-  "airline": "Air Busan",
-  "arr_time": "22:35",
-  "carrier": "BX",
-  "checked_at": "2026-12-16T03:16:22+00:00",
-  "dep_time": "21:15",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:44:39+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 224000,
    "2026-11-17": 234400,
@@ -381,7 +381,7 @@
    "2026-12-16": 241000
   },
   "off_window": false,
-  "price": 241000
+  "price": null
  },
  "GMP-CJU|ret|2026-12-21": {
   "airline": "Jeju Air",
@@ -555,7 +555,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T22:54:20+00:00",
+  "checked_at": "2026-12-17T10:44:58+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 264400,
@@ -668,11 +668,11 @@
   "price": 145800
  },
  "GMP-CJU|ret|2026-12-30": {
-  "airline": "Jin Air",
-  "arr_time": "22:30",
-  "carrier": "LJ",
-  "checked_at": "2026-12-16T03:16:28+00:00",
-  "dep_time": "21:15",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:45:05+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 137800,
    "2026-11-17": 137800,
@@ -707,7 +707,7 @@
    "2026-12-16": 162400
   },
   "off_window": false,
-  "price": 162400
+  "price": null
  },
  "GMP-HND|out|2026-12-17": {
   "airline": "",
@@ -1248,7 +1248,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T22:48:43+00:00",
+  "checked_at": "2026-12-17T10:38:11+00:00",
   "dep_time": "",
   "history": {
    "2026-11-14": 2069126,
@@ -1283,19 +1283,14 @@
    "2026-12-14": 2351108
   },
   "off_window": false,
-  "price": null,
-  "seen": [
-   "08:10",
-   "08:45",
-   "15:55"
-  ]
+  "price": null
  },
  "GMP-HND|ret|2026-12-28": {
-  "airline": "JAL",
-  "arr_time": "22:05",
-  "carrier": "JL",
-  "checked_at": "2026-12-16T22:48:43+00:00",
-  "dep_time": "19:30",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:38:13+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 1918540,
    "2026-11-17": 1928251,
@@ -1329,14 +1324,14 @@
    "2026-12-16": 2150650
   },
   "off_window": false,
-  "price": 2150650
+  "price": null
  },
  "GMP-HND|ret|2026-12-29": {
-  "airline": "ANA",
-  "arr_time": "22:30",
-  "carrier": "NH",
-  "checked_at": "2026-12-16T03:13:52+00:00",
-  "dep_time": "20:00",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:38:17+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 2068716,
    "2026-11-17": 2075433,
@@ -1370,7 +1365,7 @@
    "2026-12-16": 2278067
   },
   "off_window": false,
-  "price": 2278067
+  "price": null
  },
  "GMP-HND|ret|2026-12-30": {
   "airline": "",
@@ -1418,7 +1413,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T22:48:52+00:00",
+  "checked_at": "2026-12-17T10:38:24+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 461800,
@@ -1452,17 +1447,14 @@
    "2026-12-16": 737000
   },
   "off_window": false,
-  "price": null,
-  "seen": [
-   "16:50"
-  ]
+  "price": null
  },
  "GMP-KIX|out|2026-12-18": {
-  "airline": "Jeju Air",
-  "arr_time": "09:45",
-  "carrier": "7C",
-  "checked_at": "2026-12-16T22:48:52+00:00",
-  "dep_time": "08:00",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:38:24+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 452400,
    "2026-11-17": 550000,
@@ -1493,7 +1485,7 @@
    "2026-12-16": 737000
   },
   "off_window": false,
-  "price": 738400
+  "price": null
  },
  "GMP-KIX|out|2026-12-19": {
   "airline": "Korean Air",
@@ -1749,7 +1741,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-17T03:36:31+00:00",
+  "checked_at": "2026-12-17T10:38:50+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 691711,
@@ -2289,11 +2281,11 @@
   "price": null
  },
  "GMP-TSA|ret|2026-12-20": {
-  "airline": "Trinity Airways",
-  "arr_time": "17:30",
-  "carrier": "TW",
-  "checked_at": "2026-12-17T03:48:48+00:00",
-  "dep_time": "14:05",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:52:22+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-17": 765910,
    "2026-11-18": 643185,
@@ -2327,7 +2319,7 @@
    "2026-12-17": 477255
   },
   "off_window": false,
-  "price": 477255
+  "price": null
  },
  "GMP-TSA|ret|2026-12-21": {
   "airline": "Trinity Airways",
@@ -2375,7 +2367,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T15:12:27+00:00",
+  "checked_at": "2026-12-17T10:52:27+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 653289,
@@ -2633,11 +2625,11 @@
   "price": 550679
  },
  "ICN-BKK|out|2026-12-17": {
-  "airline": "THAI",
-  "arr_time": "14:45",
-  "carrier": "TG",
-  "checked_at": "2026-12-16T03:18:10+00:00",
-  "dep_time": "10:50",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:49:58+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 895200,
    "2026-11-17": 895600,
@@ -2672,7 +2664,7 @@
    "2026-12-16": 2103800
   },
   "off_window": false,
-  "price": 2103800
+  "price": null
  },
  "ICN-BKK|out|2026-12-18": {
   "airline": "",
@@ -3455,7 +3447,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-15T07:06:07+00:00",
+  "checked_at": "2026-12-17T10:36:34+00:00",
   "dep_time": "",
   "history": {
    "2026-11-11": 861000,
@@ -3876,11 +3868,11 @@
   ]
  },
  "ICN-CTS|ret|2026-12-28": {
-  "airline": "Korean Air",
-  "arr_time": "20:10",
-  "carrier": "KE",
-  "checked_at": "2026-12-16T22:48:00+00:00",
-  "dep_time": "16:55",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:37:18+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 986587,
    "2026-11-18": 985204,
@@ -3890,7 +3882,7 @@
    "2026-12-16": 1765322
   },
   "off_window": false,
-  "price": 1765322
+  "price": null
  },
  "ICN-CTS|ret|2026-12-29": {
   "airline": "",
@@ -4386,11 +4378,11 @@
   "price": 493355
  },
  "ICN-DAD|ret|2026-12-22": {
-  "airline": "Vietnam Airlines",
-  "arr_time": "22:35",
-  "carrier": "VN",
-  "checked_at": "2026-12-16T03:17:51+00:00",
-  "dep_time": "16:15",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:48:31+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 384622,
    "2026-11-17": 385378,
@@ -4425,7 +4417,7 @@
    "2026-12-16": 764034
   },
   "off_window": false,
-  "price": 764034
+  "price": null
  },
  "ICN-DAD|ret|2026-12-23": {
   "airline": "Korean Air",
@@ -4763,7 +4755,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T03:19:36+00:00",
+  "checked_at": "2026-12-17T10:54:16+00:00",
   "dep_time": "",
   "history": {},
   "off_window": false,
@@ -5391,11 +5383,11 @@
   "price": 995600
  },
  "ICN-DPS|ret|2026-12-27": {
-  "airline": "Jeju Air",
-  "arr_time": "07:10",
-  "carrier": "7C",
-  "checked_at": "2026-12-17T03:49:34+00:00",
-  "dep_time": "23:05",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:53:42+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-17": 710265,
    "2026-11-18": 710401,
@@ -5430,7 +5422,7 @@
    "2026-12-17": 767600
   },
   "off_window": false,
-  "price": 767600
+  "price": null
  },
  "ICN-DPS|ret|2026-12-28": {
   "airline": "Korean Air",
@@ -5478,7 +5470,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T15:13:47+00:00",
+  "checked_at": "2026-12-17T10:53:44+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 709757,
@@ -5517,11 +5509,11 @@
   "price": null
  },
  "ICN-DPS|ret|2026-12-30": {
-  "airline": "Jeju Air",
-  "arr_time": "07:10",
-  "carrier": "7C",
-  "checked_at": "2026-12-17T03:49:41+00:00",
-  "dep_time": "23:05",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:53:47+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-17": 859001,
    "2026-11-18": 858009,
@@ -5556,7 +5548,7 @@
    "2026-12-17": 707601
   },
   "off_window": false,
-  "price": 707601
+  "price": null
  },
  "ICN-FUK|out|2026-12-17": {
   "airline": "Air Busan",
@@ -5769,11 +5761,11 @@
   "price": 323800
  },
  "ICN-FUK|out|2026-12-25": {
-  "airline": "Jeju Air",
-  "arr_time": "07:55",
-  "carrier": "7C",
-  "checked_at": "2026-12-16T03:15:35+00:00",
-  "dep_time": "06:30",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:42:40+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 599000,
    "2026-11-17": 624200,
@@ -5805,14 +5797,14 @@
    "2026-12-16": 590200
   },
   "off_window": false,
-  "price": 590200
+  "price": null
  },
  "ICN-FUK|out|2026-12-26": {
-  "airline": "Air Seoul",
-  "arr_time": "09:00",
-  "carrier": "RS",
-  "checked_at": "2026-12-16T03:15:35+00:00",
-  "dep_time": "07:20",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:42:40+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 314600,
    "2026-11-17": 366200,
@@ -5847,7 +5839,7 @@
    "2026-12-16": 276400
   },
   "off_window": false,
-  "price": 276400
+  "price": null
  },
  "ICN-FUK|ret|2026-12-19": {
   "airline": "Jeju Air",
@@ -5892,11 +5884,11 @@
   "price": 589182
  },
  "ICN-FUK|ret|2026-12-20": {
-  "airline": "Jin Air",
-  "arr_time": "21:35",
-  "carrier": "LJ",
-  "checked_at": "2026-12-16T03:15:37+00:00",
-  "dep_time": "20:05",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:42:42+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 657112,
    "2026-11-17": 660144,
@@ -5922,7 +5914,7 @@
    "2026-12-16": 718322
   },
   "off_window": false,
-  "price": 718322
+  "price": null
  },
  "ICN-FUK|ret|2026-12-21": {
   "airline": "Jin Air",
@@ -6565,7 +6557,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T22:56:57+00:00",
+  "checked_at": "2026-12-17T10:47:26+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 630959,
@@ -6642,11 +6634,11 @@
   "price": 636766
  },
  "ICN-HAN|ret|2026-12-22": {
-  "airline": "Korean Air",
-  "arr_time": "19:35",
-  "carrier": "KE",
-  "checked_at": "2026-12-16T03:17:27+00:00",
-  "dep_time": "13:30",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:47:36+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 439776,
    "2026-11-17": 441886,
@@ -6678,7 +6670,7 @@
    "2026-12-16": 621994
   },
   "off_window": false,
-  "price": 621994
+  "price": null
  },
  "ICN-HAN|ret|2026-12-23": {
   "airline": "Korean Air",
@@ -6841,11 +6833,11 @@
   "price": null
  },
  "ICN-HAN|ret|2026-12-29": {
-  "airline": "Korean Air",
-  "arr_time": "19:35",
-  "carrier": "KE",
-  "checked_at": "2026-12-17T03:45:36+00:00",
-  "dep_time": "13:30",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:47:54+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-17": 632913,
    "2026-11-18": 630990,
@@ -6880,7 +6872,7 @@
    "2026-12-17": 617764
   },
   "off_window": false,
-  "price": 617764
+  "price": null
  },
  "ICN-HAN|ret|2026-12-30": {
   "airline": "대한항공",
@@ -7259,11 +7251,11 @@
   "price": 891015
  },
  "ICN-HKG|ret|2026-12-20": {
-  "airline": "Hong Kong Express",
-  "arr_time": "21:05",
-  "carrier": "UO",
-  "checked_at": "2026-12-16T03:16:44+00:00",
-  "dep_time": "16:40",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:45:36+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 671200,
    "2026-11-17": 993118,
@@ -7298,7 +7290,7 @@
    "2026-12-16": 821756
   },
   "off_window": false,
-  "price": 821756
+  "price": null
  },
  "ICN-HKG|ret|2026-12-21": {
   "airline": "",
@@ -7343,11 +7335,11 @@
   "price": null
  },
  "ICN-HKG|ret|2026-12-22": {
-  "airline": "Hong Kong Express",
-  "arr_time": "21:05",
-  "carrier": "UO",
-  "checked_at": "2026-12-16T03:16:44+00:00",
-  "dep_time": "16:40",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:45:44+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 603562,
    "2026-11-17": 604255,
@@ -7382,13 +7374,13 @@
    "2026-12-16": 752497
   },
   "off_window": false,
-  "price": 752497
+  "price": null
  },
  "ICN-HKG|ret|2026-12-23": {
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T15:05:11+00:00",
+  "checked_at": "2026-12-17T10:45:44+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 991321,
@@ -7469,11 +7461,11 @@
   "price": null
  },
  "ICN-HKG|ret|2026-12-27": {
-  "airline": "Hong Kong Express",
-  "arr_time": "21:05",
-  "carrier": "UO",
-  "checked_at": "2026-12-16T03:16:44+00:00",
-  "dep_time": "16:40",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:45:55+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 671786,
    "2026-11-17": 672458,
@@ -7508,7 +7500,7 @@
    "2026-12-16": 683238
   },
   "off_window": false,
-  "price": 683238
+  "price": null
  },
  "ICN-HKG|ret|2026-12-28": {
   "airline": "Hong Kong Express",
@@ -7762,11 +7754,11 @@
   "price": 496000
  },
  "ICN-KIX|out|2026-12-23": {
-  "airline": "Air Busan",
-  "arr_time": "11:00",
-  "carrier": "BX",
-  "checked_at": "2026-12-16T03:15:14+00:00",
-  "dep_time": "09:05",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:41:31+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 246200,
    "2026-11-17": 246200,
@@ -7801,13 +7793,13 @@
    "2026-12-16": 316000
   },
   "off_window": false,
-  "price": 316000
+  "price": null
  },
  "ICN-KIX|out|2026-12-24": {
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T22:50:53+00:00",
+  "checked_at": "2026-12-17T10:41:32+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 351800,
@@ -8699,7 +8691,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T03:16:56+00:00",
+  "checked_at": "2026-12-17T10:46:15+00:00",
   "dep_time": "",
   "history": {
    "2026-10-08": 532600,
@@ -8783,7 +8775,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-14T09:14:50+00:00",
+  "checked_at": "2026-12-17T10:46:23+00:00",
   "dep_time": "",
   "history": {
    "2026-10-08": 752600,
@@ -8986,11 +8978,11 @@
   "price": null
  },
  "ICN-MFM|ret|2026-12-26": {
-  "airline": "Jeju Air",
-  "arr_time": "19:45",
-  "carrier": "7C",
-  "checked_at": "2026-12-17T03:44:38+00:00",
-  "dep_time": "15:20",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:46:47+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-21": 803349,
    "2026-11-22": 803349,
@@ -9007,7 +8999,7 @@
    "2026-12-17": 841592
   },
   "off_window": false,
-  "price": 841592
+  "price": null
  },
  "ICN-MFM|ret|2026-12-27": {
   "airline": "",
@@ -9043,7 +9035,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T15:06:26+00:00",
+  "checked_at": "2026-12-17T10:46:53+00:00",
   "dep_time": "",
   "history": {
    "2026-12-13": 897178
@@ -9114,7 +9106,7 @@
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-16T03:14:39+00:00",
+  "checked_at": "2026-12-17T10:40:28+00:00",
   "dep_time": "",
   "history": {
    "2026-11-09": 513400,
@@ -9150,10 +9142,7 @@
    "2026-12-09": 582200
   },
   "off_window": false,
-  "price": null,
-  "seen": [
-   "13:05"
-  ]
+  "price": null
  },
  "ICN-MYJ|out|2026-12-18": {
   "airline": "Jeju Air",
@@ -9333,11 +9322,11 @@
   "price": 511800
  },
  "ICN-MYJ|out|2026-12-26": {
-  "airline": "Jeju Air",
-  "arr_time": "08:35",
-  "carrier": "7C",
-  "checked_at": "2026-12-16T22:50:11+00:00",
-  "dep_time": "07:00",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:40:45+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 320600,
    "2026-11-17": 320600,
@@ -9367,7 +9356,7 @@
    "2026-12-16": 214800
   },
   "off_window": false,
-  "price": 214800
+  "price": null
  },
  "ICN-MYJ|ret|2026-12-19": {
   "airline": "",
@@ -9421,11 +9410,11 @@
   "price": 741802
  },
  "ICN-MYJ|ret|2026-12-21": {
-  "airline": "Jeju Air",
-  "arr_time": "17:35",
-  "carrier": "7C",
-  "checked_at": "2026-12-17T03:38:40+00:00",
-  "dep_time": "15:40",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:40:53+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-17": 517704,
    "2026-11-18": 737944,
@@ -9458,14 +9447,14 @@
    "2026-12-17": 736066
   },
   "off_window": false,
-  "price": 736066
+  "price": null
  },
  "ICN-MYJ|ret|2026-12-22": {
-  "airline": "Jeju Air",
-  "arr_time": "17:35",
-  "carrier": "7C",
-  "checked_at": "2026-12-16T03:14:56+00:00",
-  "dep_time": "15:40",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:40:53+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 480011,
    "2026-11-17": 482226,
@@ -9497,13 +9486,13 @@
    "2026-12-16": 741802
   },
   "off_window": false,
-  "price": 741802
+  "price": null
  },
  "ICN-MYJ|ret|2026-12-23": {
   "airline": "",
   "arr_time": "",
   "carrier": "",
-  "checked_at": "2026-12-17T03:38:52+00:00",
+  "checked_at": "2026-12-17T10:40:59+00:00",
   "dep_time": "",
   "history": {
    "2026-11-16": 463304,
@@ -10095,11 +10084,11 @@
   "price": null
  },
  "ICN-NGO|ret|2026-12-23": {
-  "airline": "Korean Air",
-  "arr_time": "20:30",
-  "carrier": "KE",
-  "checked_at": "2026-12-16T22:47:10+00:00",
-  "dep_time": "18:20",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:36:05+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 444090,
    "2026-11-17": 446139,
@@ -10134,7 +10123,7 @@
    "2026-12-16": 911582
   },
   "off_window": false,
-  "price": 911582
+  "price": null
  },
  "ICN-NGO|ret|2026-12-26": {
   "airline": "Jin Air",
@@ -10221,11 +10210,11 @@
   ]
  },
  "ICN-NGO|ret|2026-12-28": {
-  "airline": "Jin Air",
-  "arr_time": "22:15",
-  "carrier": "LJ",
-  "checked_at": "2026-12-16T03:12:59+00:00",
-  "dep_time": "20:00",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:36:13+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 844552,
    "2026-11-17": 847671,
@@ -10260,7 +10249,7 @@
    "2026-12-16": 912032
   },
   "off_window": false,
-  "price": 912032
+  "price": null
  },
  "ICN-NGO|ret|2026-12-29": {
   "airline": "",
@@ -10305,11 +10294,11 @@
   "price": null
  },
  "ICN-NGO|ret|2026-12-30": {
-  "airline": "Jin Air",
-  "arr_time": "22:15",
-  "carrier": "LJ",
-  "checked_at": "2026-12-16T22:47:22+00:00",
-  "dep_time": "20:00",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:36:23+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 744827,
    "2026-11-17": 748264,
@@ -10344,7 +10333,7 @@
    "2026-12-16": 843878
   },
   "off_window": false,
-  "price": 843878
+  "price": null
  },
  "ICN-NRT|out|2026-12-17": {
   "airline": "",
@@ -10765,11 +10754,11 @@
   "price": 792787
  },
  "ICN-NRT|ret|2026-12-22": {
-  "airline": "Air Busan",
-  "arr_time": "22:05",
-  "carrier": "BX",
-  "checked_at": "2026-12-16T03:16:01+00:00",
-  "dep_time": "19:05",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:43:47+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 501244,
    "2026-11-17": 488150,
@@ -10803,7 +10792,7 @@
    "2026-12-16": 864737
   },
   "off_window": false,
-  "price": 864737
+  "price": null
  },
  "ICN-NRT|ret|2026-12-23": {
   "airline": "Jeju Air",
@@ -11014,11 +11003,11 @@
   "price": 804359
  },
  "ICN-NRT|ret|2026-12-30": {
-  "airline": "에어서울",
-  "arr_time": "22:30",
-  "carrier": "RS",
-  "checked_at": "2026-12-16T15:03:29+00:00",
-  "dep_time": "20:00",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:44:08+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 668548,
    "2026-11-17": 645997,
@@ -11053,7 +11042,7 @@
    "2026-12-16": 701177
   },
   "off_window": false,
-  "price": 701177
+  "price": null
  },
  "ICN-OKA|out|2026-12-17": {
   "airline": "Jin Air",
@@ -11265,11 +11254,11 @@
   "price": null
  },
  "ICN-OKA|out|2026-12-25": {
-  "airline": "Jin Air",
-  "arr_time": "11:40",
-  "carrier": "LJ",
-  "checked_at": "2026-12-16T22:49:31+00:00",
-  "dep_time": "09:20",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:39:45+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 740000,
    "2026-11-17": 740000,
@@ -11303,7 +11292,7 @@
    "2026-12-16": 876600
   },
   "off_window": false,
-  "price": 878000
+  "price": null
  },
  "ICN-OKA|out|2026-12-26": {
   "airline": "Jin Air",
@@ -11469,11 +11458,11 @@
   "price": 570417
  },
  "ICN-OKA|ret|2026-12-22": {
-  "airline": "Korean Air",
-  "arr_time": "21:10",
-  "carrier": "KE",
-  "checked_at": "2026-12-16T22:49:39+00:00",
-  "dep_time": "18:45",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:39:57+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 821683,
    "2026-11-17": 825474,
@@ -11507,7 +11496,7 @@
    "2026-12-16": 576603
   },
   "off_window": false,
-  "price": 588107
+  "price": null
  },
  "ICN-OKA|ret|2026-12-23": {
   "airline": "Korean Air",
@@ -11843,11 +11832,11 @@
   "price": 1262000
  },
  "ICN-SGN|out|2026-12-19": {
-  "airline": "Vietnam Airlines",
-  "arr_time": "13:55",
-  "carrier": "VN",
-  "checked_at": "2026-12-16T03:17:53+00:00",
-  "dep_time": "10:35",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:49:05+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 746428,
    "2026-11-17": 746428,
@@ -11882,7 +11871,7 @@
    "2026-12-16": 839600
   },
   "off_window": false,
-  "price": 839600
+  "price": null
  },
  "ICN-SGN|out|2026-12-23": {
   "airline": "Vietnam Airlines",
@@ -12261,11 +12250,11 @@
   ]
  },
  "ICN-SGN|ret|2026-12-26": {
-  "airline": "Korean Air",
-  "arr_time": "21:15",
-  "carrier": "KE",
-  "checked_at": "2026-12-17T03:46:53+00:00",
-  "dep_time": "14:05",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:49:38+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-17": 783740,
    "2026-11-18": 781359,
@@ -12300,7 +12289,7 @@
    "2026-12-17": 777626
   },
   "off_window": false,
-  "price": 777626
+  "price": null
  },
  "ICN-SGN|ret|2026-12-27": {
   "airline": "Sun PhuQuoc Airways",
@@ -12886,11 +12875,11 @@
   "price": 603521
  },
  "ICN-TPE|ret|2026-12-22": {
-  "airline": "Korean Air",
-  "arr_time": "22:55",
-  "carrier": "KE",
-  "checked_at": "2026-12-17T03:48:13+00:00",
-  "dep_time": "19:25",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:51:30+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-17": 523737,
    "2026-11-20": 525241,
@@ -12918,7 +12907,7 @@
    "2026-12-17": 895526
   },
   "off_window": false,
-  "price": 895526
+  "price": null
  },
  "ICN-TPE|ret|2026-12-23": {
   "airline": "Scoot",
@@ -13074,11 +13063,11 @@
   "price": 1334600
  },
  "ICN-TPE|ret|2026-12-29": {
-  "airline": "Scoot",
-  "arr_time": "21:40",
-  "carrier": "TR",
-  "checked_at": "2026-12-17T03:48:26+00:00",
-  "dep_time": "18:10",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:51:50+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-17": 688833,
    "2026-11-18": 617134,
@@ -13111,14 +13100,14 @@
    "2026-12-17": 813699
   },
   "off_window": false,
-  "price": 813699
+  "price": null
  },
  "ICN-TPE|ret|2026-12-30": {
-  "airline": "Scoot",
-  "arr_time": "21:40",
-  "carrier": "TR",
-  "checked_at": "2026-12-17T03:48:26+00:00",
-  "dep_time": "18:10",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-17T10:51:50+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-17": 1345327,
    "2026-11-18": 1339147,
@@ -13151,6 +13140,6 @@
    "2026-12-17": 813699
   },
   "off_window": false,
-  "price": 813699
+  "price": null
  }
 }
