@@ -2609,6 +2609,12 @@ def test_block_detection_and_stop():
     body = (pathlib.Path(__file__).resolve().parent.parent / "main.py").read_text()
     assert 'brk["streak"] >= cfg.block_stop_after' in body
     assert 'if brk["stop"]:\n            return leg, None, "skip"' in body
+    # v2.65: 차단이 아닌 실패도 연속이면 멈춘다 · 검색 시간 상한 · 요청 타임아웃
+    assert 'if err is not None and not isinstance(err, NoFlightData):' in body
+    assert '_time.monotonic() - _t0 > _budget' in body
+    assert cfg.search_budget_min * 60 + 15 * 60 + cfg.naver_budget_min * 60 < 72 * 60
+    import inspect
+    assert "timeout=REQUEST_TIMEOUT" in inspect.getsource(S._get)
     print("OK 구글 차단: 감지 · 재시도 안 함 · 연속이면 중단 · 원인 기록")
 
 

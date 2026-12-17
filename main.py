@@ -80,6 +80,14 @@ def main() -> int:
         shard = (int(state.meta.get("shard_cursor", -1)) + 1) % cfg.shards
     state.meta["shard_cursor"] = shard
     legs = engine.legs_for_run(cfg, today, shard)
+    # **가까운 날짜부터, 나머지는 날마다 순서를 돌려서** (v2.65). 검색에 시간 상한이
+    # 생겨 끝까지 못 갈 수 있다 — 그때 잘리는 쪽이 늘 같은 노선·같은 먼 날짜면
+    # 그 다리만 영영 갱신되지 않는다.
+    _near = today + dt.timedelta(days=cfg.attention_days)
+    _rot = today.toordinal()
+    legs.sort(key=lambda lg: (lg.date > _near,
+                              0 if lg.date <= _near else (engine._leg_hash(lg) + _rot * 7919) % 65536,
+                              lg.date))
     max_legs = os.environ.get("MAX_LEGS")
     if max_legs:
         legs = legs[: int(max_legs)]
@@ -160,11 +168,21 @@ def main() -> int:
     # **차단 감지 시 멈춘다** (v2.64). 연속 N건 차단이면 남은 다리는 검색하지
     # 않는다 — 두드릴수록 차단이 길어지고, 실행 시간만 늘어 다음 예약 실행까지
     # 밀린다. 안 찾은 다리는 직전 가격을 그대로 쓴다(신선도 기한 안에서).
-    brk = {"streak": 0, "stop": False}
+    brk = {"streak": 0, "stop": False, "why": ""}
+    # **검색 시간 상한** (v2.65). 12/17 기간을 2월까지 늘려 다리가 320→1,840으로 늘었는데
+    # 상한이 없어 실패 다리마다 재시도하다 워크플로 제한 75분에 걸려 죽었다 — 죽으면
+    # 상태 저장(커밋)도 안 된다. STATUS 함정 3번 재발. 상한 안에서 못 간 다리는 다음 실행 몫.
+    import time as _time
+    _t0 = _time.monotonic()
+    _budget = cfg.search_budget_min * 60
 
     def work(leg):
         """네트워크 작업만 담당. 상태 기록은 메인 스레드에서 한다."""
         if brk["stop"]:
+            return leg, None, "skip"
+        if _time.monotonic() - _t0 > _budget:
+            if not brk["stop"]:
+                brk["stop"], brk["why"] = True, f"시간 상한 {cfg.search_budget_min}분"
             return leg, None, "skip"
         polite_delay(cfg.request_delay_sec)
         preferred = cfg.window_for(leg.route.key, leg.direction)
@@ -175,7 +193,7 @@ def main() -> int:
                 adults=cfg.adults, window=widened or preferred,
                 preferred_window=preferred if widened else None,
                 currency=cfg.currency,
-                direct_only=cfg.direct_only, retries=cfg.retry,
+                direct_only=cfg.direct_only, retries=min(cfg.retry, 2),
                 same_day=(cfg.return_arrive_same_day and leg.direction == "ret"
                           and not leg.route.next_day_ok),
             ), None
@@ -187,18 +205,23 @@ def main() -> int:
         if err == "skip":
             skipped += 1
             return
+        # 차단이든 다른 오류든 **연속 실패면 멈춘다** (v2.65). v2.64는 차단으로 확인된
+        # 것만 셌는데, 12/17 실행은 차단 판정에 안 걸리는 실패로 75분을 다 썼다.
+        if err is not None and not isinstance(err, NoFlightData):
+            brk["streak"] += 1
+            if brk["streak"] >= cfg.block_stop_after and not brk["stop"]:
+                brk["stop"] = True
+                brk["why"] = f"연속 실패 {brk['streak']}건"
+                log.warning("연속 실패 %d건 → 남은 검색 중단 (직전 가격 유지)",
+                            brk["streak"])
+        else:
+            brk["streak"] = 0
         if isinstance(err, Blocked):
             blocked += 1
             failed += 1
             stats[leg.route.key][2] += 1
             last_errors[leg.route.key] = f"차단: {err.why}"[:140]
-            brk["streak"] += 1
-            if brk["streak"] >= cfg.block_stop_after and not brk["stop"]:
-                brk["stop"] = True
-                log.warning("구글 차단 %d건 연속 → 남은 검색 중단 (직전 가격 유지)",
-                            brk["streak"])
             return
-        brk["streak"] = 0
         if err is None:
             if res:
                 state.record_leg(leg.key, price=res.price, airline=res.airline,
@@ -242,6 +265,8 @@ def main() -> int:
     state.meta.setdefault("last_run", {}).update({
         "legs": attempted, "legs_ok": sum(v[0] for v in stats.values()),
         "failed": failed, "blocked": blocked, "skipped": skipped,
+        "stopped": brk["why"],
+        "search_min": round((_time.monotonic() - _t0) / 60, 1),
     })
     # 실패 원인을 **데이터에 남긴다** (v2.64). Actions 로그는 밖에서 볼 수 없어
     # 12월 실패 때 원인을 데이터로 짐작할 수밖에 없었다.
@@ -446,8 +471,8 @@ def main() -> int:
         """
         if not (cs and cfg.verify_roundtrip) or dry_skip_network():
             return 0
-        if brk["stop"]:
-            log.info("편도 검색이 차단으로 중단돼 왕복 확인도 건너뜀")
+        if brk["stop"] and brk["why"].startswith("연속 실패"):
+            log.info("편도 검색이 연속 실패로 중단돼 왕복 확인도 건너뜀")
             return 0
         if naver_probe or tfs_probe or brief or digest:
             return 0        # 보기·탐침 모드엔 왕복 확인이 필요 없다 — 10분 낭비 (v2.59)

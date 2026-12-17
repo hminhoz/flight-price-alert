@@ -236,6 +236,8 @@ def error_kinds() -> dict:
         return dict(_err_kinds.most_common())
 
 
+REQUEST_TIMEOUT = 20      # 초
+
 _BLOCK_MARKS = ("unusual traffic", "/sorry/", "detected unusual", "captcha",
                 "비정상적인 트래픽", "consent.google")
 
@@ -243,9 +245,15 @@ _BLOCK_MARKS = ("unusual traffic", "/sorry/", "detected unusual", "captcha",
 def _get(params: dict) -> str:
     """구글 항공권 페이지 1회 요청. **상태·차단 여부를 확인한 뒤** 본문을 준다."""
     from primp import Client
+    # 시간 제한을 둔다 (v2.65). 기본값은 무제한이라 응답 없는 요청 하나가 작업자를
+    # 붙잡을 수 있다.
     client = Client(impersonate="chrome_145", impersonate_os="macos",
-                    referer=True, cookie_store=True)
-    res = client.get("https://www.google.com/travel/flights", params=params)
+                    referer=True, cookie_store=True, timeout=REQUEST_TIMEOUT)
+    try:
+        res = client.get("https://www.google.com/travel/flights", params=params)
+    except Exception as e:  # noqa: BLE001
+        note_error(f"연결 {type(e).__name__}")
+        raise
     code = getattr(res, "status_code", 200) or 200
     url = str(getattr(res, "url", "") or "")
     if code == 429 or code == 403 or "/sorry/" in url:
