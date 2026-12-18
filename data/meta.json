@@ -9,93 +9,72 @@
    3065
   ],
   "495657895:h": [
-   "477ff2fb4a50",
-   "10283a9ec413",
-   "4dc88eda7b06",
-   "73917abe1372",
-   "30748af50825"
+   "e99f675b3d70",
+   "08cf2e770254",
+   "9cae8b61a23c",
+   "063900c959ec",
+   "02d446770537"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-18T19:16:57+00:00",
+ "cycle_started_at": "2026-12-18T23:06:03+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-18T19:16:57+00:00",
+ "last_cycle_done_at": "2026-12-18T23:06:03+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-18T19:19:42+00:00",
+  "at": "2026-12-18T23:08:05+00:00",
   "by_route": {
-   "GMP-CJU": "CJU-GMP 2026-12-23: 'NoneType' object has no attribute 'text'",
+   "GMP-CJU": "CJU-GMP 2026-12-22: 'NoneType' object has no attribute 'text'",
    "GMP-HND": "HND-GMP 2026-12-23: 'NoneType' object has no attribute 'text'",
    "GMP-KIX": "KIX-GMP 2026-12-23: 'NoneType' object has no attribute 'text'",
    "GMP-TSA": "TSA-GMP 2026-12-22: 'NoneType' object has no attribute 'text'",
-   "ICN-BKK": "BKK-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-CTS": "ICN-CTS 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-DAD": "DAD-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
+   "ICN-BKK": "ICN-BKK 2026-12-19: 'NoneType' object has no attribute 'text'",
+   "ICN-CTS": "CTS-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
+   "ICN-DAD": "DAD-ICN 2026-12-22: 'NoneType' object has no attribute 'text'",
    "ICN-DMK": "DMK-ICN 2026-12-22: 'NoneType' object has no attribute 'text'",
    "ICN-DPS": "DPS-ICN 2026-12-22: 'NoneType' object has no attribute 'text'",
    "ICN-FUK": "FUK-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-HAN": "HAN-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-HKG": "HKG-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-KIX": "ICN-KIX 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-MFM": "MFM-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
+   "ICN-HAN": "ICN-HAN 2026-12-19: 'NoneType' object has no attribute 'text'",
+   "ICN-HKG": "ICN-HKG 2026-12-19: 'NoneType' object has no attribute 'text'",
+   "ICN-KIX": "KIX-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
+   "ICN-MFM": "MFM-ICN 2026-12-22: 'NoneType' object has no attribute 'text'",
    "ICN-MYJ": "MYJ-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-NGO": "NGO-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-NRT": "NRT-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
+   "ICN-NGO": "NGO-ICN 2026-12-22: 'NoneType' object has no attribute 'text'",
+   "ICN-NRT": "ICN-NRT 2026-12-23: 'NoneType' object has no attribute 'text'",
    "ICN-OKA": "OKA-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-SGN": "SGN-ICN 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-TPE": "TPE-ICN 2026-12-23: 'NoneType' object has no attribute 'text'"
+   "ICN-SGN": "SGN-ICN 2026-12-22: 'NoneType' object has no attribute 'text'",
+   "ICN-TPE": "TPE-ICN 2026-12-22: 'NoneType' object has no attribute 'text'"
   },
   "kinds": {
-   "오류 AttributeError": 63,
-   "응답에 항공편 없음": 10
+   "오류 AttributeError": 45,
+   "응답에 항공편 없음": 1
   }
  },
- "last_failure_alert": "2026-12-18T14:32:53+00:00",
+ "last_failure_alert": "2026-12-18T23:08:09+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 63,
-  "legs": 74,
+  "failed": 45,
+  "legs": 57,
   "legs_new": 0,
-  "legs_ok": 1,
+  "legs_ok": 10,
   "naver_new": 0,
   "rt_asked": 42,
   "rt_cheaper": 0,
   "rt_ok": 0,
   "rt_pool": 65,
-  "search_min": 2.8,
-  "skipped": 1686,
+  "search_min": 2.0,
+  "skipped": 1703,
   "stopped": "연속 실패 12건"
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-19",
- "naver_dstat": {
-  "out": [
-   1,
-   159,
-   1
-  ],
-  "out·왕복형": [
-   1,
-   159,
-   0
-  ],
-  "세션1": [
-   1,
-   100,
-   1
-  ]
- },
+ "naver_dstat": {},
  "naver_last_run": "2026-12-19",
  "naver_remain": 0,
  "naver_runs": 1,
  "naver_total": 113,
  "recent_runs": [
-  {
-   "at": "2026-12-16T23:04:06+00:00",
-   "attempted": 320,
-   "failed": 245
-  },
   {
    "at": "2026-12-17T03:50:27+00:00",
    "attempted": 320,
@@ -140,6 +119,11 @@
    "at": "2026-12-18T19:19:42+00:00",
    "attempted": 74,
    "failed": 63
+  },
+  {
+   "at": "2026-12-18T23:08:05+00:00",
+   "attempted": 57,
+   "failed": 45
   }
  ],
  "rt_shape": {
