@@ -7182,11 +7182,11 @@
   "price": 378500
  },
  "ICN-KIX|out|2026-12-18": {
-  "airline": "Air Busan",
-  "arr_time": "14:40",
-  "carrier": "BX",
-  "checked_at": "2026-12-16T03:15:10+00:00",
-  "dep_time": "12:40",
+  "airline": "",
+  "arr_time": "",
+  "carrier": "",
+  "checked_at": "2026-12-18T01:00:21+00:00",
+  "dep_time": "",
   "history": {
    "2026-11-16": 403600,
    "2026-11-17": 483600,
@@ -7221,7 +7221,7 @@
    "2026-12-16": 476000
   },
   "off_window": false,
-  "price": 476000
+  "price": null
  },
  "ICN-KIX|out|2026-12-19": {
   "airline": "Air Busan",
