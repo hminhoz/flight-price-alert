@@ -1,13 +1,4 @@
 {
- "GMP-CJU|out|2026-12-19": {
-  "airline": "제주항공",
-  "at": "2026-12-16T23:05:27+00:00",
-  "card_cond": false,
-  "dep_time": "12:50",
-  "price": 128200,
-  "seat": "특가석",
-  "source": "naver"
- },
  "GMP-CJU|out|2026-12-23": {
   "airline": "파라타항공",
   "at": "2026-12-16T23:05:47+00:00",
@@ -366,15 +357,6 @@
   "dep_time": "06:00",
   "price": 260400,
   "seat": "할인석",
-  "source": "naver"
- },
- "GMP-CJU|ret|2026-12-19": {
-  "airline": "파라타항공",
-  "at": "2026-12-18T14:29:26+00:00",
-  "card_cond": false,
-  "dep_time": "21:10",
-  "price": 84400,
-  "seat": "특가석",
   "source": "naver"
  },
  "GMP-CJU|ret|2026-12-20": {
