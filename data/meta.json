@@ -6,44 +6,49 @@
    3082
   ],
   "495657895:h": [
-   "d35071b92353",
-   "1c0d12b8512a"
+   "baf27e1e3757",
+   "9369991111f0"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-19T18:54:24+00:00",
+ "cycle_started_at": "2026-12-19T22:33:16+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-19T18:54:24+00:00",
+ "last_cycle_done_at": "2026-12-19T22:33:16+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-19T18:55:02+00:00",
+  "at": "2026-12-19T22:34:51+00:00",
   "by_route": {
-   "GMP-CJU": "GMP-CJU 2026-12-23: 'NoneType' object has no attribute 'text'",
+   "GMP-CJU": "GMP-CJU 2026-12-24: 'NoneType' object has no attribute 'text'",
    "GMP-HND": "GMP-HND 2026-12-23: 'NoneType' object has no attribute 'text'",
    "GMP-KIX": "GMP-KIX 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-CTS": "ICN-CTS 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-DAD": "ICN-DAD 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-FUK": "ICN-FUK 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-HAN": "ICN-HAN 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-HKG": "ICN-HKG 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-KIX": "ICN-KIX 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-MFM": "ICN-MFM 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-MYJ": "ICN-MYJ 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-NGO": "ICN-NGO 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-NRT": "ICN-NRT 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-OKA": "ICN-OKA 2026-12-23: 'NoneType' object has no attribute 'text'",
-   "ICN-SGN": "ICN-SGN 2026-12-23: 'NoneType' object has no attribute 'text'"
+   "GMP-TSA": "GMP-TSA 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-BKK": "ICN-BKK 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-CTS": "ICN-CTS 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-DAD": "ICN-DAD 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-DPS": "ICN-DPS 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-FUK": "ICN-FUK 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-HAN": "ICN-HAN 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-HKG": "ICN-HKG 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-KIX": "ICN-KIX 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-MFM": "ICN-MFM 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-MYJ": "ICN-MYJ 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-NGO": "ICN-NGO 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-NRT": "ICN-NRT 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-OKA": "ICN-OKA 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-SGN": "ICN-SGN 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "ICN-TPE": "ICN-TPE 2026-12-24: 'NoneType' object has no attribute 'text'"
   },
   "kinds": {
-   "오류 AttributeError": 15
+   "오류 AttributeError": 33,
+   "응답에 항공편 없음": 6
   }
  },
  "last_failure_alert": "2026-12-19T18:55:04+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 15,
-  "legs": 15,
+  "failed": 33,
+  "legs": 39,
   "legs_new": 0,
   "legs_ok": 0,
   "naver_new": 0,
@@ -51,8 +56,8 @@
   "rt_cheaper": 0,
   "rt_ok": 0,
   "rt_pool": 65,
-  "search_min": 0.6,
-  "skipped": 1685,
+  "search_min": 1.6,
+  "skipped": 1661,
   "stopped": "연속 실패 12건"
  },
  "naver_cursor": 63,
@@ -63,11 +68,6 @@
  "naver_runs": 0,
  "naver_total": 111,
  "recent_runs": [
-  {
-   "at": "2026-12-17T21:31:53+00:00",
-   "attempted": 28,
-   "failed": 26
-  },
   {
    "at": "2026-12-18T01:00:50+00:00",
    "attempted": 22,
@@ -112,6 +112,11 @@
    "at": "2026-12-19T18:55:02+00:00",
    "attempted": 15,
    "failed": 15
+  },
+  {
+   "at": "2026-12-19T22:34:51+00:00",
+   "attempted": 39,
+   "failed": 33
   }
  ],
  "rt_shape": {
