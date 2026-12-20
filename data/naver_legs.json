@@ -136,7 +136,7 @@
  },
  "GMP-CJU|out|2027-01-16": {
   "airline": "이스타항공",
-  "at": "2026-12-17T12:55:08+00:00",
+  "at": "2026-12-20T18:57:43+00:00",
   "card_cond": false,
   "dep_time": "12:50",
   "price": 130400,
@@ -270,12 +270,12 @@
   "source": "naver"
  },
  "GMP-CJU|out|2027-02-12": {
-  "airline": "트리니티항공",
-  "at": "2026-12-17T13:02:47+00:00",
+  "airline": "에어서울",
+  "at": "2026-12-20T18:58:03+00:00",
   "card_cond": false,
-  "dep_time": "06:20",
-  "price": 116600,
-  "seat": "할인석",
+  "dep_time": "06:00",
+  "price": 110200,
+  "seat": "특가석",
   "source": "naver"
  },
  "GMP-CJU|out|2027-02-13": {
@@ -356,15 +356,6 @@
   "card_cond": false,
   "dep_time": "06:00",
   "price": 259200,
-  "seat": "할인석",
-  "source": "naver"
- },
- "GMP-CJU|ret|2026-12-20": {
-  "airline": "제주항공",
-  "at": "2026-12-19T08:49:47+00:00",
-  "card_cond": false,
-  "dep_time": "20:55",
-  "price": 167000,
   "seat": "할인석",
   "source": "naver"
  },
@@ -505,9 +496,9 @@
  },
  "GMP-CJU|ret|2027-01-05": {
   "airline": "이스타항공",
-  "at": "2026-12-17T13:08:27+00:00",
+  "at": "2026-12-20T18:58:26+00:00",
   "card_cond": false,
-  "dep_time": "21:20",
+  "dep_time": "21:25",
   "price": 59400,
   "seat": "특가석",
   "source": "naver"
