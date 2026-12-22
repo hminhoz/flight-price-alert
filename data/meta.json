@@ -5,97 +5,84 @@
    3086
   ],
   "495657895:h": [
-   "89e21e8b2cd2"
+   "95de4fbbc881"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-21T19:57:34+00:00",
+ "cycle_started_at": "2026-12-22T02:25:25+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-21T19:57:34+00:00",
+ "last_cycle_done_at": "2026-12-22T02:25:25+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-21T19:59:12+00:00",
+  "at": "2026-12-22T02:28:02+00:00",
   "by_route": {
-   "GMP-CJU": "GMP-CJU 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "GMP-KIX": "GMP-KIX 2026-12-25: 'NoneType' object has no attribute 'text'",
-   "GMP-TSA": "GMP-TSA 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-BKK": "ICN-BKK 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-CTS": "ICN-CTS 2026-12-25: 'NoneType' object has no attribute 'text'",
-   "ICN-DAD": "ICN-DAD 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-DMK": "ICN-DMK 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-DPS": "ICN-DPS 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-FUK": "ICN-FUK 2026-12-24: 'NoneType' object has no attribute 'text'",
+   "GMP-CJU": "GMP-CJU 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "GMP-HND": "HND-GMP 2026-12-26: 'NoneType' object has no attribute 'text'",
+   "GMP-KIX": "KIX-GMP 2026-12-26: 'NoneType' object has no attribute 'text'",
+   "GMP-TSA": "GMP-TSA 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "ICN-BKK": "ICN-BKK 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "ICN-CTS": "CTS-ICN 2026-12-26: 'NoneType' object has no attribute 'text'",
+   "ICN-DAD": "ICN-DAD 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "ICN-DMK": "ICN-DMK 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "ICN-DPS": "ICN-DPS 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "ICN-FUK": "ICN-FUK 2026-12-25: 'NoneType' object has no attribute 'text'",
    "ICN-HAN": "ICN-HAN 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-HKG": "ICN-HKG 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-KIX": "ICN-KIX 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-MFM": "ICN-MFM 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-MYJ": "ICN-MYJ 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-NGO": "ICN-NGO 2026-12-25: 'NoneType' object has no attribute 'text'",
-   "ICN-OKA": "ICN-OKA 2026-12-25: 'NoneType' object has no attribute 'text'",
-   "ICN-SGN": "ICN-SGN 2026-12-24: 'NoneType' object has no attribute 'text'",
-   "ICN-TPE": "ICN-TPE 2026-12-24: 'NoneType' object has no attribute 'text'"
+   "ICN-HKG": "ICN-HKG 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "ICN-KIX": "ICN-KIX 2026-12-23: 'NoneType' object has no attribute 'text'",
+   "ICN-MFM": "ICN-MFM 2026-12-23: 'NoneType' object has no attribute 'text'",
+   "ICN-MYJ": "ICN-MYJ 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "ICN-NGO": "NGO-ICN 2026-12-26: 'NoneType' object has no attribute 'text'",
+   "ICN-NRT": "ICN-NRT 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "ICN-OKA": "ICN-OKA 2026-12-26: 'NoneType' object has no attribute 'text'",
+   "ICN-SGN": "ICN-SGN 2026-12-25: 'NoneType' object has no attribute 'text'",
+   "ICN-TPE": "ICN-TPE 2026-12-25: 'NoneType' object has no attribute 'text'"
   },
   "kinds": {
-   "오류 AttributeError": 34,
-   "응답에 항공편 없음": 5
+   "오류 AttributeError": 58,
+   "응답에 항공편 없음": 11
   }
  },
- "last_failure_alert": "2026-12-21T20:02:16+00:00",
+ "last_failure_alert": "2026-12-22T02:29:16+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 34,
-  "legs": 45,
+  "failed": 58,
+  "legs": 69,
   "legs_new": 0,
-  "legs_ok": 5,
+  "legs_ok": 0,
   "naver_new": 0,
   "rt_asked": 42,
   "rt_cheaper": 0,
   "rt_ok": 0,
   "rt_pool": 65,
-  "search_min": 1.6,
-  "skipped": 1655,
+  "search_min": 2.6,
+  "skipped": 1631,
   "stopped": "연속 실패 12건"
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-22",
  "naver_dstat": {
-  "out": [
-   1,
-   143,
-   1
-  ],
-  "out·왕복형": [
-   1,
-   143,
+  "ret": [
+   2,
+   80,
    0
   ],
-  "ret": [
-   7,
-   1659,
-   5
-  ],
   "ret·왕복형": [
-   7,
-   1659,
+   2,
+   80,
    0
   ],
   "세션1": [
-   8,
-   800,
-   8
+   2,
+   200,
+   2
   ]
  },
  "naver_last_run": "2026-12-22",
  "naver_remain": 0,
- "naver_runs": 1,
+ "naver_runs": 2,
  "naver_total": 109,
  "recent_runs": [
-  {
-   "at": "2026-12-19T18:55:02+00:00",
-   "attempted": 15,
-   "failed": 15
-  },
   {
    "at": "2026-12-19T22:34:51+00:00",
    "attempted": 39,
@@ -140,6 +127,11 @@
    "at": "2026-12-21T19:59:12+00:00",
    "attempted": 45,
    "failed": 34
+  },
+  {
+   "at": "2026-12-22T02:28:02+00:00",
+   "attempted": 69,
+   "failed": 58
   }
  ],
  "rt_shape": {
