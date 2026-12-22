@@ -67,6 +67,38 @@ def _get(seq, idx, default=None):
         return default
 
 
+import re as _re
+_CB = _re.compile(r"AF_initDataCallback\(\s*\{\s*key:\s*['\"]([^'\"]+)['\"]")
+
+
+def _find_callback(html: str, key: str) -> str | None:
+    """`AF_initDataCallback({key: 'ds:1', ... data: …})` 본문을 class 없이 찾는다."""
+    for m in _CB.finditer(html):
+        if m.group(1) != key:
+            continue
+        end = html.find("</script>", m.start())
+        return html[m.start(): end if end > 0 else len(html)]
+    return None
+
+
+def page_summary(html: str, status=None, url: str = "") -> dict:
+    """결과 블록이 없는 응답의 **진단 요약** (v2.66). 무엇이 왔는지 데이터에 남긴다.
+
+    Actions 로그는 밖에서 못 보니, 고칠 근거를 저장소에 남겨야 한다.
+    본문 전체는 크므로 앞부분과 구조 단서만.
+    """
+    m = _re.search(r"<title[^>]*>(.*?)</title>", html or "", _re.S | _re.I)
+    classes = sorted(set(_re.findall(r"<script[^>]*class=\"([^\"]{1,40})\"", html or "")))[:20]
+    keys = sorted(set(k for k in _CB.findall(html or "")))[:30]
+    return {
+        "status": status, "url": (url or "")[:200], "len": len(html or ""),
+        "title": (m.group(1).strip()[:120] if m else ""),
+        "script_classes": classes, "callback_keys": keys,
+        "has_ds1_text": "ds:1" in (html or ""),
+        "head": (html or "")[:3000],
+    }
+
+
 def extract_payload(html: str):
     """HTML에서 ds:1 스크립트의 JSON 페이로드를 꺼낸다.
 
@@ -79,9 +111,15 @@ def extract_payload(html: str):
         from selectolax.parser import HTMLParser as LexborHTMLParser
 
     script = LexborHTMLParser(html).css_first(r"script.ds\:1")
-    if script is None:
-        return False
-    js = script.text()
+    if script is not None:
+        js = script.text()
+    else:
+        # **스크립트에 class가 없어도 찾는다** (v2.66). 12/17 실패의 직접 원인은
+        # 응답에 `script.ds:1`이 없다는 것(라이브러리 파서가 None.text()로 죽음).
+        # 구글이 class 속성만 뺐다면 본문의 `AF_initDataCallback({key: 'ds:1'`는 남는다.
+        js = _find_callback(html, "ds:1")
+        if js is None:
+            return False
     if "data:" not in js:
         return False
     data = js.split("data:", 1)[1].rsplit(",", 1)[0]

@@ -14,7 +14,7 @@ import os
 import sys
 
 from app import engine, notify
-from app.search import (Blocked, NoFlightData, SearchError, error_kinds,
+from app.search import (Blocked, NoFlightData, SearchError, diag_pages, error_kinds,
                         polite_delay, pop_rejected, search_leg,
                         search_roundtrip)
 from app.settings import load
@@ -207,7 +207,12 @@ def main() -> int:
             return
         # 차단이든 다른 오류든 **연속 실패면 멈춘다** (v2.65). v2.64는 차단으로 확인된
         # 것만 셌는데, 12/17 실행은 차단 판정에 안 걸리는 실패로 75분을 다 썼다.
-        if err is not None and not isinstance(err, NoFlightData):
+        # 단 '결과 블록 없음'(페이지 형식 문제)은 세지 않는다 (v2.66) — 12/17 실측 그 실패는
+        # 실행에 따라 일부 성공이 섞였다(89건 중 52건). 연속 12건에서 끊으면 그 성공까지
+        # 버린다. 이 경우는 시간 상한이 실행을 지킨다.
+        if (err is not None and not isinstance(err, NoFlightData)
+                and "NoResultBlock" not in repr(getattr(err, "__cause__", None))
+                and "NoResultBlock" not in str(type(err))):
             brk["streak"] += 1
             if brk["streak"] >= cfg.block_stop_after and not brk["stop"]:
                 brk["stop"] = True
@@ -274,6 +279,14 @@ def main() -> int:
         "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "kinds": error_kinds(), "by_route": dict(sorted(last_errors.items())),
     }
+    # 결과 블록 없는 응답의 실물 요약 (v2.66) — 페이지 형식 문제를 고칠 근거
+    pages = diag_pages()
+    if pages:
+        import json as _json
+        from pathlib import Path as _P
+        _P("data/google_page_diag.json").write_text(
+            _json.dumps({"at": state.meta["last_errors"]["at"], "pages": pages},
+                        ensure_ascii=False, indent=1), encoding="utf-8")
     log.info("검색 완료: %d 시도 → 가격확보 %d / 조건불일치 %d / 실패 %d / 데이터없음 %d",
              attempted, sum(v[0] for v in stats.values()), sum(v[1] for v in stats.values()),
              failed, sum(v[3] for v in stats.values()))

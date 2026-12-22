@@ -182,7 +182,8 @@ def search_leg(
                         origin, dest, date, attempt + 1, retries, e)
             time.sleep(wait)
     if last_err is not None:
-        note_error(f"오류 {type(last_err).__name__}")
+        if not isinstance(last_err, NoResultBlock):
+            note_error(f"오류 {type(last_err).__name__}")
         raise SearchError(f"{origin}-{dest} {date}: {last_err}") from last_err
     if soft_fails:
         raise NoFlightData(f"{origin}-{dest} {date}")
@@ -237,6 +238,17 @@ def error_kinds() -> dict:
 
 
 REQUEST_TIMEOUT = 20      # 초
+_last_page: dict = {}     # 마지막 응답의 상태·주소 (진단용)
+_diag_pages: list = []    # 결과 블록 없는 응답 요약, 실행당 최대 3건 (v2.66)
+
+
+class NoResultBlock(RuntimeError):
+    """응답에 항공편 데이터 블록(ds:1)이 없다 — 구글 페이지 구조가 바뀌었거나 다른 페이지."""
+
+
+def diag_pages() -> list:
+    with _err_lock:
+        return list(_diag_pages)
 
 _BLOCK_MARKS = ("unusual traffic", "/sorry/", "detected unusual", "captcha",
                 "비정상적인 트래픽", "consent.google")
@@ -263,6 +275,7 @@ def _get(params: dict) -> str:
         note_error(f"구글 HTTP {code}")
         raise RuntimeError(f"HTTP {code}")
     html = res.text
+    _last_page["status"], _last_page["url"] = code, url
     head = html[:20000].lower()
     if "consent.google" in url or any(m in head for m in _BLOCK_MARKS):
         if "ds:1" not in html:          # 정상 결과 페이지엔 데이터 블록이 있다
@@ -313,6 +326,17 @@ def _parse_both(html):
     from fast_flights.parser import parse
     from .gparse import parse_tolerant
 
+    from .gparse import extract_payload, page_summary
+    # 결과 블록이 아예 없으면 두 파서 모두 소용없다 — 원인을 남기고 분명한 오류로 (v2.66).
+    # 예전엔 라이브러리 안에서 `'NoneType' object has no attribute 'text'`로 죽어
+    # 무슨 일인지 알 수 없었다.
+    if extract_payload(html) is False:
+        with _err_lock:
+            if len(_diag_pages) < 3:
+                _diag_pages.append(page_summary(html, _last_page.get("status"),
+                                                _last_page.get("url", "")))
+        note_error("결과 블록 없음")
+        raise NoResultBlock(f"len={len(html)}")
     std = std_err = None
     try:
         std = parse(html)

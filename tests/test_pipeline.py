@@ -181,6 +181,7 @@ def main():
     test_bali_route()
     test_taipei_two_airports()
     test_block_detection_and_stop()
+    test_no_result_block_diag()
 
     print("\n=== 전체 통과 ===")
 
@@ -2610,12 +2611,39 @@ def test_block_detection_and_stop():
     assert 'brk["streak"] >= cfg.block_stop_after' in body
     assert 'if brk["stop"]:\n            return leg, None, "skip"' in body
     # v2.65: 차단이 아닌 실패도 연속이면 멈춘다 · 검색 시간 상한 · 요청 타임아웃
-    assert 'if err is not None and not isinstance(err, NoFlightData):' in body
+    assert 'if (err is not None and not isinstance(err, NoFlightData)' in body
     assert '_time.monotonic() - _t0 > _budget' in body
     assert cfg.search_budget_min * 60 + 15 * 60 + cfg.naver_budget_min * 60 < 72 * 60
     import inspect
     assert "timeout=REQUEST_TIMEOUT" in inspect.getsource(S._get)
     print("OK 구글 차단: 감지 · 재시도 안 함 · 연속이면 중단 · 원인 기록")
+
+
+def test_no_result_block_diag():
+    """응답에 결과 블록(ds:1)이 없을 때 (v2.66, 12/17 실제 실패).
+
+    - class 없이 `AF_initDataCallback({key: 'ds:1'`만 있으면 그걸 찾아 읽는다
+    - 아예 없으면 분명한 오류(NoResultBlock) + 진단 요약을 남긴다
+    """
+    import json as _json
+    from app import gparse as G, search as S
+    payload = [None, None, None, [[]]]
+    html = ("<html><head><title>Google Flights</title></head><body>"
+            "<script nonce=\"x\">AF_initDataCallback({key: 'ds:1', hash: '1', data:"
+            + _json.dumps(payload) + ", sideChannel: {}});</script></body></html>")
+    assert G.extract_payload(html) == payload            # class 없어도 찾는다
+    bad = "<html><head><title>Something else</title></head><body>hi</body></html>"
+    assert G.extract_payload(bad) is False
+    S._diag_pages.clear()
+    try:
+        S._parse_both(bad)
+        assert False, "결과 블록이 없는데 통과했다"
+    except S.NoResultBlock:
+        pass
+    d = S.diag_pages()
+    assert d and d[0]["title"] == "Something else" and d[0]["has_ds1_text"] is False, d
+    assert S.error_kinds().get("결과 블록 없음", 0) >= 1
+    print("OK 결과 블록 없음: class 없는 스크립트도 탐색 · 진단 요약 저장")
 
 
 if __name__ == "__main__":
