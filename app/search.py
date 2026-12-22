@@ -169,6 +169,8 @@ def search_leg(
             time.sleep(1.0 + random.uniform(0, 1.0))
         except Blocked:
             raise                # 차단은 재시도하지 않는다 — 두드릴수록 길어진다 (v2.64)
+        except (NoResultBlock, Transient):
+            raise                # 페이지 단위 짧은 재시도를 이미 3번 했다 (v2.68)
         except _soft:
             soft_fails += 1
             if soft_fails >= 2:
@@ -238,6 +240,19 @@ def error_kinds() -> dict:
 
 
 REQUEST_TIMEOUT = 20      # 초
+# 구글 동의(consent) 쿠키 — 없으면 일부 지역 IP에서 결과 없는 동의 화면이 온다.
+# 값은 fli 라이브러리(0.11.1)가 쓰는 것. 구글이 바꾸면 갱신할 것 (v2.68).
+SOCS_COOKIE = "CAISNQgQEitib3FfaWRlbnRpdHlmcm9udGVuZHVpc2VydmVyXzIwMjQwMzE3LjA5X3AwGgJlbiADGgYIgLC_rwY"
+PAGE_ATTEMPTS = 3
+PAGE_BACKOFF = (0.5, 1.5)
+
+
+class Transient(RuntimeError):
+    """곧 다시 하면 풀리는 응답(확인 페이지). 짧게 쉬고 같은 요청을 다시 한다."""
+
+    def __init__(self, kind: str):
+        super().__init__(kind)
+        self.kind = kind
 _last_page: dict = {}     # 마지막 응답의 상태·주소 (진단용)
 _diag_pages: list = []    # 결과 블록 없는 응답 요약, 실행당 최대 3건 (v2.66)
 
@@ -262,12 +277,19 @@ def _get(params: dict) -> str:
     client = Client(impersonate="chrome_145", impersonate_os="macos",
                     referer=True, cookie_store=True, timeout=REQUEST_TIMEOUT)
     try:
-        res = client.get("https://www.google.com/travel/flights", params=params)
+        res = client.get("https://www.google.com/travel/flights", params=params,
+                         cookies={"SOCS": SOCS_COOKIE} if SOCS_COOKIE else None)
     except Exception as e:  # noqa: BLE001
         note_error(f"연결 {type(e).__name__}")
         raise
     code = getattr(res, "status_code", 200) or 200
     url = str(getattr(res, "url", "") or "")
+    # "Verifying..." 봇 확인(/sgsync)은 **일시적** (v2.68). 12/22 진단 4건 중 2건이 이것.
+    # fli(구글 항공권 라이브러리, 2026-11-25 실측): 같은 요청을 새 쿠키로 다시 하면
+    # 바로 풀린다. 우리는 요청마다 클라이언트를 새로 만드니 쿠키가 늘 새것 — 재시도만 하면 된다.
+    if "/sgsync" in url:
+        note_error("확인 페이지(Verifying)")
+        raise Transient("verifying")
     if code == 429 or code == 403 or "/sorry/" in url:
         note_error(f"차단 HTTP {code}")
         raise Blocked(f"HTTP {code} {url[:80]}")
@@ -300,7 +322,35 @@ def _run_query(q, korea_market=False):
     params = dict(q.params())
     if korea_market:
         params["gl"] = "KR"
-    return _parse_both(_get(params))
+    return _parse_both(_fetch_page(params))
+
+
+def _fetch_page(params: dict) -> str:
+    """결과 블록(ds:1)이 든 페이지가 올 때까지 **짧게** 최대 3번 (v2.68).
+
+    12/22 실측: 응답의 절반 이상이 결과 블록 없는 페이지(ds:0만) 또는 확인 페이지.
+    fli 라이브러리 기록으로는 같은 요청을 몇 초 뒤 다시 하면 대개 결과가 온다.
+    예전엔 search_leg의 느린 재시도(1~2초 + 지수 대기, 2회)만 있었다.
+    끝내 없으면 마지막 페이지를 그대로 돌려준다 — 진단·새 형식 탐색은 _parse_both가.
+    """
+    from .gparse import extract_payload
+    html = ""
+    for a in range(PAGE_ATTEMPTS):
+        try:
+            html = _get(params)
+        except Transient:
+            html = ""
+        else:
+            if extract_payload(html) is not False:
+                if a:
+                    note_error("재요청으로 복구")
+                return html
+        if a + 1 < PAGE_ATTEMPTS:
+            time.sleep(PAGE_BACKOFF[min(a, len(PAGE_BACKOFF) - 1)])
+    if not html:
+        note_error("확인 페이지 연속")
+        raise Transient("verifying")
+    return html
 
 
 def fetch_by_tfs(tfs: str, currency: str = "KRW", korea: bool = True):
@@ -312,7 +362,7 @@ def fetch_by_tfs(tfs: str, currency: str = "KRW", korea: bool = True):
     params = {"tfs": tfs, "curr": currency, "hl": "ko"}
     if korea:
         params["gl"] = "KR"
-    return _parse_both(_get(params))
+    return _parse_both(_fetch_page(params))
 
 
 def _parse_both(html):

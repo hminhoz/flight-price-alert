@@ -211,9 +211,9 @@ def main() -> int:
         # 단 '결과 블록 없음'(페이지 형식 문제)은 세지 않는다 (v2.66) — 12/17 실측 그 실패는
         # 실행에 따라 일부 성공이 섞였다(89건 중 52건). 연속 12건에서 끊으면 그 성공까지
         # 버린다. 이 경우는 시간 상한이 실행을 지킨다.
-        if (err is not None and not isinstance(err, NoFlightData)
-                and "NoResultBlock" not in repr(getattr(err, "__cause__", None))
-                and "NoResultBlock" not in str(type(err))):
+        _page = type(err).__name__ in ("NoResultBlock", "Transient") or \
+            "NoResultBlock" in repr(getattr(err, "__cause__", None))
+        if err is not None and not isinstance(err, NoFlightData) and not _page:
             brk["streak"] += 1
             if brk["streak"] >= cfg.block_stop_after and not brk["stop"]:
                 brk["stop"] = True

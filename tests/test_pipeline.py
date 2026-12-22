@@ -183,6 +183,7 @@ def main():
     test_block_detection_and_stop()
     test_no_result_block_diag()
     test_new_format_scan()
+    test_page_retry_and_verifying()
 
     print("\n=== 전체 통과 ===")
 
@@ -2557,7 +2558,8 @@ def test_block_detection_and_stop():
 
     class FakeClient:
         def __init__(self, *a, **k): pass
-        def get(self, url, params=None):
+        def get(self, url, params=None, cookies=None):
+            FakeClient.cookies = cookies
             return FakeClient.res
 
     orig, calls = primp.Client, []
@@ -2614,7 +2616,7 @@ def test_block_detection_and_stop():
     assert 'brk["streak"] >= cfg.block_stop_after' in body
     assert 'if brk["stop"]:\n            return leg, None, "skip"' in body
     # v2.65: 차단이 아닌 실패도 연속이면 멈춘다 · 검색 시간 상한 · 요청 타임아웃
-    assert 'if (err is not None and not isinstance(err, NoFlightData)' in body
+    assert 'if err is not None and not isinstance(err, NoFlightData) and not _page:' in body
     assert '_time.monotonic() - _t0 > _budget' in body
     assert 'seen if lg.date > _near else ""' in body        # 먼 날짜는 오래 안 본 것부터 (v2.67)
     assert cfg.search_budget_min * 60 + 15 * 60 + cfg.naver_budget_min * 60 < 72 * 60
@@ -2677,6 +2679,55 @@ def test_new_format_scan():
     shape = G.block_shape(html)["ds:0"]
     assert shape["code_paths"] and shape["code_paths"][0][1] == "ICN", shape
     print("OK 새 형식(ds:0만): 항공편 목록 탐색 · 진단에 블록 생김새")
+
+
+def test_page_retry_and_verifying():
+    """결과 블록 없는 페이지·확인 페이지는 짧게 다시 요청한다 (v2.68).
+
+    12/22 진단: 실패 응답 = ds:0만 있는 1.36MB 페이지, 또는 "Verifying..."(/sgsync).
+    fli 라이브러리 실측: 같은 요청을 새 쿠키로 곧 다시 하면 대개 결과가 온다.
+    """
+    from types import SimpleNamespace as NS
+    from app import search as S
+    import primp
+    good = "<script class=\"ds:1\">AF_initDataCallback({key:1, data:[null,null,null,[[]]], sideChannel:{}});</script>"
+    shell = "<html><title>Google Flights</title><script class=\"ds:0\">x</script></html>"
+    seq = []
+
+    class FakeClient:
+        def __init__(self, *a, **k): pass
+        def get(self, url, params=None, cookies=None):
+            assert cookies and cookies.get("SOCS"), "동의 쿠키를 안 보냈다"
+            return seq.pop(0)
+
+    orig_c, orig_b = primp.Client, S.PAGE_BACKOFF
+    primp.Client, S.PAGE_BACKOFF = FakeClient, (0, 0)
+    try:
+        # 확인 페이지 → 결과 없는 페이지 → 정상: 세 번째에 성공
+        seq[:] = [NS(status_code=200, url="https://www.google.com/sgsync?url=x", text="Verifying..."),
+                  NS(status_code=200, url="https://www.google.com/travel/flights", text=shell),
+                  NS(status_code=200, url="https://www.google.com/travel/flights", text=good)]
+        assert S._fetch_page({}) == good and not seq
+        # 세 번 다 확인 페이지 → Transient (차단과 달리 연속 실패 중단에 안 센다)
+        seq[:] = [NS(status_code=200, url="https://www.google.com/sgsync", text="Verifying...")] * 3
+        try:
+            S._fetch_page({})
+            assert False
+        except S.Transient:
+            pass
+        # 세 번 다 결과 없는 페이지 → 마지막 페이지를 돌려주고, _parse_both가 NoResultBlock
+        seq[:] = [NS(status_code=200, url="https://www.google.com/travel/flights", text=shell)] * 3
+        html = S._fetch_page({})
+        try:
+            S._parse_both(html)
+            assert False
+        except S.NoResultBlock:
+            pass
+    finally:
+        primp.Client, S.PAGE_BACKOFF = orig_c, orig_b
+    k = S.error_kinds()
+    assert k.get("재요청으로 복구", 0) >= 1 and k.get("확인 페이지(Verifying)", 0) >= 4, k
+    print("OK 페이지 재요청: 확인 페이지·결과 없는 페이지는 짧게 3번 · 동의 쿠키")
 
 
 if __name__ == "__main__":
