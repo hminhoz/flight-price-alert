@@ -2,85 +2,78 @@
  "baseline_metric": "pay-v2",
  "board_ids": {
   "495657895": [
-   3115,
-   3116,
-   3117,
-   3118,
-   3119,
-   3120,
-   3121,
-   3122,
-   3123,
-   3124
+   3145,
+   3146,
+   3147,
+   3148,
+   3149,
+   3150,
+   3151
   ],
   "495657895:h": [
-   "528f6c340d11",
-   "57a6ae667105",
-   "6619b41b01fc",
-   "5174df418e55",
-   "28ea23b46d30",
-   "c830c498d1e8",
-   "28b7a6cfb65d",
-   "040d129b2b1a",
-   "bd80b44629b2",
-   "5a99bd8211f2"
+   "6bb06f107a49",
+   "4acaf8b4a7a8",
+   "ec1b74859963",
+   "331133fc075d",
+   "72562c3545be",
+   "f8f258b7ce22",
+   "bad9dd543c9c"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-22T12:25:53+00:00",
+ "cycle_started_at": "2026-12-22T13:42:13+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-22T12:25:53+00:00",
+ "last_cycle_done_at": "2026-12-22T13:42:13+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-22T12:55:58+00:00",
+  "at": "2026-12-22T14:12:16+00:00",
   "by_route": {
-   "GMP-CJU": "Transient: verifying",
-   "GMP-HND": "NoResultBlock: len=1363808",
-   "GMP-KIX": "NoResultBlock: len=1374913",
-   "GMP-TSA": "Transient: verifying",
-   "ICN-BKK": "Transient: verifying",
-   "ICN-CNX": "NoResultBlock: len=1358734",
-   "ICN-CTS": "NoResultBlock: len=1363381",
-   "ICN-DAD": "Transient: verifying",
-   "ICN-DMK": "NoResultBlock: len=1363500",
-   "ICN-DPS": "NoResultBlock: len=1358352",
+   "GMP-CJU": "NoResultBlock: len=1364277",
+   "GMP-HND": "Transient: verifying",
+   "GMP-KIX": "Transient: verifying",
+   "ICN-CNX": "NoResultBlock: len=1358977",
+   "ICN-CTS": "NoResultBlock: len=1375396",
+   "ICN-DAD": "NoResultBlock: len=1364148",
+   "ICN-DMK": "NoResultBlock: len=1364417",
    "ICN-FUK": "Transient: verifying",
-   "ICN-HAN": "NoResultBlock: len=1363932",
-   "ICN-HKG": "NoResultBlock: len=1363548",
-   "ICN-KIX": "Transient: verifying",
+   "ICN-HAN": "Transient: verifying",
+   "ICN-HKG": "Transient: verifying",
+   "ICN-KIX": "NoResultBlock: len=1358980",
    "ICN-KOJ": "Transient: verifying",
-   "ICN-MFM": "NoResultBlock: len=1363527",
+   "ICN-MFM": "NoResultBlock: len=1364024",
    "ICN-MYJ": "Transient: verifying",
    "ICN-NGO": "Transient: verifying",
-   "ICN-NRT": "NoResultBlock: len=1358214",
-   "ICN-OKA": "NoResultBlock: len=1363907",
-   "ICN-SGN": "NoResultBlock: len=1363714",
-   "ICN-TPE": "NoResultBlock: len=1363664"
+   "ICN-NRT": "Transient: verifying",
+   "ICN-OKA": "NoResultBlock: len=1364380",
+   "ICN-SGN": "NoResultBlock: len=1364074",
+   "ICN-TPE": "NoResultBlock: len=1366425"
   },
   "kinds": {
-   "결과 블록 없음": 55,
-   "응답에 항공편 없음": 252,
-   "재요청으로 복구": 631,
-   "확인 페이지 연속": 32,
-   "확인 페이지(Verifying)": 391
+   "결과 블록 없음": 22,
+   "구글 오류응답(ds:1)": 140,
+   "응답에 항공편 없음": 377,
+   "재요청으로 복구": 647,
+   "확인 페이지 연속": 23,
+   "확인 페이지(Verifying)": 385
   }
  },
  "last_failure_alert": "2026-12-22T09:38:09+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 87,
-  "legs": 545,
+  "failed": 45,
+  "legs": 488,
   "legs_new": 0,
-  "legs_ok": 178,
+  "legs_ok": 57,
   "naver_new": 0,
-  "rt_asked": 127,
-  "rt_cheaper": 3,
-  "rt_ok": 5,
-  "rt_pool": 132,
+  "rt_asked": 56,
+  "rt_cheaper": 0,
+  "rt_ok": 1,
+  "rt_pool": 62,
   "search_min": 30.1,
-  "skipped": 1325,
-  "stopped": "시간 상한 30분"
+  "skipped": 1382,
+  "stopped": "시간 상한 30분",
+  "total_min": 31.0
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-22",
@@ -90,11 +83,6 @@
  "naver_runs": 5,
  "naver_total": 109,
  "recent_runs": [
-  {
-   "at": "2026-12-20T18:57:10+00:00",
-   "attempted": 155,
-   "failed": 92
-  },
   {
    "at": "2026-12-20T22:54:11+00:00",
    "attempted": 56,
@@ -139,21 +127,26 @@
    "at": "2026-12-22T12:55:58+00:00",
    "attempted": 545,
    "failed": 87
+  },
+  {
+   "at": "2026-12-22T14:12:16+00:00",
+   "attempted": 488,
+   "failed": 45
   }
  ],
  "rt_shape": {
-  "legs1": 20,
+  "legs1": 4,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 3,
-  "gain_sum": 1911825,
-  "ok": 5,
-  "targets": 127
+  "cheaper": 0,
+  "gain_sum": 0,
+  "ok": 1,
+  "targets": 56
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
  "startup_sent": true,
- "tg_offset": 74160621
+ "tg_offset": 74160626
 }
