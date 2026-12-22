@@ -14,106 +14,82 @@
    3124
   ],
   "495657895:h": [
-   "8eabbdb7dc33",
-   "f5a24a763625",
-   "7246691e2f6c",
-   "4062cbe59923",
-   "125d59b89c94",
-   "6a59c3998e87",
-   "1f0d6fb965bb",
-   "92ac38105c27",
-   "c9749b22acc2",
-   "21a54bde4714"
+   "528f6c340d11",
+   "57a6ae667105",
+   "6619b41b01fc",
+   "5174df418e55",
+   "28ea23b46d30",
+   "c830c498d1e8",
+   "28b7a6cfb65d",
+   "040d129b2b1a",
+   "bd80b44629b2",
+   "5a99bd8211f2"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-22T11:38:28+00:00",
+ "cycle_started_at": "2026-12-22T12:25:53+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-22T11:38:28+00:00",
+ "last_cycle_done_at": "2026-12-22T12:25:53+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-22T12:08:36+00:00",
+  "at": "2026-12-22T12:55:58+00:00",
   "by_route": {
-   "GMP-CJU": "GMP-CJU 2027-01-23: len=1365131",
-   "GMP-HND": "HND-GMP 2027-01-23: len=1365526",
-   "GMP-KIX": "KIX-GMP 2027-01-23: len=1365726",
-   "GMP-TSA": "GMP-TSA 2027-01-20: len=84026",
-   "ICN-BKK": "BKK-ICN 2027-01-23: len=1360357",
-   "ICN-CNX": "ICN-CNX 2027-01-22: len=83855",
-   "ICN-CTS": "ICN-CTS 2027-01-23: len=1371092",
-   "ICN-DAD": "DAD-ICN 2027-01-23: len=83814",
-   "ICN-DMK": "ICN-DMK 2027-01-22: len=1365675",
-   "ICN-DPS": "ICN-DPS 2027-01-22: len=1365300",
-   "ICN-FUK": "FUK-ICN 2027-01-23: len=83918",
-   "ICN-HAN": "HAN-ICN 2027-01-23: len=84132",
-   "ICN-HKG": "ICN-HKG 2027-01-22: len=83922",
-   "ICN-KIX": "KIX-ICN 2027-01-23: len=1365495",
-   "ICN-KOJ": "KOJ-ICN 2027-01-23: len=1365398",
-   "ICN-MFM": "MFM-ICN 2027-01-23: len=1371444",
-   "ICN-MYJ": "ICN-MYJ 2027-01-23: len=1365013",
-   "ICN-NGO": "NGO-ICN 2027-01-23: len=83950",
-   "ICN-NRT": "NRT-ICN 2027-01-23: len=83957",
-   "ICN-OKA": "ICN-OKA 2027-01-23: len=83939",
-   "ICN-SGN": "SGN-ICN 2027-01-23: len=84037",
-   "ICN-TPE": "TPE-ICN 2027-01-23: len=1360029"
+   "GMP-CJU": "Transient: verifying",
+   "GMP-HND": "NoResultBlock: len=1363808",
+   "GMP-KIX": "NoResultBlock: len=1374913",
+   "GMP-TSA": "Transient: verifying",
+   "ICN-BKK": "Transient: verifying",
+   "ICN-CNX": "NoResultBlock: len=1358734",
+   "ICN-CTS": "NoResultBlock: len=1363381",
+   "ICN-DAD": "Transient: verifying",
+   "ICN-DMK": "NoResultBlock: len=1363500",
+   "ICN-DPS": "NoResultBlock: len=1358352",
+   "ICN-FUK": "Transient: verifying",
+   "ICN-HAN": "NoResultBlock: len=1363932",
+   "ICN-HKG": "NoResultBlock: len=1363548",
+   "ICN-KIX": "Transient: verifying",
+   "ICN-KOJ": "Transient: verifying",
+   "ICN-MFM": "NoResultBlock: len=1363527",
+   "ICN-MYJ": "Transient: verifying",
+   "ICN-NGO": "Transient: verifying",
+   "ICN-NRT": "NoResultBlock: len=1358214",
+   "ICN-OKA": "NoResultBlock: len=1363907",
+   "ICN-SGN": "NoResultBlock: len=1363714",
+   "ICN-TPE": "NoResultBlock: len=1363664"
   },
   "kinds": {
-   "결과 블록 없음": 943,
-   "응답에 항공편 없음": 111,
-   "차단 HTTP 429": 5
+   "결과 블록 없음": 55,
+   "응답에 항공편 없음": 252,
+   "재요청으로 복구": 631,
+   "확인 페이지 연속": 32,
+   "확인 페이지(Verifying)": 391
   }
  },
  "last_failure_alert": "2026-12-22T09:38:09+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
-  "blocked": 5,
-  "failed": 639,
-  "legs": 828,
+  "blocked": 0,
+  "failed": 87,
+  "legs": 545,
   "legs_new": 0,
-  "legs_ok": 69,
+  "legs_ok": 178,
   "naver_new": 0,
-  "rt_asked": 87,
-  "rt_cheaper": 1,
-  "rt_ok": 1,
-  "rt_pool": 90,
+  "rt_asked": 127,
+  "rt_cheaper": 3,
+  "rt_ok": 5,
+  "rt_pool": 132,
   "search_min": 30.1,
-  "skipped": 1042,
+  "skipped": 1325,
   "stopped": "시간 상한 30분"
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-22",
- "naver_dstat": {
-  "ret": [
-   1,
-   65,
-   1
-  ],
-  "ret·왕복형": [
-   1,
-   0,
-   0
-  ],
-  "ret·왕복형(재시도)": [
-   1,
-   65,
-   0
-  ],
-  "세션1": [
-   1,
-   100,
-   1
-  ]
- },
+ "naver_dstat": {},
  "naver_last_run": "2026-12-22",
  "naver_remain": 0,
  "naver_runs": 5,
  "naver_total": 109,
  "recent_runs": [
-  {
-   "at": "2026-12-20T13:59:53+00:00",
-   "attempted": 318,
-   "failed": 171
-  },
   {
    "at": "2026-12-20T18:57:10+00:00",
    "attempted": 155,
@@ -158,21 +134,26 @@
    "at": "2026-12-22T12:08:36+00:00",
    "attempted": 828,
    "failed": 639
+  },
+  {
+   "at": "2026-12-22T12:55:58+00:00",
+   "attempted": 545,
+   "failed": 87
   }
  ],
  "rt_shape": {
-  "legs1": 6,
+  "legs1": 20,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 1,
-  "gain_sum": 516882,
-  "ok": 1,
-  "targets": 87
+  "cheaper": 3,
+  "gain_sum": 1911825,
+  "ok": 5,
+  "targets": 127
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
  "startup_sent": true,
- "tg_offset": 74160611
+ "tg_offset": 74160621
 }

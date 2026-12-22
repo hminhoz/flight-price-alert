@@ -1,11 +1,11 @@
 {
- "at": "2026-12-22T12:08:36+00:00",
+ "at": "2026-12-22T12:55:58+00:00",
  "pages": [
   {
    "status": 200,
-   "url": "https://www.google.com/travel/flights?tfs=GhoSCjIwMjYtMTItMjNqBRIDR01QcgUSA0tJWEICAQFIAZgBAg%3D%3D&hl=en-US&curr=KRW",
-   "len": 1366713,
-   "title": "Google Flights",
+   "url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjYtMTItMjMoAGoFEgNJQ05yBRIDQktLQgIBAUgBmAEC&hl=ko&curr=KRW&gl=KR",
+   "len": 1358663,
+   "title": "Google 항공편 검색",
    "script_classes": [
     "ds:0"
    ],
@@ -16,24 +16,13 @@
    "blocks": {
     "ds:0": "JSON 해석 실패"
    },
-   "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s"
+   "head": "<!doctype html><html lang=\"ko\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-star"
   },
   {
    "status": 200,
-   "url": "https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhwSCjIwMjYtMTItMjMoAGoFEgNHTVByBRIDS0lYQgIBAUgBmAEC%26hl%3Dko%26curr%3DKRW%26gl%3DKR&sig=1797939522_AeR99zkPf_6BmGMQpOwiJ",
-   "len": 83836,
-   "title": "Verifying...",
-   "script_classes": [],
-   "callback_keys": [],
-   "has_ds1_text": false,
-   "blocks": {},
-   "head": "<html lang=\"en\"><head><title>Verifying...</title><style>.vVcr7c{animation-name:sgsync-verification-message-fade-in;animation-duration:200ms;animation-delay:2s;animation-fill-mode:both}@keyframes sgsync-verification-message-fade-in {from{opacity:0}to{opacity:1}}</style><script nonce=\"LBCPSRIpA2ndK6AfxbSCVA\">//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjogMywic291cmNlcyI6WyIiXSwic291cmNlc0NvbnRlbnQiOlsiICJdLCJuYW1lcyI6WyJjbG9zdXJlRHluYW1pY0J1dHRvbiJdLCJtYXBwaW5ncyI6IkFBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUEifQ==\n(function(){var G=function(L,A,T,l,C,U,e,w,n,m){{n=A;while(n!=53){if(n==67)return m;if(n==1)n=T<<1&5?67:L;else if(n==73)n=(T&115)==T?79:1;else if(n==A)n=73;else if(n==79)m=l,n=1;else if(n==L){a:{if((e=(w=K.trustedTypes,U),!w)||!w.createPolicy){m=e;break a}try{e=w.createPolicy(l,{createHTML:D,createScript:D,createScriptURL:D})}catch(g){if(K.console)K.console[C](g.message)}m=e}n=67}}}},K=this||self,D=function(L){return G.call(this,74,66,3,L)};while(NaN!==NaN)if(((0,eval)(function(L,A){return(A=G(74,66,5,\"ks\",\"error\",null))&&L.eval(A.createScript(\"1\"))===1?function(T){return A.createScript(T)}:function(T){return\"\"+T}}(K)(Array(Math.random()*7824|0).join(\"\\n\")+['//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjogMywic291cmNlcyI6WyIiXSwic291cmNlc0NvbnRlbnQiOlsiICJdLCJuYW1lcyI6WyJjbG9zdXJlRHluYW1pY0J1dHRvbiJdLCJtYXBwaW5ncyI6IkFBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUEifQ==',\n'(function(){/*',\n'',\n' Copyright"
-  },
-  {
-   "status": 200,
-   "url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjYtMTItMjMoAGoFEgNJQ05yBRIDTVlKQgIBAUgBmAEC&hl=en-US&curr=KRW",
-   "len": 1364694,
-   "title": "Google Flights",
+   "url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjYtMTItMjMoAGoFEgNJQ05yBRIDQ05YQgIBAUgBmAEC&hl=ko&curr=KRW&gl=KR",
+   "len": 1358195,
+   "title": "Google 항공편 검색",
    "script_classes": [
     "ds:0"
    ],
@@ -44,18 +33,7 @@
    "blocks": {
     "ds:0": "JSON 해석 실패"
    },
-   "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s"
-  },
-  {
-   "status": 200,
-   "url": "https://www.google.com/sgsync?url=https://www.google.com/travel/flights?tfs%3DGhoSCjIwMjYtMTItMjNqBRIDR01QcgUSA0NKVUICAQFIAZgBAg%253D%253D%26hl%3Den-US%26curr%3DKRW&sig=1797939536_AeR99zldlVpUHfSeCaxr",
-   "len": 83891,
-   "title": "Verifying...",
-   "script_classes": [],
-   "callback_keys": [],
-   "has_ds1_text": false,
-   "blocks": {},
-   "head": "<html lang=\"en\"><head><title>Verifying...</title><style>.vVcr7c{animation-name:sgsync-verification-message-fade-in;animation-duration:200ms;animation-delay:2s;animation-fill-mode:both}@keyframes sgsync-verification-message-fade-in {from{opacity:0}to{opacity:1}}</style><script nonce=\"MNODrhraeVgaXZdyww69Cg\">//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjogMywic291cmNlcyI6WyIiXSwic291cmNlc0NvbnRlbnQiOlsiICJdLCJuYW1lcyI6WyJjbG9zdXJlRHluYW1pY0J1dHRvbiJdLCJtYXBwaW5ncyI6IkFBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUEifQ==\n(function(){var G=function(L,A,T,l,C,U,e,w,n,m){{n=A;while(n!=53){if(n==67)return m;if(n==1)n=T<<1&5?67:L;else if(n==73)n=(T&115)==T?79:1;else if(n==A)n=73;else if(n==79)m=l,n=1;else if(n==L){a:{if((e=(w=K.trustedTypes,U),!w)||!w.createPolicy){m=e;break a}try{e=w.createPolicy(l,{createHTML:D,createScript:D,createScriptURL:D})}catch(g){if(K.console)K.console[C](g.message)}m=e}n=67}}}},K=this||self,D=function(L){return G.call(this,74,66,3,L)};while(NaN!==NaN)if(((0,eval)(function(L,A){return(A=G(74,66,5,\"ks\",\"error\",null))&&L.eval(A.createScript(\"1\"))===1?function(T){return A.createScript(T)}:function(T){return\"\"+T}}(K)(Array(Math.random()*7824|0).join(\"\\n\")+['//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjogMywic291cmNlcyI6WyIiXSwic291cmNlc0NvbnRlbnQiOlsiICJdLCJuYW1lcyI6WyJjbG9zdXJlRHluYW1pY0J1dHRvbiJdLCJtYXBwaW5ncyI6IkFBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUEifQ==',\n'(function(){/*',\n'',\n' Copyright"
+   "head": "<!doctype html><html lang=\"ko\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-star"
   }
  ]
 }
