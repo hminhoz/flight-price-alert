@@ -2,78 +2,86 @@
  "baseline_metric": "pay-v2",
  "board_ids": {
   "495657895": [
-   3145,
-   3146,
-   3147,
-   3148,
-   3149,
-   3150,
-   3151
+   3160,
+   3161,
+   3162,
+   3163,
+   3164,
+   3165,
+   3166,
+   3167,
+   3168
   ],
   "495657895:h": [
-   "6bb06f107a49",
-   "4acaf8b4a7a8",
-   "ec1b74859963",
-   "331133fc075d",
-   "72562c3545be",
-   "f8f258b7ce22",
-   "bad9dd543c9c"
+   "3c341f22a5fe",
+   "29cbc9ac9fdc",
+   "da44c76c851a",
+   "a3543656b7b9",
+   "5b8721d9f369",
+   "e88b337e9218",
+   "3af69bd78515",
+   "f8f26c13669d",
+   "60d1ddf8d3bc"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-22T13:42:13+00:00",
+ "cycle_started_at": "2026-12-22T17:15:19+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-22T13:42:13+00:00",
+ "last_cycle_done_at": "2026-12-22T17:15:19+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-22T14:12:16+00:00",
+  "at": "2026-12-22T17:45:19+00:00",
   "by_route": {
-   "GMP-CJU": "NoResultBlock: len=1364277",
-   "GMP-HND": "Transient: verifying",
-   "GMP-KIX": "Transient: verifying",
-   "ICN-CNX": "NoResultBlock: len=1358977",
-   "ICN-CTS": "NoResultBlock: len=1375396",
-   "ICN-DAD": "NoResultBlock: len=1364148",
-   "ICN-DMK": "NoResultBlock: len=1364417",
-   "ICN-FUK": "Transient: verifying",
-   "ICN-HAN": "Transient: verifying",
-   "ICN-HKG": "Transient: verifying",
-   "ICN-KIX": "NoResultBlock: len=1358980",
-   "ICN-KOJ": "Transient: verifying",
-   "ICN-MFM": "NoResultBlock: len=1364024",
-   "ICN-MYJ": "Transient: verifying",
-   "ICN-NGO": "Transient: verifying",
-   "ICN-NRT": "Transient: verifying",
-   "ICN-OKA": "NoResultBlock: len=1364380",
-   "ICN-SGN": "NoResultBlock: len=1364074",
-   "ICN-TPE": "NoResultBlock: len=1366425"
+   "GMP-CJU": "Transient: 확인 페이지",
+   "GMP-HND": "NoResultBlock: len=1363552",
+   "GMP-KIX": "NoResultBlock: len=1363567",
+   "GMP-TSA": "NoResultBlock: len=1363732",
+   "ICN-CNX": "NoFlightData: ICN-CNX 2027-01-15",
+   "ICN-CTS": "NoResultBlock: len=1363877",
+   "ICN-DAD": "NoFlightData: DAD-ICN 2027-01-10",
+   "ICN-DMK": "NoFlightData: DMK-ICN 2027-01-12",
+   "ICN-DPS": "Transient: 구글 오류응답",
+   "ICN-FUK": "NoFlightData: FUK-ICN 2027-01-16",
+   "ICN-HAN": "Transient: 구글 오류응답",
+   "ICN-HKG": "NoFlightData: HKG-ICN 2027-01-13",
+   "ICN-KIX": "NoResultBlock: len=1363608",
+   "ICN-KOJ": "Transient: 확인 페이지",
+   "ICN-MFM": "NoResultBlock: len=1363781",
+   "ICN-MYJ": "Transient: 확인 페이지",
+   "ICN-NGO": "Transient: 확인 페이지",
+   "ICN-NRT": "NoResultBlock: len=1363332",
+   "ICN-OKA": "NoResultBlock: len=1363582",
+   "ICN-SGN": "NoFlightData: SGN-ICN 2027-01-12",
+   "ICN-TPE": "NoFlightData: TPE-ICN 2027-01-12"
   },
   "kinds": {
-   "결과 블록 없음": 22,
-   "구글 오류응답(ds:1)": 140,
-   "응답에 항공편 없음": 377,
-   "재요청으로 복구": 647,
-   "확인 페이지 연속": 23,
-   "확인 페이지(Verifying)": 385
+   "응답: 결과 블록 없음": 46,
+   "응답: 구글 오류응답": 17,
+   "응답: 빈 결과": 122,
+   "응답: 확인 페이지": 25,
+   "재요청으로 복구": 9,
+   "정상 응답": 2
   }
  },
  "last_failure_alert": "2026-12-22T09:38:09+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 45,
-  "legs": 488,
+  "failed": 64,
+  "legs": 75,
   "legs_new": 0,
-  "legs_ok": 57,
+  "legs_ok": 11,
   "naver_new": 0,
-  "rt_asked": 56,
-  "rt_cheaper": 0,
-  "rt_ok": 1,
-  "rt_pool": 62,
-  "search_min": 30.1,
-  "skipped": 1382,
+  "paused_min": 28.0,
+  "pauses": 36,
+  "rt_asked": 209,
+  "rt_cheaper": 118,
+  "rt_ok": 181,
+  "rt_pool": 220,
+  "search_min": 30.0,
+  "skipped": 1795,
   "stopped": "시간 상한 30분",
-  "total_min": 31.0
+  "total_min": 45.2
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-22",
@@ -83,11 +91,6 @@
  "naver_runs": 5,
  "naver_total": 109,
  "recent_runs": [
-  {
-   "at": "2026-12-20T22:54:11+00:00",
-   "attempted": 56,
-   "failed": 47
-  },
   {
    "at": "2026-12-21T02:42:33+00:00",
    "attempted": 25,
@@ -132,21 +135,26 @@
    "at": "2026-12-22T14:12:16+00:00",
    "attempted": 488,
    "failed": 45
+  },
+  {
+   "at": "2026-12-22T17:45:19+00:00",
+   "attempted": 75,
+   "failed": 64
   }
  ],
  "rt_shape": {
-  "legs1": 4,
+  "legs1": 862,
   "legs2": 0,
   "other": 0
  },
  "rt_stats": {
-  "cheaper": 0,
-  "gain_sum": 0,
-  "ok": 1,
-  "targets": 56
+  "cheaper": 118,
+  "gain_sum": 31140307,
+  "ok": 181,
+  "targets": 209
  },
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
  "startup_sent": true,
- "tg_offset": 74160626
+ "tg_offset": 74160633
 }

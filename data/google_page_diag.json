@@ -1,39 +1,341 @@
 {
- "at": "2026-12-22T14:12:16+00:00",
+ "at": "2026-12-22T17:45:19+00:00",
  "pages": [
   {
    "status": 200,
-   "url": "https://www.google.com/travel/flights?tfs=GhoSCjIwMjYtMTItMjNqBRIDSUNOcgUSA0hBTkICAQFIAZgBAg%3D%3D&hl=en-US&curr=KRW",
-   "len": 1364242,
-   "title": "Google Flights",
+   "url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDEtMTQoAGoFEgNHTVByBRIDS0lYQgIBAUgBmAEC&hl=en-US&curr=KRW",
+   "len": 1791915,
+   "title": "Find Cheap Flights Worldwide &amp; Book Your Ticket - Google Flights",
    "script_classes": [
-    "ds:0"
+    "ds:0",
+    "ds:1",
+    "ds:2",
+    "ds:3",
+    "ds:4",
+    "ds:5",
+    "ds:6"
    ],
    "callback_keys": [
-    "ds:0"
+    "ds:0",
+    "ds:1",
+    "ds:2",
+    "ds:3",
+    "ds:4",
+    "ds:5",
+    "ds:6"
    ],
-   "has_ds1_text": false,
+   "has_ds1_text": true,
    "blocks": {
-    "ds:0": "JSON 해석 실패"
+    "ds:0": {
+     "shape": [
+      2,
+      [
+       4,
+       "NoneType",
+       "NoneType",
+       "int",
+       "str"
+      ],
+      [
+       4,
+       "int",
+       [
+        18
+       ],
+       "NoneType",
+       [
+        5
+       ]
+      ]
+     ],
+     "code_paths": [],
+     "ancestor": null
+    },
+    "ds:1": {
+     "shape": [
+      2,
+      [
+       4,
+       "NoneType",
+       "NoneType",
+       "int",
+       "str"
+      ],
+      [
+       1,
+       [
+        9
+       ]
+      ]
+     ],
+     "code_paths": [],
+     "ancestor": null
+    },
+    "ds:2": {
+     "shape": [
+      0
+     ],
+     "code_paths": [],
+     "ancestor": null
+    }
    },
-   "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s"
+   "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s",
+   "kind": "빈 결과",
+   "payload": "[[None, None, 0, 'KbAqa426KOX_8LAPuqDMEA'], [[8, None, None, None, None, None, None, None, [None, None, None, None, None, None, None, [8, 9, 10, 11, 12]]]]]"
   },
   {
    "status": 200,
-   "url": "https://www.google.com/travel/flights?tfs=GhoSCjIwMjYtMTItMjNqBRIDSUNOcgUSA1NHTkICAQFIAZgBAg%3D%3D&hl=en-US&curr=KRW",
-   "len": 1364185,
-   "title": "Google Flights",
+   "url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjYtMTItMjMoAGoFEgNJQ05yBRIDQ05YQgIBAUgBmAEC&hl=en-US&curr=KRW",
+   "len": 1845156,
+   "title": "Find Cheap Flights Worldwide &amp; Book Your Ticket - Google Flights",
    "script_classes": [
-    "ds:0"
+    "ds:0",
+    "ds:1",
+    "ds:2",
+    "ds:3",
+    "ds:4",
+    "ds:5",
+    "ds:6"
    ],
    "callback_keys": [
-    "ds:0"
+    "ds:0",
+    "ds:1",
+    "ds:2",
+    "ds:3",
+    "ds:4",
+    "ds:5",
+    "ds:6"
    ],
-   "has_ds1_text": false,
+   "has_ds1_text": true,
    "blocks": {
-    "ds:0": "JSON 해석 실패"
+    "ds:0": {
+     "shape": [
+      2,
+      [
+       4,
+       "NoneType",
+       "NoneType",
+       "int",
+       "str"
+      ],
+      [
+       4,
+       "int",
+       [
+        18
+       ],
+       "NoneType",
+       [
+        5
+       ]
+      ]
+     ],
+     "code_paths": [],
+     "ancestor": null
+    },
+    "ds:1": {
+     "shape": [
+      2,
+      [
+       4,
+       "NoneType",
+       "NoneType",
+       "int",
+       "str"
+      ],
+      [
+       3,
+       [
+        19
+       ],
+       [
+        9
+       ],
+       [
+        10
+       ]
+      ]
+     ],
+     "code_paths": [
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        29
+       ],
+       "LAX"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        49
+       ],
+       "ORD"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        0,
+        0,
+        1,
+        29
+       ],
+       "LAS"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        0,
+        0,
+        1,
+        49
+       ],
+       "MDW"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        0,
+        0,
+        2,
+        29
+       ],
+       "SFO"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        0,
+        0,
+        2,
+        49
+       ],
+       "ORD"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        1,
+        0,
+        0,
+        29
+       ],
+       "LAS"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        1,
+        0,
+        0,
+        49
+       ],
+       "DFW"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        1,
+        0,
+        1,
+        29
+       ],
+       "LAX"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        1,
+        0,
+        1,
+        49
+       ],
+       "DFW"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        1,
+        0,
+        2,
+        29
+       ],
+       "DEN"
+      ],
+      [
+       [
+        1,
+        0,
+        18,
+        0,
+        1,
+        0,
+        2,
+        49
+       ],
+       "DFW"
+      ]
+     ],
+     "ancestor": {
+      "path": [
+       1,
+       0,
+       18,
+       0,
+       0
+      ],
+      "json": "[[[\"2027-02-18\", \"2027-02-24\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"F9\", \"Frontier\", 0, 290, null, null, null, null, [[\"/m/030qb3t\", 4], \"Los Angeles\", [null, null, [[\"https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQMhH-5QLR4jl_J2o7PabGb4KFh84-Y6erZfvzPYPvg8mrgdHia6ApCCF5jQkXDOcg62zKbPH-tNvuzdEci0hsQfGSrPeRB7G6qEdjdLw\"]]], [34.0549076, -118.242643]], null, null, [[null, 157709], \"CjRIU2E4REwzY2JjcXdBR2F0TUFCRy0tLS0tLS0tLW9rYmwxNkFBQUFBR3Nxc0NrS0huMEtBEkVjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wMzBxYjN0LU9SRC1MQVgtMC0yMDI3LTAyLTE4LTIwMjctMDItMjQaCwiN0AkQABoDS1JXOC9wlFw=\"], null, \"LAX\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"ORD\"], [\"2027-02-13\", \"2027-02-20\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"F9\", \"Frontier\", 1, 498, null, null, null, null, [[\"/m/0cv3w\", 4], \"Las Vegas\", [null, null, [[\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiX2UPfdX9mgDQf_1EB8twX7tfj7FgOdBaxw0tf8ZDFHCeybwmh59liIZlGhLiZUGsZTzWOIOcsviEkj0EcArt4srl74uh5I6PE-s0Ig\"]]], [36.171563, -115.1391009]], null, null, [[null, 193487], \"CjRIU2E4REwzY2JjcXdBR2F0TUFCRy0tLS0tLS0tLW9rYmwxNkFBQUFBR3Nxc0NrS0huMEtBEkNjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wY3Yzdy1NRFctTEFTLTEtMjAyNy0wMi0xMy0yMDI3LTAyLTIwGgsIz+cLEAAaA0tSVzgvcIhx\"], null, \"LAS\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"MDW\"], [\"2027-02-22\", \"2027-03-03\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"F9\", \"Frontier\", 1, 1415, null, null, null, null, [[\"/m/0d6lp\", 4], \"San Francisco\", [null, null, [[\"https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQBOfnh8dX81gWcPhJ5MUWqOBz1GhVHY3RgkjY8inhDyE48m11wv2IMnKkFU7PS0P9AFNrWwRCU6tzU9mGWM0q7xwlpTRGi7nKZc5neJw\"]]], [37.7749295, -122.4194155]], null, null, [[null, 226911], \"CjRIU2E4REwzY2JjcXdBR2F0TUFCRy0tLS0tLS0tLW9rYmwxNkFBQUFBR3Nxc0NrS0huMEtBEkNjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wZDZscC1PUkQtU0ZPLTEtMjAyNy0wMi0yMi0yMDI3LTAzLTAzGgsI3+wNEAAaA0tSVzgvcMyEAQ==\"], null, \"SFO\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"ORD\"]], [[\"/m/01_d4\", 4], \"Chicago\", [null, null, [[\"https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSEbkaNUzwDH9FM3-PewYxnCB3CbPXibkrSgyOk8qfGMoW8E5M_MeyOLSjaZt68Qs04ihcCPDR9G-LejxcW0S8QfQSpjOLmjuYx6MH7Mw\"]]], [41.88325, -87.6323879]]]"
+     }
+    },
+    "ds:2": {
+     "shape": [
+      0
+     ],
+     "code_paths": [],
+     "ancestor": null
+    }
    },
-   "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s"
+   "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s",
+   "kind": "빈 결과",
+   "payload": "[[None, None, 0, 'KbAqa72EKfr2-eUPk-a0sAI'], [[18, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, [[[[['2027-02-18', '2027-02-24', None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'F9', 'Frontier', 0, 290, None, None, None, None, [['/m/030qb3t', 4], 'Los Angeles', [None, None, [['https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQMhH-5QLR4jl_J2o7PabGb4KFh84-Y6erZfvzPYPvg8mrgdHia6ApCCF5jQkXDOcg62zKbPH-tNvuzdEci0hsQfGSrPeRB7G6qEdjdLw']]], [34.0549076, -118.242643]], None, None, [[None, 157709], 'CjRIU2E4REwzY2JjcXdBR2F0TUFCRy0tLS0tLS0tLW9rYmwxNkFBQUFBR3Nxc0NrS0huMEtBEkVjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wMzBxYjN0LU9SRC1MQVgtMC0yMDI3LTAyLTE4LTIwMjctMDItMjQaCwiN0AkQABoDS1JXOC9wlFw='], None, 'LAX', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'ORD'], ['2027-02-13', '2027-02-20', None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'F9', 'Frontier', 1, 498, None, None, None, None, [['/m/0cv3w', 4], 'Las Vegas', [None, None, [['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiX2UPfdX9mgDQf_1EB8twX7tfj7FgOdBaxw0tf8ZDFHCeybwmh59liIZlGhLiZUGsZTzWOIOcsviEkj0EcArt4srl74uh5I6PE-s0Ig']]], [36.171563, -115.1391009]], None, None, [[None, 193487], 'CjRIU2E4REwzY2JjcXdBR2F0TUFCRy0tLS0tLS0tLW9rYmwxNkFBQUFBR3Nxc0NrS0huMEtBEkNjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wY3Yzdy1NRFctTEFTLTEtMjAyNy0w"
   }
  ]
 }
