@@ -72,6 +72,9 @@ class State:
             "dep_time": dep_time, "arr_time": arr_time,
             "checked_at": now.isoformat(timespec="seconds"),
         })
+        entry["tried_at"] = entry["checked_at"]
+        # 응답을 제대로 받고 '조건에 맞는 편 없음'을 확인한 경우만 confirmed (v2.70)
+        entry["confirmed"] = True
         if price is None and seen:
             entry["seen"] = list(seen)
         else:
@@ -83,6 +86,32 @@ class State:
             cutoff = (now.date() - dt.timedelta(days=LEG_HISTORY_DAYS)).isoformat()
             entry["history"] = {d: p for d, p in hist.items() if d >= cutoff}
         self.legs[key] = entry
+
+    def mark_tried(self, key: str, now: dt.datetime | None = None) -> None:
+        """조회는 했으나 **응답을 못 믿을 때** — 직전 가격은 그대로 두고 시도 시각만 (v2.70).
+
+        예전엔 '응답에 항공편 없음'을 '편 없음'으로 기록해 멀쩡한 가격을 지웠다
+        (12/22 세 실행에서 266건).
+        """
+        now = now or dt.datetime.now(dt.timezone.utc)
+        self.legs.setdefault(key, {"history": {}, "price": None})["tried_at"] = \
+            now.isoformat(timespec="seconds")
+
+    def restore_lost(self, path) -> int:
+        """v2.66~69가 잘못 지운 가격을 한 번만 되살리고 파일을 지운다 (v2.70).
+
+        원래 확인 시각을 유지하므로 신선도 기한(3일)이 지나면 자연히 빠진다.
+        """
+        if not path.exists():
+            return 0
+        n = 0
+        for k, e in json.loads(path.read_text(encoding="utf-8")).items():
+            cur = self.legs.get(k) or {}
+            if not cur.get("price") and not cur.get("confirmed"):
+                self.legs[k] = {**e, "tried_at": cur.get("checked_at") or e["checked_at"]}
+                n += 1
+        path.unlink()
+        return n
 
     def fresh_leg_price(self, key: str, max_age_days: int) -> dict | None:
         e = self.legs.get(key)

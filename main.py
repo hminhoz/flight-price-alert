@@ -14,7 +14,9 @@ import os
 import sys
 
 from app import engine, notify
-from app.search import (Blocked, NoFlightData, SearchError, diag_pages, error_kinds,
+from app.search import (Blocked, DeadlineReached, NoFlightData, NoResultBlock,
+                        SearchError, Transient, diag_pages, error_kinds,
+                        gate_reset, gate_stats,
                         polite_delay, pop_rejected, search_leg,
                         search_roundtrip)
 from app.settings import load
@@ -49,6 +51,10 @@ def main() -> int:
     cfg = load()
     state = State()
     _RUN["state"] = state
+    from app.state import DATA
+    _n = state.restore_lost(DATA / "legs_restore.json")
+    if _n:
+        log.info("잘못 지워진 가격 %d건 복원", _n)
     now = dt.datetime.now(dt.timezone.utc)
     # 한국 기준 날짜로 동작 (출발 임박 판정 등)
     today = (now + dt.timedelta(hours=9)).date()
@@ -92,15 +98,7 @@ def main() -> int:
         shard = (int(state.meta.get("shard_cursor", -1)) + 1) % cfg.shards
     state.meta["shard_cursor"] = shard
     legs = engine.legs_for_run(cfg, today, shard)
-    # **가까운 날짜부터, 나머지는 오래 안 본 것부터** (v2.65 → v2.67).
-    # 검색에 30분 상한이 있어 한 번에 다 못 볼 수 있다. v2.65는 "날마다" 순서를
-    # 돌려 같은 날 여러 번 돌면 늘 같은 다리가 잘렸다. 마지막 확인 시각이
-    # 오래된 다리부터 보면 실행이 이어질수록 자연히 한 바퀴가 채워진다.
-    _near = today + dt.timedelta(days=cfg.attention_days)
-    def _order(lg):
-        seen = (state.legs.get(lg.key) or {}).get("checked_at") or ""
-        return (lg.date > _near, seen if lg.date > _near else "", lg.date)
-    legs.sort(key=_order)
+    legs = engine.order_legs(cfg, state, legs, today)
     max_legs = os.environ.get("MAX_LEGS")
     if max_legs:
         legs = legs[: int(max_legs)]
@@ -188,6 +186,8 @@ def main() -> int:
     import time as _time
     _t0 = _time.monotonic()
     _budget = cfg.search_budget_min * 60
+    gate_reset(_t0 + _budget)
+    unsure: list = []            # 응답을 못 믿은 다리 — 시간이 남으면 한 번 더 (v2.70)
 
     def work(leg):
         """네트워크 작업만 담당. 상태 기록은 메인 스레드에서 한다."""
@@ -210,6 +210,9 @@ def main() -> int:
                 same_day=(cfg.return_arrive_same_day and leg.direction == "ret"
                           and not leg.route.next_day_ok),
             ), None
+        except DeadlineReached:
+            brk["stop"], brk["why"] = True, f"시간 상한 {cfg.search_budget_min}분"
+            return leg, None, "skip"
         except Exception as e:  # noqa: BLE001 - 분류는 아래에서
             return leg, None, e
 
@@ -223,9 +226,16 @@ def main() -> int:
         # 단 '결과 블록 없음'(페이지 형식 문제)은 세지 않는다 (v2.66) — 12/17 실측 그 실패는
         # 실행에 따라 일부 성공이 섞였다(89건 중 52건). 연속 12건에서 끊으면 그 성공까지
         # 버린다. 이 경우는 시간 상한이 실행을 지킨다.
-        _page = type(err).__name__ in ("NoResultBlock", "Transient") or \
-            "NoResultBlock" in repr(getattr(err, "__cause__", None))
-        if err is not None and not isinstance(err, NoFlightData) and not _page:
+        # 응답을 못 믿는 경우: 직전 가격을 지우지 않는다. '편 없음'이 아니라 '모름'이다.
+        if isinstance(err, (NoFlightData, NoResultBlock, Transient)):
+            failed += 1
+            stats[leg.route.key][3] += 1
+            last_errors[leg.route.key] = f"{type(err).__name__}: {str(err)[:100]}"
+            state.mark_tried(leg.key)
+            unsure.append(leg)
+            return
+        if err is not None:
+            state.mark_tried(leg.key)
             brk["streak"] += 1
             if brk["streak"] >= cfg.block_stop_after and not brk["stop"]:
                 brk["stop"] = True
@@ -251,9 +261,6 @@ def main() -> int:
                                  seen=pop_rejected(leg.origin, leg.dest,
                                                    leg.date.isoformat()))
                 stats[leg.route.key][1] += 1
-        elif isinstance(err, NoFlightData):
-            state.record_leg(leg.key, price=None)
-            stats[leg.route.key][3] += 1
         elif isinstance(err, SearchError):
             failed += 1
             stats[leg.route.key][2] += 1
@@ -263,19 +270,27 @@ def main() -> int:
             stats[leg.route.key][2] += 1
             last_errors[leg.route.key] = f"{type(err).__name__}: {str(err)[:120]}"
 
-    if cfg.concurrency > 1 and len(legs) > 1:
+    def sweep(todo):
+        nonlocal attempted
         # 상태 기록은 메인 스레드가 순차로 하므로 자료구조 경합이 없다.
         from concurrent.futures import ThreadPoolExecutor
-        log.info("동시 검색 %d개로 진행", cfg.concurrency)
         with ThreadPoolExecutor(max_workers=cfg.concurrency) as pool:
-            for leg, res, err in pool.map(work, legs):
+            for leg, res, err in pool.map(work, todo):
                 attempted += 1
                 absorb(leg, res, err)
-    else:
-        for leg in legs:
-            attempted += 1
-            absorb(*work(leg))
 
+    log.info("동시 검색 %d개로 진행", cfg.concurrency)
+    sweep(legs)
+    if unsure and not brk["stop"]:
+        # 전부 훑고 시간이 남았으면 못 믿은 다리만 한 번 더. 같은 다리를 두 번 세지 않게 뺀다.
+        again, unsure[:] = list(unsure), []
+        attempted -= len(again)
+        failed -= len(again)
+        _sk = skipped
+        log.info("응답이 불확실했던 %d건 재시도", len(again))
+        sweep(again)
+        failed += skipped - _sk         # 시간이 모자라 못 한 재시도는 여전히 '시도했으나 실패'
+        skipped = _sk
     attempted -= skipped          # 중단으로 건너뛴 다리는 시도가 아니다
     state.record_run_stats(attempted=attempted, failed=failed)
     # `legs_new`(처음 보는 노선·날짜)는 감시 대상 날짜가 고정이라 초기 이후
@@ -283,7 +298,7 @@ def main() -> int:
     state.meta.setdefault("last_run", {}).update({
         "legs": attempted, "legs_ok": sum(v[0] for v in stats.values()),
         "failed": failed, "blocked": blocked, "skipped": skipped,
-        "stopped": brk["why"],
+        "stopped": brk["why"], **gate_stats(),
         "search_min": round((_time.monotonic() - _t0) / 60, 1),
     })
     # 실패 원인을 **데이터에 남긴다** (v2.64). Actions 로그는 밖에서 볼 수 없어
@@ -533,6 +548,7 @@ def main() -> int:
                                         wait as _wait)
         started = _t.monotonic()
         budget = max(60, min(cfg.verify_budget_min, _left_min() - 4) * 60)   # 실행 상한 안에서 (v2.69)
+        gate_reset(started + budget)
         ok = done_n = 0
         it = iter(targets)
         with ThreadPoolExecutor(max_workers=cfg.concurrency) as pool:
@@ -554,8 +570,8 @@ def main() -> int:
                         c, price = fut.result()
                     except Exception:  # noqa: BLE001
                         continue
-                    c.rt_price = price
-                    if price:
+                    if price:            # 실패가 기존 값을 지우지 않게 (v2.70)
+                        c.rt_price = price
                         ok += 1
                         state.rt_prices[c.key] = {
                             "price": price,

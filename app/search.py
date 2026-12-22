@@ -136,16 +136,9 @@ def search_leg(
                     used_fallback = True
                     results = _do_fetch(origin, dest, date, adults, currency, max_stops=None)
                 except _soft:
-                    # (v1.9) 무필터마저 실패 → 한국 마켓(gl=KR) 파라미터로 재시도.
-                    # 실행 서버가 미국이라 구글이 미국 시장 응답을 주는 것이
-                    # 대형 노선 오류의 원인일 수 있음 (2026-07-25 진단)
-                    used_fallback = False
-                    if (origin, dest) not in _fallback_logged:
-                        _fallback_logged.add((origin, dest))
-                        log.info("KRFALLBACK %s-%s: 무필터도 실패 → 한국 마켓 재시도",
-                                 origin, dest)
-                    results = _do_fetch(origin, dest, date, adults, currency,
-                                        max_stops=stops, korea_market=True)
+                    # 직항 필터·무필터 둘 다 비었다 = 응답을 못 믿는다. 예전엔 한국 시장
+                    # 재조회 + 전체 반복으로 다리 하나에 최대 18번 요청했다 (v2.70 제거).
+                    raise NoFlightData(f"{origin}-{dest} {date}")
             best = _pick_best(results, window, direct_only, date, origin, dest,
                               same_day=same_day)
             if best is not None:
@@ -169,7 +162,7 @@ def search_leg(
             time.sleep(1.0 + random.uniform(0, 1.0))
         except Blocked:
             raise                # 차단은 재시도하지 않는다 — 두드릴수록 길어진다 (v2.64)
-        except (NoResultBlock, Transient):
+        except (NoResultBlock, Transient, NoFlightData, DeadlineReached):
             raise                # 페이지 단위 짧은 재시도를 이미 3번 했다 (v2.68)
         except _soft:
             soft_fails += 1
@@ -243,8 +236,8 @@ REQUEST_TIMEOUT = 20      # 초
 # 구글 동의(consent) 쿠키 — 없으면 일부 지역 IP에서 결과 없는 동의 화면이 온다.
 # 값은 fli 라이브러리(0.11.1)가 쓰는 것. 구글이 바꾸면 갱신할 것 (v2.68).
 SOCS_COOKIE = "CAISNQgQEitib3FfaWRlbnRpdHlmcm9udGVuZHVpc2VydmVyXzIwMjQwMzE3LjA5X3AwGgJlbiADGgYIgLC_rwY"
-PAGE_ATTEMPTS = 3
-PAGE_BACKOFF = (0.5, 1.5)
+PAGE_ATTEMPTS = 2
+PAGE_BACKOFF = (1.5,)
 
 
 class Transient(RuntimeError):
@@ -288,7 +281,6 @@ def _get(params: dict) -> str:
     # fli(구글 항공권 라이브러리, 2026-11-25 실측): 같은 요청을 새 쿠키로 다시 하면
     # 바로 풀린다. 우리는 요청마다 클라이언트를 새로 만드니 쿠키가 늘 새것 — 재시도만 하면 된다.
     if "/sgsync" in url:
-        note_error("확인 페이지(Verifying)")
         raise Transient("verifying")
     if code == 429 or code == 403 or "/sorry/" in url:
         note_error(f"차단 HTTP {code}")
@@ -325,36 +317,107 @@ def _run_query(q, korea_market=False):
     return _parse_both(_fetch_page(params))
 
 
-def _fetch_page(params: dict) -> str:
-    """결과 블록(ds:1)이 든 페이지가 올 때까지 **짧게** 최대 3번 (v2.68).
+# ---- 구글 요청 제한 대응: 막히면 쉰다 (v2.70) ----
+# 12/22 실행 4개를 3분 단위로 쪼개 보니 같은 실행(같은 IP) 안에서 성공률이
+# 0/45 → 0/51 → 31/46 처럼 파도를 쳤다. 형식 변경이 아니라 요청 제한이다.
+# 막힌 동안 계속 두드리면 시간만 버리고 제한만 길어진다. 쓸 수 없는 응답이 이어지면
+# 모든 작업자가 함께 쉬고, 다시 몇 건만 보내 풀렸는지 본다.
+GATE_AFTER = 8                 # 쓸 수 없는 응답이 연속 이만큼이면 쉰다
+GATE_PAUSES = (20, 40, 60)     # 초. 점점 길게, 최대 1분 (더 길면 풀린 구간을 놓친다)
+_gate = {"bad": 0, "level": 0, "until": 0.0, "deadline": None, "paused": 0.0, "count": 0}
+_gate_lock = threading.Lock()
 
-    12/22 실측: 응답의 절반 이상이 결과 블록 없는 페이지(ds:0만) 또는 확인 페이지.
-    fli 라이브러리 기록으로는 같은 요청을 몇 초 뒤 다시 하면 대개 결과가 온다.
-    예전엔 search_leg의 느린 재시도(1~2초 + 지수 대기, 2회)만 있었다.
-    끝내 없으면 마지막 페이지를 그대로 돌려준다 — 진단·새 형식 탐색은 _parse_both가.
+
+class DeadlineReached(RuntimeError):
+    """단계의 시간 상한에 닿았다 — 실패가 아니라 '아직 안 함'."""
+
+
+def gate_reset(deadline: float | None = None) -> None:
+    """단계(편도/왕복)를 시작할 때 부른다. deadline은 time.monotonic() 기준."""
+    with _gate_lock:
+        _gate.update(bad=0, level=0, until=0.0, deadline=deadline)
+
+
+def gate_stats() -> dict:
+    with _gate_lock:
+        return {"pauses": _gate["count"], "paused_min": round(_gate["paused"] / 60, 1)}
+
+
+def _gate_wait() -> None:
+    while True:
+        with _gate_lock:
+            now = time.monotonic()
+            dl, until = _gate["deadline"], _gate["until"]
+        if dl is not None and now >= dl:
+            raise DeadlineReached()
+        if now >= until:
+            return
+        time.sleep(min(until - now, 5, *( [max(dl - now, 0.01)] if dl is not None else [])))
+
+
+def _gate_note(ok: bool) -> None:
+    with _gate_lock:
+        if ok:
+            _gate["bad"] = _gate["level"] = 0
+            return
+        _gate["bad"] += 1
+        now = time.monotonic()
+        if _gate["bad"] >= GATE_AFTER and now >= _gate["until"]:
+            pause = GATE_PAUSES[min(_gate["level"], len(GATE_PAUSES) - 1)]
+            _gate["until"] = now + pause
+            _gate["level"] += 1
+            _gate["paused"] += pause
+            _gate["count"] += 1
+            _gate["bad"] = GATE_AFTER - 4      # 쉰 뒤엔 4건만 더 막혀도 다시 쉰다
+            log.info("구글 요청 제한으로 보임 → %d초 쉼 (%d번째)", pause, _gate["count"])
+
+
+def _fetch_page(params: dict) -> str:
+    """항공편이 든 페이지를 받는다. 쓸 수 없는 응답이면 짧게 쉬고 **한 번만** 더 (v2.70).
+
+    쓸 수 없는 응답 = 확인 페이지 · 결과 블록 없음 · 구글 오류응답 · 목록이 빈 결과.
+    빈 결과는 진짜 직항 없음일 수도 있어 그대로 돌려주고 판단은 위에서 한다.
     """
-    from .gparse import extract_payload
-    html = ""
+    from .gparse import extract_payload, page_summary, parse_sections
+    html, why = "", ""
     for a in range(PAGE_ATTEMPTS):
+        _gate_wait()
         try:
             html = _get(params)
         except Transient:
-            html = ""
+            html, why = "", "확인 페이지"
+        except Blocked:
+            _gate_note(False)
+            raise
         else:
             pl = extract_payload(html)
-            if pl is None:
-                # ds:1은 있으나 구글 ErrorResponse(스로틀 응답). fli 실측: 그냥 다시 하면
-                # 풀린다 (v2.69). 12/22 실행의 '응답에 항공편 없음' 252건 상당수가 이것으로 보임.
-                note_error("구글 오류응답(ds:1)")
-            elif pl is not False:
-                if a:
-                    note_error("재요청으로 복구")
-                return html
+            if pl is False:
+                why = "결과 블록 없음"
+            elif pl is None:
+                why = "구글 오류응답"
+            else:
+                try:
+                    items = parse_sections(pl[3])
+                except Exception:  # noqa: BLE001
+                    items = None
+                if items:
+                    _gate_note(True)
+                    note_error("재요청으로 복구" if a else "정상 응답")
+                    return html
+                why = "빈 결과"
+                with _err_lock:
+                    if sum(1 for d in _diag_pages if d.get("kind") == "빈 결과") < 2:
+                        d = page_summary(html, _last_page.get("status"),
+                                         _last_page.get("url", ""))
+                        d["kind"] = "빈 결과"
+                        d["payload"] = str(pl)[:1500]
+                        _diag_pages.append(d)
+        note_error(f"응답: {why}")
+        _gate_note(False)
         if a + 1 < PAGE_ATTEMPTS:
             time.sleep(PAGE_BACKOFF[min(a, len(PAGE_BACKOFF) - 1)])
-    if not html:
-        note_error("확인 페이지 연속")
-        raise Transient("verifying")
+    if why in ("확인 페이지", "구글 오류응답"):
+        raise Transient(why)
     return html
 
 
@@ -403,7 +466,6 @@ def _parse_both(html):
             if len(same) < 2:
                 _diag_pages.append(page_summary(html, _last_page.get("status"),
                                                 _last_page.get("url", "")))
-        note_error("결과 블록 없음")
         raise NoResultBlock(f"len={len(html)}")
     std = std_err = None
     try:
@@ -513,7 +575,7 @@ def search_roundtrip(
             results = _do_fetch_rt(origin, dest, dep_date, ret_date,
                                    adults, currency, stops, korea_market,
                                    out_window=out_window, ret_window=ret_window)
-        except Blocked:
+        except (Blocked, DeadlineReached):
             return None          # 차단이면 시장을 바꿔도 같은 IP다 (v2.64)
         except Exception as e:  # noqa: BLE001 - 검증 실패는 알림을 막지 않는다
             log.info("RTVERIFY %s-%s %s/%s 실패(korea=%s): %s",

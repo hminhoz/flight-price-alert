@@ -420,6 +420,7 @@ def empty_slots(cfg: Settings, state, today: dt.date) -> list[dict]:
     from collections import defaultdict
     tot: dict = defaultdict(int)
     got: dict = defaultdict(int)
+    conf: dict = defaultdict(int)
     seen: dict = defaultdict(lambda: defaultdict(int))
     skip = set(cfg.known_empty or [])
     for leg in all_legs(cfg, today):
@@ -430,15 +431,47 @@ def empty_slots(cfg: Settings, state, today: dt.date) -> list[dict]:
         e = state.legs.get(leg.key) or {}
         if e.get("price"):
             got[k] += 1
+        conf[k] += bool(e.get("confirmed"))
         for s in e.get("seen") or []:
             seen[k][s] += 1
     out = []
     for k, n in sorted(tot.items()):
-        if n >= 5 and got[k] == 0:
+        # 못 찾은 게 아니라 **없다고 확인된** 다리가 대부분일 때만 (v2.70)
+        if n >= 5 and got[k] == 0 and conf[k] >= n * 0.7:
             top = sorted(seen[k], key=lambda s: -seen[k][s])[:3]
             out.append({"route": k[0], "dir": k[1], "month": k[2], "legs": n,
                         "seen": top})
     return out
+
+
+def order_legs(cfg: Settings, state, legs: list[Leg], today: dt.date) -> list[Leg]:
+    """검색 순서: 가까운 날짜(주시 기간)와 먼 날짜를 **번갈아**, 각각 오래 시도 안 한 것부터 (v2.70).
+
+    v2.65~69는 가까운 날짜를 먼저 다 봤는데, 실행당 500개쯤 보는 상황에서 가까운 것만
+    570개라 먼 날짜 1,000여 개는 **영영 차례가 오지 않았다**.
+    """
+    until = today + dt.timedelta(days=cfg.attention_days)
+
+    def tried(lg):
+        e = state.legs.get(lg.key) or {}
+        return (e.get("tried_at") or e.get("checked_at") or "", lg.date)
+    near = sorted((x for x in legs if x.date <= until), key=tried)
+    far = sorted((x for x in legs if x.date > until), key=tried)
+    out: list[Leg] = []
+    for i in range(max(len(near), len(far))):
+        out += near[i:i + 1] + far[i:i + 1]
+    return out
+
+
+def lap_progress(cfg: Settings, state, today: dt.date) -> tuple[int, int]:
+    """한 바퀴 진행도: 최근 신선도 기한 안에 **결과를 확인한** 다리 / 전체 (v2.70)."""
+    cut = (dt.datetime.now(dt.timezone.utc)
+           - dt.timedelta(days=cfg.leg_freshness_days)).isoformat()
+    legs = all_legs(cfg, today)
+    done = sum(1 for x in legs
+               if (e := state.legs.get(x.key) or {}).get("checked_at", "") >= cut
+               and (e.get("price") or e.get("confirmed")))
+    return done, len(legs)
 
 
 def run_status(cfg: Settings, state, combos: list[Combo]) -> str:
@@ -468,6 +501,12 @@ def run_status(cfg: Settings, state, combos: list[Combo]) -> str:
     parts = []
     if r.get("legs"):
         parts.append(frac("구글", r.get("legs_ok", 0), r["legs"]))
+        try:
+            done, total = lap_progress(cfg, state, dt.datetime.now(
+                dt.timezone(dt.timedelta(hours=9))).date())
+            parts.append(f"한 바퀴 {done:,}/{total:,}")
+        except Exception:  # noqa: BLE001 - 상태줄이 화면을 깨면 안 된다
+            pass
     nv_total = int(m.get("naver_total", 0))
     if nv_total:
         # 네이버는 **이번 실행에서 실제로 돌았을 때만** (+N)을 붙인다.
@@ -819,6 +858,9 @@ def failure_alert_needed(cfg: Settings, state: State) -> str | None:
     if lr.get("blocked"):
         hint = ("구글이 실행 서버를 막고 있습니다(코드 문제 아님). 연속 차단 시 검색을 멈추고 "
                 "직전 가격을 유지합니다. 보통 며칠 안에 풀립니다.")
+    elif lr.get("pauses"):
+        hint = ("구글이 요청을 제한하는 중입니다. 쉬어 가며 되는 만큼 찾고, 못 찾은 날짜는 "
+                "직전 가격을 유지합니다(최대 3일).")
     else:
         hint = "구글 응답 형식이 바뀌었을 수 있습니다. 코드 점검이 필요합니다."
     return (f"⚠️ 가격 조회가 계속 실패하고 있어요 (최근 실패율 {rate:.0f}%).\n"

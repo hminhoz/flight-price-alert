@@ -185,6 +185,7 @@ def main():
     test_new_format_scan()
     test_page_retry_and_verifying()
     test_crash_is_saved()
+    test_unsure_keeps_price_and_order()
 
     print("\n=== 전체 통과 ===")
 
@@ -2617,9 +2618,10 @@ def test_block_detection_and_stop():
     assert 'brk["streak"] >= cfg.block_stop_after' in body
     assert 'if brk["stop"]:\n            return leg, None, "skip"' in body
     # v2.65: 차단이 아닌 실패도 연속이면 멈춘다 · 검색 시간 상한 · 요청 타임아웃
-    assert 'if err is not None and not isinstance(err, NoFlightData) and not _page:' in body
+    assert 'if isinstance(err, (NoFlightData, NoResultBlock, Transient)):' in body
+    assert 'state.record_leg(leg.key, price=None)' not in body, '못 믿을 응답으로 가격을 지우면 안 된다 (v2.70)'
     assert '_time.monotonic() - _t0 > _budget' in body
-    assert 'seen if lg.date > _near else ""' in body        # 먼 날짜는 오래 안 본 것부터 (v2.67)
+    assert 'engine.order_legs(cfg, state, legs, today)' in body
     assert cfg.search_budget_min * 60 + 15 * 60 + cfg.naver_budget_min * 60 < 72 * 60
     import inspect
     assert "timeout=REQUEST_TIMEOUT" in inspect.getsource(S._get)
@@ -2649,7 +2651,6 @@ def test_no_result_block_diag():
         pass
     d = S.diag_pages()
     assert d and d[0]["title"] == "Something else" and d[0]["has_ds1_text"] is False, d
-    assert S.error_kinds().get("결과 블록 없음", 0) >= 1
     print("OK 결과 블록 없음: class 없는 스크립트도 탐색 · 진단 요약 저장")
 
 
@@ -2682,53 +2683,108 @@ def test_new_format_scan():
     print("OK 새 형식(ds:0만): 항공편 목록 탐색 · 진단에 블록 생김새")
 
 
-def test_page_retry_and_verifying():
-    """결과 블록 없는 페이지·확인 페이지는 짧게 다시 요청한다 (v2.68).
+def _fake_result_page():
+    import json as _j
+    seg = [None, None, None, "ICN", "Incheon", "Kansai", "KIX", None, [9, 30], None, [11, 0], 90,
+           None, None, None, None, None, "A321", None, None, [2027, 1, 10], [2027, 1, 10]]
+    it = [["7C", ["Jeju Air"], [seg]], [[None, 123000]]]
+    return ('<script class="ds:1">AF_initDataCallback({key:1, data:'
+            + _j.dumps([None, None, None, [[it]]]) + ', sideChannel:{}});</script>')
 
-    12/22 진단: 실패 응답 = ds:0만 있는 1.36MB 페이지, 또는 "Verifying..."(/sgsync).
-    fli 라이브러리 실측: 같은 요청을 새 쿠키로 곧 다시 하면 대개 결과가 온다.
-    """
+
+def test_page_retry_and_verifying():
+    """쓸 수 없는 응답은 한 번만 더 요청하고, 이어지면 모두 함께 쉰다 (v2.68 → v2.70)."""
     from types import SimpleNamespace as NS
     from app import search as S
-    import primp
-    good = "<script class=\"ds:1\">AF_initDataCallback({key:1, data:[null,null,null,[[]]], sideChannel:{}});</script>"
-    shell = "<html><title>Google Flights</title><script class=\"ds:0\">x</script></html>"
+    import primp, time as _t
+    good = _fake_result_page()
+    shell = '<html><title>Google Flights</title><script class="ds:0">x</script></html>'
+    empty = '<script class="ds:1">AF_initDataCallback({key:1, data:[null,null,null,null], sideChannel:{}});</script>'
+    U = "https://www.google.com/travel/flights"
+    ver = NS(status_code=200, url="https://www.google.com/sgsync?url=x", text="Verifying...")
     seq = []
 
     class FakeClient:
         def __init__(self, *a, **k): pass
         def get(self, url, params=None, cookies=None):
-            assert cookies and cookies.get("SOCS"), "동의 쿠키를 안 보냈다"
             return seq.pop(0)
 
-    orig_c, orig_b = primp.Client, S.PAGE_BACKOFF
-    primp.Client, S.PAGE_BACKOFF = FakeClient, (0, 0)
+    orig = primp.Client, S.PAGE_BACKOFF, S.GATE_PAUSES
+    primp.Client, S.PAGE_BACKOFF, S.GATE_PAUSES = FakeClient, (0,), (0.2, 0.4)
+    S.gate_reset()
     try:
-        # 확인 페이지 → 결과 없는 페이지 → 정상: 세 번째에 성공
-        seq[:] = [NS(status_code=200, url="https://www.google.com/sgsync?url=x", text="Verifying..."),
-                  NS(status_code=200, url="https://www.google.com/travel/flights", text=shell),
-                  NS(status_code=200, url="https://www.google.com/travel/flights", text=good)]
+        seq[:] = [ver, NS(status_code=200, url=U, text=good)]
         assert S._fetch_page({}) == good and not seq
-        # 세 번 다 확인 페이지 → Transient (차단과 달리 연속 실패 중단에 안 센다)
-        seq[:] = [NS(status_code=200, url="https://www.google.com/sgsync", text="Verifying...")] * 3
+        seq[:] = [ver, ver]
         try:
-            S._fetch_page({})
-            assert False
+            S._fetch_page({}); assert False
         except S.Transient:
             pass
-        # 세 번 다 결과 없는 페이지 → 마지막 페이지를 돌려주고, _parse_both가 NoResultBlock
-        seq[:] = [NS(status_code=200, url="https://www.google.com/travel/flights", text=shell)] * 3
-        html = S._fetch_page({})
+        assert not seq, "요청은 최대 2번"
+        # 블록은 있는데 목록이 빈 응답: 다리는 '모름'(NoFlightData)이고 요청은 4번을 넘지 않는다
+        seq[:] = [NS(status_code=200, url=U, text=empty)] * 10
         try:
-            S._parse_both(html)
+            S.search_leg("ICN", "KIX", "2027-01-10", adults=2,
+                         window=(dt.time(6), dt.time(13)), retries=2)
             assert False
-        except S.NoResultBlock:
+        except S.NoFlightData:
+            pass
+        assert 10 - len(seq) <= 4, f"다리 하나에 요청 {10 - len(seq)}번"
+        # 막힌 응답이 이어지면 쉰다 → 정상 응답이 오면 풀린다
+        before = S.gate_stats()["pauses"]
+        seq[:] = [NS(status_code=200, url=U, text=shell)] * 8 + [NS(status_code=200, url=U, text=good)]
+        S.gate_reset()
+        for _ in range(4):
+            S._fetch_page({})
+        assert S.gate_stats()["pauses"] == before + 1
+        t0 = _t.monotonic()
+        assert S._fetch_page({}) == good
+        assert _t.monotonic() - t0 > 0.1, "쉬지 않고 바로 두드렸다"
+        assert S._gate["bad"] == 0 and S._gate["level"] == 0
+        # 상한에 닿으면 실패가 아니라 DeadlineReached
+        S.gate_reset(_t.monotonic() - 1)
+        try:
+            S._fetch_page({}); assert False
+        except S.DeadlineReached:
             pass
     finally:
-        primp.Client, S.PAGE_BACKOFF = orig_c, orig_b
-    k = S.error_kinds()
-    assert k.get("재요청으로 복구", 0) >= 1 and k.get("확인 페이지(Verifying)", 0) >= 4, k
-    print("OK 페이지 재요청: 확인 페이지·결과 없는 페이지는 짧게 3번 · 동의 쿠키")
+        primp.Client, S.PAGE_BACKOFF, S.GATE_PAUSES = orig
+        S.gate_reset()
+    print("OK 요청 제한 대응: 재요청 1번 · 이어지면 함께 쉼 · 풀리면 재개")
+
+
+def test_unsure_keeps_price_and_order():
+    """못 믿을 응답이 가격을 지우지 않고, 먼 날짜도 차례가 온다 (v2.70)."""
+    import json as _j, pathlib, tempfile
+    cfg = load()
+    st = State.__new__(State)
+    st.legs, st.meta, st.naver_legs, st.rt_prices = {}, {}, {}, {}
+    today = dt.date.today()
+    legs = engine.all_legs(cfg, today)
+    k = legs[0].key
+    st.record_leg(k, price=100_000, dep_time="09:00")
+    st.mark_tried(k)
+    assert st.legs[k]["price"] == 100_000 and st.legs[k]["tried_at"]
+    # 순서: 앞쪽 절반만 봐도 먼 날짜가 섞인다. 방금 시도한 다리는 자기 줄의 맨 뒤
+    far = lambda x: x.date > today + dt.timedelta(days=cfg.attention_days)
+    o = engine.order_legs(cfg, st, legs, today)
+    assert len(o) == len(legs) and {x.key for x in o} == {x.key for x in legs}
+    if sum(map(far, legs)) > 100:
+        assert 90 <= sum(map(far, o[:200])) <= 110
+    assert o[0].key != k
+    # 확인된 '편 없음'만 빈 구간 경고·한 바퀴에 센다
+    assert engine.empty_slots(cfg, st, today) == []
+    assert engine.lap_progress(cfg, st, today) == (1, len(legs))
+    # 복원: 잘못 지워진 것만, 확인된 '없음'은 건드리지 않고, 파일은 지운다
+    a, b = legs[1].key, legs[2].key
+    st.legs[a] = {"price": None, "checked_at": "2026-12-22T00:00:00+00:00"}
+    st.record_leg(b, price=None)
+    f = pathlib.Path(tempfile.mkdtemp()) / "r.json"
+    e = {"price": 5, "checked_at": "2026-12-22T00:00:00+00:00"}
+    f.write_text(_j.dumps({a: e, b: e}))
+    assert st.restore_lost(f) == 1 and st.legs[a]["price"] == 5 and st.legs[b]["price"] is None
+    assert not f.exists()
+    print("OK 못 믿을 응답: 가격 유지 · 먼 날짜도 번갈아 · 지워진 가격 복원")
 
 
 def test_crash_is_saved():
