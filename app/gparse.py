@@ -95,7 +95,8 @@ def page_summary(html: str, status=None, url: str = "") -> dict:
         "title": (m.group(1).strip()[:120] if m else ""),
         "script_classes": classes, "callback_keys": keys,
         "has_ds1_text": "ds:1" in (html or ""),
-        "head": (html or "")[:3000],
+        "blocks": block_shape(html or ""),
+        "head": (html or "")[:1500],
     }
 
 
@@ -134,20 +135,28 @@ def extract_payload(html: str):
 def parse_tolerant(html: str) -> list | None:
     """가격·항공사·구간 시각만 방어적으로 추출. 실패하면 None."""
     payload = extract_payload(html)
-    if payload is None or payload is False:
+    if payload is False:
+        # 결과 블록(ds:1)이 없는 새 형식 (v2.67) — 다른 데이터 블록에서 찾는다.
+        return scan_blocks(html)
+    if payload is None:
         return None
 
     # payload[3] 아래에는 구획이 여러 개 있다(추천 항공편 / 그 외 항공편 …).
     # 기본 파서는 [3][0] 하나만 읽어서 나머지를 통째로 버린다. 실측에서
     # 김포-제주가 13편만 잡히고 그마저 전부 시간창 밖이었던 원인 (v1.24).
-    sections = _get(payload, 3) or []
+    return parse_sections(_get(payload, 3) or [])
+
+
+def parse_sections(sections) -> list | None:
+    """구획 목록(= 항공편 목록들의 목록)에서 항공편을 뽑는다. 아니면 None."""
+    if not isinstance(sections, list):
+        return None
     raw: list = []
     for sec in sections:
         if isinstance(sec, list):
             raw.extend(x for x in sec if isinstance(x, list))
     if not raw:
         return None
-
     out: list[_Itinerary] = []
     seen: set = set()
     for k in raw:
@@ -192,3 +201,108 @@ def parse_tolerant(html: str) -> list | None:
             continue
 
     return out or None
+
+
+# ---------------------------------------------------------------- v2.67
+# 12/17~ 일부 응답이 ds:1 없이 ds:0 하나만 담은 1.36MB 페이지로 온다(실측 3/3).
+# 항공편 목록이 ds:0 안 다른 위치로 옮겨갔을 가능성이 크다. 위치를 박지 않고
+# **항공편 목록처럼 생긴 노드를 찾아** 기존 해석기(parse_sections)를 그대로 쓴다.
+# 받아들이는 조건: 가격 > 0, 구간마다 출발·도착 공항 코드가 대문자 3글자.
+
+def _block_data(html: str, key: str):
+    js = _find_callback(html, key)
+    if not js or "data:" not in js:
+        return None
+    data = js.split("data:", 1)[1]
+    # 뒤쪽 `, sideChannel: {...}});` 를 잘라낸다
+    cut = data.rfind(", sideChannel")
+    data = data[:cut] if cut > 0 else data.rsplit(",", 1)[0]
+    try:
+        return json.loads(data)
+    except ValueError:
+        return None
+
+
+def _looks_real(items) -> bool:
+    ok = 0
+    for it in items or []:
+        segs = it.flights or []
+        if not segs:
+            return False
+        for s in segs:
+            for c in (s.from_airport.code, s.to_airport.code):
+                if not (isinstance(c, str) and len(c) == 3 and c.isupper()):
+                    return False
+        ok += 1
+    return ok > 0
+
+
+def scan_blocks(html: str, max_nodes: int = 300_000) -> list | None:
+    """모든 데이터 블록에서 항공편 목록으로 읽히는 노드 중 가장 많이 건지는 것."""
+    best: list | None = None
+    for key in sorted(set(_CB.findall(html or ""))):
+        data = _block_data(html, key)
+        if data is None:
+            continue
+        stack = [(data, 0)]
+        seen = 0
+        while stack and seen < max_nodes:
+            node, depth = stack.pop()
+            seen += 1
+            if not isinstance(node, list):
+                continue
+            for cand in (node, [node]):          # 구획 목록, 또는 구획 하나
+                try:
+                    got = parse_sections(cand)
+                except Exception:  # noqa: BLE001
+                    got = None
+                if got and _looks_real(got) and (best is None or len(got) > len(best)):
+                    best = got
+            if depth < 9:
+                stack.extend((x, depth + 1) for x in node if isinstance(x, list))
+    global _scan_logged
+    if best and not _scan_logged:
+        _scan_logged = True
+        log.info("SCAN 새 형식 페이지에서 항공편 추출 (첫 건 %d편)", len(best))
+    return best
+
+
+_scan_logged = False
+
+
+def block_shape(html: str) -> dict:
+    """데이터 블록의 생김새 — 다음 수정의 근거 (v2.67 진단 보강).
+
+    최상위 몇 단계의 길이, 공항 코드처럼 보이는 값(대문자 3글자)이 처음 나오는
+    경로들, 그 첫 경로의 3단계 위 조상 내용(잘라서).
+    """
+    out = {}
+    for key in sorted(set(_CB.findall(html or "")))[:3]:
+        data = _block_data(html, key)
+        if data is None:
+            out[key] = "JSON 해석 실패"
+            continue
+
+        def shape(n, d):
+            if isinstance(n, list):
+                return [len(n)] + ([shape(x, d + 1) for x in n[:12]] if d < 2 else [])
+            return type(n).__name__
+        paths: list = []
+        stack = [(data, ())]
+        while stack and len(paths) < 12:
+            node, path = stack.pop()
+            if isinstance(node, list):
+                for i in range(len(node) - 1, -1, -1):
+                    stack.append((node[i], path + (i,)))
+            elif (isinstance(node, str) and len(node) == 3 and node.isupper()
+                  and node not in ("KRW", "USD", "EUR", "JPY", "GMT", "UTC")):
+                paths.append((list(path), node))
+        anc = None
+        if paths:
+            pth = paths[0][0][:-3] if len(paths[0][0]) > 3 else []
+            n = data
+            for i in pth:
+                n = n[i]
+            anc = {"path": pth, "json": json.dumps(n, ensure_ascii=False)[:3000]}
+        out[key] = {"shape": shape(data, 0), "code_paths": paths, "ancestor": anc}
+    return out

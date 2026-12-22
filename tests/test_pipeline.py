@@ -182,6 +182,7 @@ def main():
     test_taipei_two_airports()
     test_block_detection_and_stop()
     test_no_result_block_diag()
+    test_new_format_scan()
 
     print("\n=== 전체 통과 ===")
 
@@ -2130,7 +2131,8 @@ def test_window_override():
     assert myj[0] == dt.time(15, 0) and cfg.fallback_window_for("ICN-MYJ", "ret") is None
     tsa = cfg.window_for("GMP-TSA", "ret")
     assert tsa[0] == dt.time(14, 0) and cfg.fallback_window_for("GMP-TSA", "ret") is None
-    assert "ICN-KOJ" not in {r.key for r in cfg.routes}, "가고시마는 v2.63에서 제외"
+    koj = cfg.window_for("ICN-KOJ", "ret")                  # v2.67 재추가
+    assert koj[0] == dt.time(15, 0) and cfg.window_for("ICN-KOJ", "out")[1] == dt.time(16, 0)
     assert cts[0] < cfg.return_window[0] and cfg.fallback_window_for("ICN-CTS", "ret") is None
     # 삿포로 latest는 실측 당일 도착 한계(소요 최대 3h15 → 20:45) 안 (v2.51)
     assert cts[1] <= dt.time(20, 45), cts
@@ -2504,7 +2506,7 @@ def test_bali_route():
     assert cfg.window_for("ICN-DPS", "out") == (dt.time(15, 0), dt.time(18, 30))
     assert cfg.window_for("ICN-DPS", "ret") == (dt.time(22, 0), dt.time(23, 59))
     assert cfg.fallback_window_for("ICN-DPS", "ret") is None
-    assert not [r for r in cfg.routes if r.key != "ICN-DPS" and r.next_day_ok], "발리 외엔 금지"
+    assert {r.key for r in cfg.routes if r.next_day_ok} == {"ICN-DPS", "ICN-CNX"}, "발리·치앙마이 외엔 금지"
     c = engine.Combo(route=dps, dep=dt.date(2026, 11, 11), nights=4, price=1_200_000,
                      out_leg={"price": 600_000, "dep_time": "16:10", "arr_time": "22:20",
                               "airline": "Korean Air", "carrier": "KE"},
@@ -2538,7 +2540,8 @@ def test_taipei_two_airports():
     assert "🇹🇼 대만" in txt and "타이베이" in txt, txt
     assert "⇄ 인천 출발 / 김포 귀국 (타오위안 입 / 쑹산 출)" in txt, txt
     # 일본 목록에서 가고시마가 빠지고 마쓰야마가 들어갔다
-    assert "KOJ" not in cfg.countries["🇯🇵 일본"] and "MYJ" in cfg.countries["🇯🇵 일본"]
+    assert "MYJ" in cfg.countries["🇯🇵 일본"] and "KOJ" in cfg.countries["🇯🇵 일본"]
+    assert "CNX" in cfg.countries["🇹🇭 태국"]
     print("OK 타이베이: 두 공항 한 도시 · 교차 · 대만 묶음")
 
 
@@ -2613,6 +2616,7 @@ def test_block_detection_and_stop():
     # v2.65: 차단이 아닌 실패도 연속이면 멈춘다 · 검색 시간 상한 · 요청 타임아웃
     assert 'if (err is not None and not isinstance(err, NoFlightData)' in body
     assert '_time.monotonic() - _t0 > _budget' in body
+    assert 'seen if lg.date > _near else ""' in body        # 먼 날짜는 오래 안 본 것부터 (v2.67)
     assert cfg.search_budget_min * 60 + 15 * 60 + cfg.naver_budget_min * 60 < 72 * 60
     import inspect
     assert "timeout=REQUEST_TIMEOUT" in inspect.getsource(S._get)
@@ -2644,6 +2648,35 @@ def test_no_result_block_diag():
     assert d and d[0]["title"] == "Something else" and d[0]["has_ds1_text"] is False, d
     assert S.error_kinds().get("결과 블록 없음", 0) >= 1
     print("OK 결과 블록 없음: class 없는 스크립트도 탐색 · 진단 요약 저장")
+
+
+def test_new_format_scan():
+    """ds:1 없이 ds:0만 온 새 형식 페이지에서 항공편 목록을 찾아 읽는다 (v2.67).
+
+    12/22 진단: 실패 응답 3/3이 ds:0 하나만 있는 1.36MB 페이지. 목록 위치를
+    박지 않고 '항공편 목록처럼 생긴 노드'를 찾는다.
+    """
+    import json as _json
+    from app import gparse as G, search as S
+    seg = [None, None, None, "ICN", "Incheon", "Kansai", "KIX", None, [6, 55],
+           None, [9, 0], 125, None, None, None, None, None, "A350", None, None,
+           [2026, 8, 25], [2026, 8, 25]]
+    it1 = [["OZ", ["Asiana Airlines"], [seg]], [[None, 412000]]]
+    seg2 = list(seg); seg2[8] = [10, 5]
+    it2 = [["KE", ["Korean Air"], [seg2]], [[None, 398000]]]
+    # 엉뚱한 곳에 숨긴다 + 미끼(공항 코드가 아닌 목록)
+    data = [["meta", [1, 2, 3]], None, [[None, [["x", ["y"], [["a"]]], [[None, 5]]]]],
+            [None, [None, [[it1, it2]]]]]
+    html = ("<html><script class=\"ds:0\" nonce=\"n\">AF_initDataCallback({key: 'ds:0', "
+            "hash: '1', data:" + _json.dumps(data) + ", sideChannel: {}});</script></html>")
+    assert G.extract_payload(html) is False                 # ds:1은 없다
+    got = S._parse_both(html)
+    assert got and sorted(i.price for i in got) == [398000, 412000], got
+    assert got[0].flights[0].from_airport.code == "ICN"
+    # 진단에 블록 생김새가 남는다
+    shape = G.block_shape(html)["ds:0"]
+    assert shape["code_paths"] and shape["code_paths"][0][1] == "ICN", shape
+    print("OK 새 형식(ds:0만): 항공편 목록 탐색 · 진단에 블록 생김새")
 
 
 if __name__ == "__main__":

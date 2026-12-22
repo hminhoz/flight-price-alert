@@ -331,8 +331,21 @@ def _parse_both(html):
     # 예전엔 라이브러리 안에서 `'NoneType' object has no attribute 'text'`로 죽어
     # 무슨 일인지 알 수 없었다.
     if extract_payload(html) is False:
+        # 새 형식 페이지: 다른 데이터 블록에서 찾아본다 (v2.67)
+        from .gparse import scan_blocks
+        try:
+            got = scan_blocks(html)
+        except Exception:  # noqa: BLE001
+            got = None
+        if got:
+            note_error("새 형식에서 복구")
+            return got
         with _err_lock:
-            if len(_diag_pages) < 3:
+            # 크기별로 2건씩 남긴다 — 12/22 진단은 3건이 다 1.36MB였고, 85KB짜리
+            # 응답은 무엇인지 못 봤다.
+            big = len(html) >= 200_000
+            same = [d for d in _diag_pages if (d["len"] >= 200_000) == big]
+            if len(same) < 2:
                 _diag_pages.append(page_summary(html, _last_page.get("status"),
                                                 _last_page.get("url", "")))
         note_error("결과 블록 없음")

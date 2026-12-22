@@ -80,14 +80,15 @@ def main() -> int:
         shard = (int(state.meta.get("shard_cursor", -1)) + 1) % cfg.shards
     state.meta["shard_cursor"] = shard
     legs = engine.legs_for_run(cfg, today, shard)
-    # **가까운 날짜부터, 나머지는 날마다 순서를 돌려서** (v2.65). 검색에 시간 상한이
-    # 생겨 끝까지 못 갈 수 있다 — 그때 잘리는 쪽이 늘 같은 노선·같은 먼 날짜면
-    # 그 다리만 영영 갱신되지 않는다.
+    # **가까운 날짜부터, 나머지는 오래 안 본 것부터** (v2.65 → v2.67).
+    # 검색에 30분 상한이 있어 한 번에 다 못 볼 수 있다. v2.65는 "날마다" 순서를
+    # 돌려 같은 날 여러 번 돌면 늘 같은 다리가 잘렸다. 마지막 확인 시각이
+    # 오래된 다리부터 보면 실행이 이어질수록 자연히 한 바퀴가 채워진다.
     _near = today + dt.timedelta(days=cfg.attention_days)
-    _rot = today.toordinal()
-    legs.sort(key=lambda lg: (lg.date > _near,
-                              0 if lg.date <= _near else (engine._leg_hash(lg) + _rot * 7919) % 65536,
-                              lg.date))
+    def _order(lg):
+        seen = (state.legs.get(lg.key) or {}).get("checked_at") or ""
+        return (lg.date > _near, seen if lg.date > _near else "", lg.date)
+    legs.sort(key=_order)
     max_legs = os.environ.get("MAX_LEGS")
     if max_legs:
         legs = legs[: int(max_legs)]
