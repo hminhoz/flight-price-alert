@@ -34,9 +34,21 @@ for _noisy in ("primp", "httpx", "httpcore", "urllib3", "requests",
 log = logging.getLogger("main")
 
 
+_RUN = {"t0": None, "state": None}
+RUN_BUDGET_MIN = 62     # 실행 전체 상한(분). 워크플로 제한 75분 − 준비·커밋 여유 (v2.69)
+
+
+def _left_min() -> float:
+    import time as _t
+    return RUN_BUDGET_MIN - (_t.monotonic() - _RUN["t0"]) / 60 if _RUN["t0"] else RUN_BUDGET_MIN
+
+
 def main() -> int:
+    import time as _t
+    _RUN["t0"] = _t.monotonic()
     cfg = load()
     state = State()
+    _RUN["state"] = state
     now = dt.datetime.now(dt.timezone.utc)
     # 한국 기준 날짜로 동작 (출발 임박 판정 등)
     today = (now + dt.timedelta(hours=9)).date()
@@ -333,7 +345,10 @@ def main() -> int:
     if cfg.naver_routes and not dry and not (brief or digest or naver_probe):
         from app import naver_collect as NVC
         kst_hour = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).hour
-        if naver_run or NVC.due_now(state.meta, today, kst_hour, cfg.naver_hour,
+        _nv_room = _left_min() - cfg.verify_budget_min - 3
+        if not naver_run and _nv_room < 5:
+            log.info("네이버 건너뜀: 실행 남은 시간 부족 (%.0f분)", _left_min())
+        elif naver_run or NVC.due_now(state.meta, today, kst_hour, cfg.naver_hour,
                                     cfg.naver_runs_per_day):
             try:
                 pairs, dates_by, windows = [], {}, {}
@@ -362,7 +377,8 @@ def main() -> int:
                               ).isoformat()
                 got, remain, total, dstat = NVC.collect(
                     pairs, dates_by, cfg.adults, windows,
-                    budget_sec=cfg.naver_budget_min * 60,
+                    budget_sec=(cfg.naver_budget_min * 60 if naver_run else
+                                max(5, min(cfg.naver_budget_min, _nv_room)) * 60),
                     known=state.naver_legs, fresh_cut=_fresh_cut,
                     delay=cfg.naver_delay_sec,
                     reset_every=cfg.naver_reset_every,
@@ -516,7 +532,7 @@ def main() -> int:
         from concurrent.futures import (FIRST_COMPLETED, ThreadPoolExecutor,
                                         wait as _wait)
         started = _t.monotonic()
-        budget = cfg.verify_budget_min * 60
+        budget = max(60, min(cfg.verify_budget_min, _left_min() - 4) * 60)   # 실행 상한 안에서 (v2.69)
         ok = done_n = 0
         it = iter(targets)
         with ThreadPoolExecutor(max_workers=cfg.concurrency) as pool:
@@ -871,9 +887,39 @@ def main() -> int:
         log.info("DRY_RUN: 상태를 저장하지 않고 종료 (수집분 폐기, 다음 실행에서 재수집)")
         return 0
 
+    state.meta.setdefault("last_run", {})["total_min"] = round(RUN_BUDGET_MIN - _left_min(), 1)
+    state.meta.pop("last_crash", None)
     state.save()
     return 0
 
 
+def _run_guarded() -> int:
+    """어디서 죽어도 **수집분과 원인을 저장한다** (v2.69).
+
+    12/22 22시 실행이 62분 만에 실패(X)했는데 로그를 밖에서 볼 수 없고, 죽으면
+    커밋도 안 돼 원인도 30분치 수집도 사라졌다. 예외를 잡아 meta.last_crash에
+    위치·오류를 남기고 상태를 저장한 뒤 정상 종료해 커밋 단계가 돌게 한다.
+    """
+    import traceback
+    try:
+        return main()
+    except Exception as e:  # noqa: BLE001
+        tb = traceback.format_exc()
+        log.error("실행 중 예외 — 수집분과 원인을 저장하고 종료\n%s", tb)
+        st = _RUN.get("state")
+        if st is not None and (os.environ.get("DRY_RUN") or "").strip() == "":
+            st.meta["last_crash"] = {
+                "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "error": f"{type(e).__name__}: {str(e)[:300]}",
+                "trace": tb[-2500:],
+                "min": round(RUN_BUDGET_MIN - _left_min(), 1),
+            }
+            try:
+                st.save()
+            except Exception:  # noqa: BLE001
+                log.exception("상태 저장도 실패")
+        return 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_run_guarded())

@@ -341,7 +341,12 @@ def _fetch_page(params: dict) -> str:
         except Transient:
             html = ""
         else:
-            if extract_payload(html) is not False:
+            pl = extract_payload(html)
+            if pl is None:
+                # ds:1은 있으나 구글 ErrorResponse(스로틀 응답). fli 실측: 그냥 다시 하면
+                # 풀린다 (v2.69). 12/22 실행의 '응답에 항공편 없음' 252건 상당수가 이것으로 보임.
+                note_error("구글 오류응답(ds:1)")
+            elif pl is not False:
                 if a:
                     note_error("재요청으로 복구")
                 return html

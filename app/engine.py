@@ -487,6 +487,8 @@ def run_status(cfg: Settings, state, combos: list[Combo]) -> str:
         parts.append(frac("왕복", known, r["rt_pool"], got))
     # 실패는 **0이어도 적는다.** 0을 봐야 정상임이 확인된다.
     parts.append(f"실패 {r.get('failed', 0):,}")
+    if m.get("last_crash"):
+        parts.append(f"⚠ 지난 실행 중단: {m['last_crash'].get('error', '')[:60]}")
     # 차단은 실패의 한 종류지만 대처가 다르다(코드 문제가 아님) — 따로 보인다 (v2.64)
     if r.get("blocked"):
         parts.append(f"구글 차단 {r['blocked']:,}"

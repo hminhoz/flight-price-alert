@@ -184,6 +184,7 @@ def main():
     test_no_result_block_diag()
     test_new_format_scan()
     test_page_retry_and_verifying()
+    test_crash_is_saved()
 
     print("\n=== 전체 통과 ===")
 
@@ -2728,6 +2729,41 @@ def test_page_retry_and_verifying():
     k = S.error_kinds()
     assert k.get("재요청으로 복구", 0) >= 1 and k.get("확인 페이지(Verifying)", 0) >= 4, k
     print("OK 페이지 재요청: 확인 페이지·결과 없는 페이지는 짧게 3번 · 동의 쿠키")
+
+
+def test_crash_is_saved():
+    """실행 중 예외가 나도 수집분·원인을 저장하고 정상 종료한다 (v2.69).
+
+    12/22 실행이 62분 만에 X로 끝났는데 커밋이 안 돼 원인도 30분치 수집도 잃었다.
+    """
+    import os, importlib, sys as _sys
+    _sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
+    M = importlib.import_module("main")
+    saved = {}
+
+    class FakeState:
+        meta = {}
+        def save(self):
+            saved["meta"] = dict(self.meta)
+
+    orig, env = M.main, os.environ.get("DRY_RUN")
+    def boom():
+        M._RUN["state"] = FakeState()
+        raise ValueError("테스트 오류")
+    M.main = boom
+    os.environ["DRY_RUN"] = ""
+    try:
+        assert M._run_guarded() == 0
+    finally:
+        M.main = orig
+        if env is None:
+            os.environ.pop("DRY_RUN", None)
+        else:
+            os.environ["DRY_RUN"] = env
+    c = saved["meta"]["last_crash"]
+    assert c["error"] == "ValueError: 테스트 오류" and "boom" in c["trace"], c
+    assert M.RUN_BUDGET_MIN <= 65
+    print("OK 실행 중 예외: 원인·수집분 저장 후 정상 종료")
 
 
 if __name__ == "__main__":
