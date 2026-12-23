@@ -1,451 +1,10 @@
 {
- "at": "2026-12-22T22:58:22+00:00",
+ "at": "2026-12-23T03:26:35+00:00",
  "pages": [
   {
    "status": 200,
-   "url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDEtMTYoAGoFEgNJQ05yBRIDTUZNQgIBAUgBmAEC&hl=en-US&curr=KRW",
-   "len": 2043979,
-   "title": "Seoul to Macao | Google Flights",
-   "script_classes": [
-    "ds:0",
-    "ds:1",
-    "ds:2",
-    "ds:3",
-    "ds:4"
-   ],
-   "callback_keys": [
-    "ds:0",
-    "ds:1",
-    "ds:2",
-    "ds:3",
-    "ds:4"
-   ],
-   "has_ds1_text": true,
-   "blocks": {
-    "ds:0": {
-     "shape": [
-      3,
-      [
-       4,
-       "NoneType",
-       "NoneType",
-       "int",
-       "str"
-      ],
-      [
-       4,
-       "int",
-       [
-        18
-       ],
-       [
-        6
-       ],
-       [
-        0
-       ]
-      ],
-      [
-       4,
-       [
-        7
-       ],
-       [
-        7
-       ],
-       [
-        7
-       ],
-       [
-        7
-       ]
-      ]
-     ],
-     "code_paths": [
-      [
-       [
-        1,
-        1,
-        13,
-        0,
-        0,
-        0,
-        0,
-        0
-       ],
-       "ICN"
-      ],
-      [
-       [
-        1,
-        1,
-        13,
-        0,
-        1,
-        0,
-        0,
-        0
-       ],
-       "MFM"
-      ],
-      [
-       [
-        2,
-        0,
-        0,
-        0
-       ],
-       "ICN"
-      ],
-      [
-       [
-        2,
-        1,
-        0,
-        0
-       ],
-       "MFM"
-      ],
-      [
-       [
-        2,
-        2,
-        2,
-        5
-       ],
-       "SEL"
-      ],
-      [
-       [
-        2,
-        3,
-        2,
-        5
-       ],
-       "MFM"
-      ]
-     ],
-     "ancestor": {
-      "path": [
-       1,
-       1,
-       13,
-       0,
-       0
-      ],
-      "json": "[[[\"ICN\", 0]]]"
-     }
-    },
-    "ds:1": {
-     "shape": [
-      32,
-      [
-       5,
-       "NoneType",
-       [
-        6
-       ],
-       "int",
-       "str",
-       "str"
-      ],
-      [
-       1,
-       [
-        2
-       ]
-      ],
-      [
-       5,
-       [
-        4
-       ],
-       "NoneType",
-       "int",
-       "int",
-       [
-        1
-       ]
-      ],
-      [
-       5,
-       [
-        1
-       ],
-       "int",
-       "int",
-       "int",
-       [
-        1
-       ]
-      ],
-      "NoneType",
-      [
-       13,
-       "int",
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       "int",
-       "NoneType",
-       "NoneType",
-       "NoneType",
-       "NoneType",
-       [
-        6
-       ]
-      ],
-      "NoneType",
-      [
-       8,
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        3
-       ],
-       [
-        2
-       ],
-       [
-        1
-       ],
-       [
-        4
-       ],
-       "NoneType",
-       [
-        1
-       ]
-      ],
-      "NoneType",
-      "NoneType",
-      "NoneType",
-      [
-       2,
-       [
-        3
-       ],
-       [
-        3
-       ]
-      ]
-     ],
-     "code_paths": [
-      [
-       [
-        1,
-        0,
-        0,
-        0,
-        0,
-        0
-       ],
-       "ICN"
-      ],
-      [
-       [
-        1,
-        0,
-        1,
-        0,
-        0,
-        0
-       ],
-       "MFM"
-      ],
-      [
-       [
-        2,
-        0,
-        0,
-        0,
-        2,
-        0,
-        3
-       ],
-       "ICN"
-      ],
-      [
-       [
-        2,
-        0,
-        0,
-        0,
-        2,
-        0,
-        6
-       ],
-       "MFM"
-      ],
-      [
-       [
-        2,
-        0,
-        0,
-        0,
-        3
-       ],
-       "ICN"
-      ],
-      [
-       [
-        2,
-        0,
-        0,
-        0,
-        6
-       ],
-       "MFM"
-      ],
-      [
-       [
-        2,
-        0,
-        1,
-        0,
-        2,
-        0,
-        3
-       ],
-       "ICN"
-      ],
-      [
-       [
-        2,
-        0,
-        1,
-        0,
-        2,
-        0,
-        6
-       ],
-       "MFM"
-      ],
-      [
-       [
-        2,
-        0,
-        1,
-        0,
-        3
-       ],
-       "ICN"
-      ],
-      [
-       [
-        2,
-        0,
-        1,
-        0,
-        6
-       ],
-       "MFM"
-      ],
-      [
-       [
-        2,
-        0,
-        2,
-        0,
-        2,
-        0,
-        3
-       ],
-       "ICN"
-      ],
-      [
-       [
-        2,
-        0,
-        2,
-        0,
-        2,
-        0,
-        6
-       ],
-       "MFM"
-      ]
-     ],
-     "ancestor": {
-      "path": [
-       1,
-       0,
-       0
-      ],
-      "json": "[[[\"ICN\", 0], \"Incheon International Airport\", [\"/m/0hsqf\", \"Seoul\", [[\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxR7y_Va8i68eRlNWn4Omq2FHwgniQAe29Wb-NPNbNQCBFLvSQpBXOtZw5ZcbOagsrS83GufEhdkmk7mppoRZWU9enYxup7h1WZdBl7v4\"], [\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaeVwigGtqKE3WHRHlXdsogk_5ZpMVDw4LeWvbjUbezo_88sViW8V2x7FhQlWlIeoYrrNajK9btPW_8w\"]]], [37.4625, 126.439167], \"KR\", 0, \"South Korea\"]]"
-     }
-    },
-    "ds:2": {
-     "shape": [
-      1,
-      [
-       187,
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ],
-       [
-        2
-       ]
-      ]
-     ],
-     "code_paths": [],
-     "ancestor": null
-    }
-   },
-   "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s",
-   "kind": "빈 결과",
-   "payload": "[[None, [[1797978504653446, 16323437, 2182314016], None, None, None, None, [[1]]], 0, 'iPkqa4bxJ-2m5LcPoPDNkAg', 'Hik_DPtOqcDsAAw0mgBG--------pfbmu14AAAAAGsq-YgJ5UiCA'], [[[[['ICN', 0], 'Incheon International Airport', ['/m/0hsqf', 'Seoul', [['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxR7y_Va8i68eRlNWn4Omq2FHwgniQAe29Wb-NPNbNQCBFLvSQpBXOtZw5ZcbOagsrS83GufEhdkmk7mppoRZWU9enYxup7h1WZdBl7v4'], ['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaeVwigGtqKE3WHRHlXdsogk_5ZpMVDw4LeWvbjUbezo_88sViW8V2x7FhQlWlIeoYrrNajK9btPW_8w']]], [37.4625, 126.439167], 'KR', 0, 'South Korea']], [[['MFM', 0], 'Macau International Airport', ['/m/04thp', 'Macao', [['https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSFF1Xbu3IC9gPLt_whUBpf6fBOWTS0OVtZSfk3gjBEjmUaYJqLkHG_lbulQP6UKria70EmUjfpMbNjnK8PRx9b-aFkn_f8W1zE0sULR0k'], ['https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQyDgUNb2PqOT8mTz0-xrLDZwchFxeFXFsfXa2Hd562nuLt0MSzGi3KgnfAHIMmbf3VHm_VKaAMcjfncA']]], [22.1494444, 113.591389], 'MO', 0, 'Macao']]]], [[[['TW', ['Trinity Airways'], [[None, None, None, 'ICN', 'Incheon International Airport', 'Macau International Airport', 'MFM', None, [6, 50], None, [10], 250, [], 2, '29 in', None, 1, 'Boeing 737', None, 0, [2027, 1, 16], [2027, 1, 16], ['TW', '641', None, 'Trinity Airways'], None, None, 1, None, None, None, None, '29 inches', 446800, 1]], 'ICN', [2027, 1, 16], [6, 50], 'MFM', [2027, 1, 16], [10], 250, None, None, 0, None, None, None, None, 'ticlsc', [[1797978504653446, 16"
-  },
-  {
-   "status": 200,
-   "url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDEtMTMoAGoFEgNJQ05yBRIDTUZNQgIBAUgBmAEC&hl=en-US&curr=KRW",
-   "len": 1799327,
+   "url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDEtMTMoAGoFEgNJQ05yBRIDT0tBQgIBAUgBmAEC&hl=en-US&curr=KRW",
+   "len": 1792930,
    "title": "Find Cheap Flights Worldwide &amp; Book Your Ticket - Google Flights",
    "script_classes": [
     "ds:0",
@@ -469,7 +28,7 @@
    "blocks": {
     "ds:0": {
      "shape": [
-      4,
+      2,
       [
        4,
        "NoneType",
@@ -487,28 +46,6 @@
        [
         5
        ]
-      ],
-      [
-       1,
-       [
-        7
-       ]
-      ],
-      [
-       7,
-       [
-        2
-       ],
-       "str",
-       [
-        5
-       ],
-       [
-        2
-       ],
-       "str",
-       "NoneType",
-       "str"
       ]
      ],
      "code_paths": [],
@@ -544,7 +81,89 @@
    },
    "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s",
    "kind": "빈 결과",
-   "payload": "[[None, None, 0, 'ivkqa9GkFtar5LcPhNf0-QE'], [[8, None, None, None, None, None, None, None, [None, None, None, None, None, None, None, [8, 9, 10, 11, 12]]]]]"
+   "payload": "[[None, None, 0, 'azgra4I52Oevyg-O2sjZDA'], [[8, None, None, None, None, None, None, None, [None, None, None, None, None, None, None, [8, 9, 10, 11, 12]]]]]"
+  },
+  {
+   "status": 200,
+   "url": "https://www.google.com/travel/flights?tfs=GhwSCjIwMjctMDEtMTkoAGoFEgNITkRyBRIDR01QQgIBAUgBmAEC&hl=en-US&curr=KRW",
+   "len": 1793984,
+   "title": "Find Cheap Flights Worldwide &amp; Book Your Ticket - Google Flights",
+   "script_classes": [
+    "ds:0",
+    "ds:1",
+    "ds:2",
+    "ds:3",
+    "ds:4",
+    "ds:5",
+    "ds:6"
+   ],
+   "callback_keys": [
+    "ds:0",
+    "ds:1",
+    "ds:2",
+    "ds:3",
+    "ds:4",
+    "ds:5",
+    "ds:6"
+   ],
+   "has_ds1_text": true,
+   "blocks": {
+    "ds:0": {
+     "shape": [
+      2,
+      [
+       4,
+       "NoneType",
+       "NoneType",
+       "int",
+       "str"
+      ],
+      [
+       4,
+       "int",
+       [
+        18
+       ],
+       "NoneType",
+       [
+        5
+       ]
+      ]
+     ],
+     "code_paths": [],
+     "ancestor": null
+    },
+    "ds:1": {
+     "shape": [
+      2,
+      [
+       4,
+       "NoneType",
+       "NoneType",
+       "int",
+       "str"
+      ],
+      [
+       1,
+       [
+        9
+       ]
+      ]
+     ],
+     "code_paths": [],
+     "ancestor": null
+    },
+    "ds:2": {
+     "shape": [
+      0
+     ],
+     "code_paths": [],
+     "ancestor": null
+    }
+   },
+   "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s",
+   "kind": "빈 결과",
+   "payload": "[[None, None, 0, 'azgra-DRGtjnr8oPjtrI2Qw'], [[8, None, None, None, None, None, None, None, [None, None, None, None, None, None, None, [8, 9, 10, 11, 12]]]]]"
   }
  ]
 }
