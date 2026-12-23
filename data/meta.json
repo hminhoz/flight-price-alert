@@ -2,224 +2,206 @@
  "baseline_metric": "pay-v2",
  "board_ids": {
   "495657895": [
-   3177,
-   3178,
-   3179,
-   3180,
-   3181,
-   3182,
-   3183,
-   3184,
-   3185,
-   3186
+   3199,
+   3200,
+   3201,
+   3202,
+   3203,
+   3204,
+   3205,
+   3206
   ],
   "495657895:h": [
-   "71df94b43256",
-   "b01c900f2f6e",
-   "517ed3b036df",
-   "191937c5976d",
-   "46fd93497bf7",
-   "f8b1e75fadad",
-   "7721c7ce1af1",
-   "f65ea1c3f084",
-   "cd500ffd5c7a",
-   "45d26cd58690"
+   "17227f144817",
+   "30b1234056c8",
+   "12a3462194a1",
+   "2418d9142600",
+   "ccafe02eb7a8",
+   "434650b8ac05",
+   "f4ef612d2ae9",
+   "48ed466641de"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-23T13:40:32+00:00",
+ "cycle_started_at": "2026-12-23T18:14:20+00:00",
  "first_run": "2026-07-24",
  "google_browser_diag": [
   {
    "cards": [],
-   "key": "ICN-MYJ|out|2027-01-09",
-   "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights to anywhere\nExplore destinations\nUs",
-   "title": "Find Cheap Flights Worldwide & Book Your Ticket - Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMDkoAGoHCAESA0lDTnIHCAESA01ZSkABQAFIAZgBAg&hl=en&curr=KRW",
-   "why": "첫 화면"
-  },
-  {
-   "cards": [],
-   "key": "ICN-TPE|out|2027-01-21",
-   "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights to anywhere\nExplore destinations\nUs",
-   "title": "Find Cheap Flights Worldwide & Book Your Ticket - Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjEoAGoHCAESA0lDTnIHCAESA1RQRUABQAFIAZgBAg&hl=en&curr=KRW",
-   "why": "첫 화면"
-  },
-  {
-   "cards": [],
-   "key": "ICN-MFM|out|2027-01-22",
+   "key": "ICN-DPS|out|2027-01-14",
    "method": "chrome",
    "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
    "title": "Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjIoAGoHCAESA0lDTnIHCAESA01GTUABQAFIAZgBAg&hl=en&curr=KRW",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTQoAGoHCAESA0lDTnIHCAESA0RQU0ABQAFIAZgBAg&hl=en&curr=KRW",
    "why": "결과 안 뜸"
   },
   {
    "cards": [],
-   "key": "GMP-KIX|ret|2027-01-10",
+   "key": "ICN-DMK|out|2027-01-21",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights to anywhere\nExplore destinations\nUs",
+   "title": "Find Cheap Flights Worldwide & Book Your Ticket - Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjEoAGoHCAESA0lDTnIHCAESA0RNS0ABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "첫 화면"
+  },
+  {
+   "cards": [],
+   "key": "ICN-BKK|out|2027-01-14",
    "method": "chrome",
    "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
    "title": "Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTAoAGoHCAESA0tJWHIHCAESA0dNUEABQAFIAZgBAg&hl=en&curr=KRW",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTQoAGoHCAESA0lDTnIHCAESA0JLS0ABQAFIAZgBAg&hl=en&curr=KRW",
    "why": "결과 안 뜸"
   },
   {
    "cards": [],
-   "key": "ICN-DMK|out|2027-01-22",
+   "key": "GMP-HND|out|2027-01-22",
    "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nSeoul ICN\nBangkok DMK\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned.\n\nOops, something went wrong.\n\nReload\n\nLanguage​English (United States)\nLocation​United ",
-   "title": "Seoul to Bangkok | Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjIoAGoHCAESA0lDTnIHCAESA0RNS0ABQAFIAZgBAg&hl=en&curr=KRW",
-   "why": "검색 응답이 빔"
-  },
-  {
-   "cards": [],
-   "key": "ICN-KOJ|ret|2027-01-10",
-   "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nKagoshima KOJ\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned.\n\nOops, something went wrong.\n\nReload\n\nLanguage​English (United States)\nLocation​Unite",
-   "title": "Kagoshima to Seoul | Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTAoAGoHCAESA0tPSnIHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
-   "why": "검색 응답이 빔"
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights from United States to anywhere\nChic",
+   "title": "Find Cheap Flights Worldwide & Book Your Ticket - Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjIoAGoHCAESA0dNUHIHCAESA0hOREABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "첫 화면"
   }
  ],
  "google_method": "chrome",
- "google_ratio": {
-  "inline": {
-   "mid": 1.0,
-   "n": 20
-  }
- },
- "last_cycle_done_at": "2026-12-23T13:40:32+00:00",
+ "google_ratio": {},
+ "last_cycle_done_at": "2026-12-23T18:14:20+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-23T14:16:15+00:00",
+  "at": "2026-12-23T18:17:14+00:00",
   "by_route": {
-   "ICN-CNX": "Transient: 확인 페이지",
-   "ICN-DAD": "Transient: 확인 페이지",
-   "ICN-MYJ": "NoFlightData: ICN-MYJ 2027-01-09",
-   "ICN-SGN": "Transient: 확인 페이지",
-   "ICN-TPE": "NoFlightData: ICN-TPE 2027-01-21"
+   "GMP-HND": "NoResultBlock: len=1365938",
+   "ICN-BKK": "NoFlightData: ICN-BKK 2027-01-14",
+   "ICN-DMK": "NoResultBlock: len=1365087",
+   "ICN-DPS": "Transient: 구글 오류응답"
   },
   "kinds": {
-   "응답: 새 페이지(첫 화면)": 12,
-   "응답: 확인 페이지": 4
+   "응답: 결과 블록 없음": 4,
+   "응답: 구글 오류응답": 3,
+   "응답: 새 페이지(첫 화면)": 7,
+   "응답: 확인 페이지": 2
   }
  },
  "last_failure_alert": "2026-12-23T11:43:06+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 94,
-  "gb_asked": 189,
-  "gb_method": "chrome",
+  "failed": 5,
+  "gb_asked": 5,
+  "gb_method": "",
   "gb_methods": {
    "chrome": [
-    185,
-    95
-   ],
-   "chromium": [
     4,
     0
    ]
   },
-  "gb_min": 34.2,
-  "gb_ok": 95,
-  "gb_pages": 189,
-  "gb_sec": 1.5,
-  "gb_src": {
-   "inline": 95
-  },
-  "gb_stopped": "시간 상한",
+  "gb_min": 1.2,
+  "gb_ok": 0,
+  "gb_pages": 5,
+  "gb_sec": null,
+  "gb_src": {},
+  "gb_stopped": "중단: 사람 확인 화면",
   "gb_why": {
-   "검색 응답이 빔": 36,
-   "결과 안 뜸": 19,
-   "첫 화면": 39
+   "결과 안 뜸": 2,
+   "첫 화면": 2
   },
   "google_shut": true,
-  "legs": 189,
+  "legs": 5,
   "legs_new": 0,
-  "legs_ok": 93,
+  "legs_ok": 0,
   "naver_new": 0,
-  "nvi_asked": 0,
-  "nvi_min": 0,
-  "nvi_none": 0,
-  "nvi_ok": 0,
-  "nvi_stopped": "",
-  "nvi_total": 1460,
-  "nvi_unsure": 0,
+  "nvi_asked": 23,
+  "nvi_min": 9.5,
+  "nvi_none": 2,
+  "nvi_ok": 17,
+  "nvi_stopped": "시간 상한",
+  "nvi_total": 1420,
+  "nvi_unsure": 4,
   "paused_min": 1.0,
   "pauses": 2,
-  "rt_asked": 5,
+  "rt_asked": 0,
   "rt_cheaper": 0,
   "rt_ok": 0,
   "rt_pages": 5,
   "rt_pool": 269,
   "rt_stopped": "중단: 사람 확인 화면",
-  "search_min": 35.7,
-  "skipped": 1681,
+  "search_min": 2.9,
+  "skipped": 1821,
   "stopped": "구글 응답 없음",
-  "total_min": 45.2
+  "total_min": 23.0
  },
  "naver_cursor": 63,
- "naver_day": "2026-12-23",
+ "naver_day": "2026-12-24",
  "naver_dstat": {
   "out": [
-   18,
-   4567,
+   16,
+   3663,
    15
   ],
   "out·왕복형": [
-   18,
-   4567,
+   16,
+   3663,
    0
   ],
   "out·왕복형(재시도)": [
-   3,
+   1,
+   0,
+   0
+  ],
+  "ret": [
+   9,
+   2166,
+   6
+  ],
+  "ret·왕복형": [
+   9,
+   2166,
+   0
+  ],
+  "ret·왕복형(재시도)": [
+   1,
    0,
    0
   ],
   "세션1": [
    12,
-   900,
-   9
+   1100,
+   11
   ],
   "세션2": [
-   6,
-   600,
-   6
+   12,
+   1100,
+   11
+  ],
+  "세션3": [
+   1,
+   100,
+   1
   ]
  },
  "naver_intl_diag": [
   {
-   "key": "ICN-NGO|2027-02-18|3n",
-   "text": "Naver\n사용자 링크\n로그인\n서비스 더보기\n여행상품\n여행정보\n0\n로그인 후 등급확인\n마이페이지\n여행핫딜\n항공\n호텔\n투어·티켓\n패키지\nFor U\n56\n왕복\n편도\n다구간\n인천\nICN\n인천국제공항\n나고야\nNGO\n주부국제공항\n02.18.목\n02.21.일\n성인 2명\n일반석\n직항만\n검색\n트래블클럽\n로그인 후 등급확인 하세요\n항공권 가격 변동 그래프 로딩 중\n왕복 동시 선택\n왕복 개별 선택\n가는편·오는편을 한 번에 선택해요\n카드혜택\n가격 낮은 순\n개인정보처리방침\n이용약관\n사업자정보 공개\n고객센터\n로그인\n전체서비스\n사업자등록번호\n220-81-62517\n통신판매번호\n2006-경기성남-0692\n대표이사\n최수연\n전화번호\n1588-3820\n이메일\nccnaver@naver.com\n주소\n경기도 성남시 분당구 정자일로 95 NAVER 1784, 13561\n호스팅 서비스 제공\nNAVER Cloud\n\n네이버 항공권은 제휴사에서 제공하는 항공권 스케줄 및 가격정보를 비교, 중개하는 서비스로서 네이버㈜는 통신판매의 당사자가 아니며, 항공권 검색 결과, 구매 및 환불 등과 관련한 의무와 책임은 각 판매자에게 있습니다.\n\nNAVER",
+   "key": "ICN-NGO|2027-01-09|4n",
+   "text": "Naver\n사용자 링크\n로그인\n서비스 더보기\n여행상품\n여행정보\n0\n로그인 후 등급확인\n마이페이지\n여행핫딜\n항공\n호텔\n투어·티켓\n패키지\nFor U\n56\n왕복\n편도\n다구간\n인천\nICN\n인천국제공항\n나고야\nNGO\n주부국제공항\n01.09.토\n01.13.수\n성인 2명\n일반석\n직항만\n검색\n트래블클럽\n로그인 후 등급확인 하세요\n항공권 가격 변동 그래프 로딩 중\n왕복 동시 선택\n왕복 개별 선택\n가는편·오는편을 한 번에 선택해요\n카드혜택\n가격 낮은 순\n인기 항공편\n검색한 항공편 중 가격, 비행시간, 유저 선호도 등 다양한 요소를 고려한 네이버 항공 추천 항공편입니다.\n개인정보처리방침\n이용약관\n사업자정보 공개\n고객센터\n로그인\n전체서비스\n사업자등록번호\n220-81-62517\n통신판매번호\n2006-경기성남-0692\n대표이사\n최수연\n전화번호\n1588-3820\n이메일\nccnaver@naver.com\n주소\n경기도 성남시 분당구 정자일로 95 NAVER 1784, 13561\n호스팅 서비스 제공\nNAVER Cloud\n\n네이버 항공권은 제휴사에서 제공하는 항공권 스케줄 및 가격정보를 비교, 중개하는 서비스로서 네이버㈜는 통신판매의 당사자가 아니며, 항공권 검색 결과, 구매 및 환불 등과 관",
    "title": "네이버 항공권"
   },
   {
-   "key": "ICN-CTS|2026-12-31|3n",
-   "text": "Naver\n사용자 링크\n로그인\n서비스 더보기\n여행상품\n여행정보\n0\n로그인 후 등급확인\n마이페이지\n여행핫딜\n항공\n호텔\n투어·티켓\n패키지\nFor U\n56\n왕복\n편도\n다구간\n인천\nICN\n인천국제공항\n삿포로\nCTS\n치토세공항\n12.31.목\n01.03.일\n성인 2명\n일반석\n직항만\n검색\n트래블클럽\n로그인 후 등급확인 하세요\n항공권 가격 변동 그래프 로딩 중\n왕복 동시 선택\n왕복 개별 선택\n가는편·오는편을 한 번에 선택해요\n카드혜택\n가격 낮은 순\n개인정보처리방침\n이용약관\n사업자정보 공개\n고객센터\n로그인\n전체서비스\n사업자등록번호\n220-81-62517\n통신판매번호\n2006-경기성남-0692\n대표이사\n최수연\n전화번호\n1588-3820\n이메일\nccnaver@naver.com\n주소\n경기도 성남시 분당구 정자일로 95 NAVER 1784, 13561\n호스팅 서비스 제공\nNAVER Cloud\n\n네이버 항공권은 제휴사에서 제공하는 항공권 스케줄 및 가격정보를 비교, 중개하는 서비스로서 네이버㈜는 통신판매의 당사자가 아니며, 항공권 검색 결과, 구매 및 환불 등과 관련한 의무와 책임은 각 판매자에게 있습니다.\n\nNAVER",
+   "key": "ICN-CTS|2026-12-31|4n",
+   "text": "Naver\n사용자 링크\n로그인\n서비스 더보기\n여행상품\n여행정보\n0\n로그인 후 등급확인\n마이페이지\n여행핫딜\n항공\n호텔\n투어·티켓\n패키지\nFor U\n56\n왕복\n편도\n다구간\n인천\nICN\n인천국제공항\n삿포로\nCTS\n치토세공항\n12.31.목\n01.04.월\n성인 2명\n일반석\n직항만\n검색\n트래블클럽\n로그인 후 등급확인 하세요\n항공권 가격 변동 그래프 로딩 중\n왕복 동시 선택\n왕복 개별 선택\n가는편·오는편을 한 번에 선택해요\n카드혜택\n가격 낮은 순\n인기 항공편\n검색한 항공편 중 가격, 비행시간, 유저 선호도 등 다양한 요소를 고려한 네이버 항공 추천 항공편입니다.\n개인정보처리방침\n이용약관\n사업자정보 공개\n고객센터\n로그인\n전체서비스\n사업자등록번호\n220-81-62517\n통신판매번호\n2006-경기성남-0692\n대표이사\n최수연\n전화번호\n1588-3820\n이메일\nccnaver@naver.com\n주소\n경기도 성남시 분당구 정자일로 95 NAVER 1784, 13561\n호스팅 서비스 제공\nNAVER Cloud\n\n네이버 항공권은 제휴사에서 제공하는 항공권 스케줄 및 가격정보를 비교, 중개하는 서비스로서 네이버㈜는 통신판매의 당사자가 아니며, 항공권 검색 결과, 구매 및 환불 등과 관련",
    "title": "네이버 항공권"
   },
   {
-   "key": "ICN-CTS|2027-01-09|3n",
-   "text": "Naver\n사용자 링크\n로그인\n서비스 더보기\n여행상품\n여행정보\n0\n로그인 후 등급확인\n마이페이지\n여행핫딜\n항공\n호텔\n투어·티켓\n패키지\nFor U\n56\n왕복\n편도\n다구간\n인천\nICN\n인천국제공항\n삿포로\nCTS\n치토세공항\n01.09.토\n01.12.화\n성인 2명\n일반석\n직항만\n검색\n트래블클럽\n로그인 후 등급확인 하세요\n항공권 가격 변동 그래프 로딩 중\n왕복 동시 선택\n왕복 개별 선택\n가는편·오는편을 한 번에 선택해요\n카드혜택\n가격 낮은 순\n개인정보처리방침\n이용약관\n사업자정보 공개\n고객센터\n로그인\n전체서비스\n사업자등록번호\n220-81-62517\n통신판매번호\n2006-경기성남-0692\n대표이사\n최수연\n전화번호\n1588-3820\n이메일\nccnaver@naver.com\n주소\n경기도 성남시 분당구 정자일로 95 NAVER 1784, 13561\n호스팅 서비스 제공\nNAVER Cloud\n\n네이버 항공권은 제휴사에서 제공하는 항공권 스케줄 및 가격정보를 비교, 중개하는 서비스로서 네이버㈜는 통신판매의 당사자가 아니며, 항공권 검색 결과, 구매 및 환불 등과 관련한 의무와 책임은 각 판매자에게 있습니다.\n\nNAVER",
+   "key": "ICN-CTS|2027-02-18|4n",
+   "text": "Naver\n사용자 링크\n로그인\n서비스 더보기\n여행상품\n여행정보\n0\n로그인 후 등급확인\n마이페이지\n여행핫딜\n항공\n호텔\n투어·티켓\n패키지\nFor U\n56\n왕복\n편도\n다구간\n인천\nICN\n인천국제공항\n삿포로\nCTS\n치토세공항\n02.18.목\n02.22.월\n성인 2명\n일반석\n직항만\n검색\n트래블클럽\n로그인 후 등급확인 하세요\n항공권 가격 변동 그래프 로딩 중\n왕복 동시 선택\n왕복 개별 선택\n가는편·오는편을 한 번에 선택해요\n카드혜택\n가격 낮은 순\n인기 항공편\n검색한 항공편 중 가격, 비행시간, 유저 선호도 등 다양한 요소를 고려한 네이버 항공 추천 항공편입니다.\n개인정보처리방침\n이용약관\n사업자정보 공개\n고객센터\n로그인\n전체서비스\n사업자등록번호\n220-81-62517\n통신판매번호\n2006-경기성남-0692\n대표이사\n최수연\n전화번호\n1588-3820\n이메일\nccnaver@naver.com\n주소\n경기도 성남시 분당구 정자일로 95 NAVER 1784, 13561\n호스팅 서비스 제공\nNAVER Cloud\n\n네이버 항공권은 제휴사에서 제공하는 항공권 스케줄 및 가격정보를 비교, 중개하는 서비스로서 네이버㈜는 통신판매의 당사자가 아니며, 항공권 검색 결과, 구매 및 환불 등과 관련",
    "title": "네이버 항공권"
   }
  ],
  "naver_intl_since": "2026-12-23",
- "naver_last_run": "2026-12-23",
+ "naver_last_run": "2026-12-24",
  "naver_remain": 0,
- "naver_runs": 4,
- "naver_total": 108,
+ "naver_runs": 1,
+ "naver_total": 106,
  "recent_runs": [
-  {
-   "at": "2026-12-22T10:59:02+00:00",
-   "attempted": 1035,
-   "failed": 568
-  },
   {
    "at": "2026-12-22T12:08:36+00:00",
    "attempted": 828,
@@ -264,6 +246,11 @@
    "at": "2026-12-23T14:16:15+00:00",
    "attempted": 189,
    "failed": 94
+  },
+  {
+   "at": "2026-12-23T18:17:14+00:00",
+   "attempted": 5,
+   "failed": 5
   }
  ],
  "rt_shape": {
