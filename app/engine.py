@@ -304,8 +304,7 @@ def merge_naver_rt(cfg: Settings, state: State, combos: list[Combo],
                    today: dt.date) -> list[Combo]:
     """네이버 국제선 왕복 값을 합친다 (v2.71).
 
-    같은 조합이 구글에도 있으면 **더 최근에 확인한 쪽**(12시간 넘게 차이 날 때),
-    비슷한 시각이면 싼 쪽. 며칠 묵은 싼 값이 방금 확인한 값을 이기지 않게 한다.
+    같은 조합의 구글 값이 있으면 쓰지 않는다 — 국제선은 구글이 기준이다 (v2.72).
     """
     nrt = getattr(state, "naver_rt", None) or {}
     if not (cfg.naver_intl and nrt):
@@ -324,15 +323,8 @@ def merge_naver_rt(cfg: Settings, state: State, combos: list[Combo],
                 or is_excluded_departure(cfg, dep)
                 or dep + dt.timedelta(days=nights) > cfg.period_end):
             continue
-        old = by_key.get(k)
-        if old is not None:
-            g_at = max(old.rt_at, min(old.out_leg.get("checked_at") or old.out_leg.get("at", ""),
-                                      old.ret_leg.get("checked_at") or old.ret_leg.get("at", "")))
-            if g_at:
-                gap = (dt.datetime.fromisoformat(v["at"])
-                       - dt.datetime.fromisoformat(g_at)).total_seconds() / 3600
-                if gap < -12 or (gap <= 12 and old.pay <= v["price"]):
-                    continue
+        if k in by_key:          # 국제선은 구글 우선 (사용자 결정). 네이버는 빈 곳만 채운다 (v2.72)
+            continue
         base = {"airline": v.get("airline", ""), "carrier": "", "source": "naver",
                 "at": v["at"], "card_cond": v.get("card_cond", False)}
         by_key[k] = Combo(
@@ -510,19 +502,15 @@ def order_legs(cfg: Settings, state, legs: list[Leg], today: dt.date) -> list[Le
     return out
 
 
-def lap_progress(cfg: Settings, state, today: dt.date, combos: list) -> tuple[int, int]:
-    """한 바퀴 진행도: 국제선 왕복 조합 중 **유효한 결과가 있는** 것 / 전체 (v2.71).
-
-    네이버가 '조건에 맞는 편 없음'을 확인한 것도 센다.
-    """
-    from .naver_intl import candidates, key_of
+def lap_progress(cfg: Settings, state, today: dt.date) -> tuple[int, int]:
+    """한 바퀴 진행도: 최근 신선도 기한 안에 **결과를 확인한** 다리 / 전체 (v2.70)."""
     cut = (dt.datetime.now(dt.timezone.utc)
-           - dt.timedelta(days=cfg.naver_rt_fresh_days)).isoformat()
-    have = {c.key for c in combos}
-    have |= {k for k, v in (getattr(state, "naver_rt", None) or {}).items()
-             if v.get("at", "") >= cut}
-    keys = {key_of(r.key, d, n) for r, d, n in candidates(cfg, today)}
-    return len(keys & have), len(keys)
+           - dt.timedelta(days=cfg.leg_freshness_days)).isoformat()
+    legs = all_legs(cfg, today)
+    done = sum(1 for x in legs
+               if (e := state.legs.get(x.key) or {}).get("checked_at", "") >= cut
+               and (e.get("price") or e.get("confirmed")))
+    return done, len(legs)
 
 
 def run_status(cfg: Settings, state, combos: list[Combo]) -> str:
@@ -551,13 +539,13 @@ def run_status(cfg: Settings, state, combos: list[Combo]) -> str:
 
     parts = []
     if r.get("legs"):
-        parts.append("구글 응답 없음" if r.get("google_shut")
+        parts.append("구글 응답 없음" if r.get("google_shut") and not r.get("gb_ok")
                      else frac("구글", r.get("legs_ok", 0), r["legs"]))
     if r.get("nvi_asked"):
         parts.append(f"네이버 국제선 +{r.get('nvi_ok', 0):,}")
     try:
         done, total = lap_progress(cfg, state, dt.datetime.now(
-            dt.timezone(dt.timedelta(hours=9))).date(), combos)
+            dt.timezone(dt.timedelta(hours=9))).date())
         parts.append(f"한 바퀴 {done:,}/{total:,}")
     except Exception:  # noqa: BLE001 - 상태줄이 화면을 깨면 안 된다
         pass
@@ -916,7 +904,7 @@ def failure_alert_needed(cfg: Settings, state: State) -> str | None:
         hint = ("구글이 실행 서버를 막고 있습니다(코드 문제 아님). 연속 차단 시 검색을 멈추고 "
                 "직전 가격을 유지합니다. 보통 며칠 안에 풀립니다.")
     elif lr.get("google_shut"):
-        hint = ("구글은 12/16 페이지 교체로 조회가 안 되고, 네이버도 이번엔 "
+        hint = (f"구글을 크롬으로 열어도 {lr.get('gb_ok', 0)}건만 읽혔고({lr.get('gb_stopped') or '-'}), 네이버도 "
                 f"{lr.get('nvi_ok', 0)}건만 읽혔습니다"
                 + (f" ({lr['nvi_stopped']})" if lr.get("nvi_stopped") else "")
                 + ". 저장된 가격을 유지합니다.")

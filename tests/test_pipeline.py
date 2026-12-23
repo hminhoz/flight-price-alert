@@ -186,6 +186,7 @@ def main():
     test_page_retry_and_verifying()
     test_crash_is_saved()
     test_naver_intl()
+    test_google_browser_reading()
     test_unsure_keeps_price_and_order()
 
     print("\n=== 전체 통과 ===")
@@ -2804,7 +2805,13 @@ def test_naver_intl():
     assert "flight.naver.com" in txt and "google" not in txt and "260,000" in txt, txt
     assert "09:40" in txt and "16:00" in txt
     assert engine.verify_pool(cfg, cs) == []      # 이미 왕복 총액이라 다시 묻지 않는다
-    assert engine.lap_progress(cfg, st, today, cs)[0] == 1
+    # 같은 조합의 구글 값이 있으면 더 비싸도 구글 (국제선은 구글이 기준, v2.72)
+    for x, d_ in (("out", dep), ("ret", dep + dt.timedelta(days=cfg.trip_nights[0]))):
+        st.record_leg(f"{r.key}|{x}|{d_.isoformat()}", price=400_000, airline="Jeju Air",
+                      dep_time="09:00" if x == "out" else "16:00", arr_time="20:00", carrier="7C")
+    both = [c for c in engine.build_combos(cfg, st, today) if c.key == k]
+    assert len(both) == 1 and both[0].pay == 800_000 and both[0].out_leg.get("source") != "naver"
+    st.legs = {}
     # 오래된 값은 쓰지 않는다
     known[k]["at"] = NI._iso_ago(24 * cfg.naver_rt_fresh_days + 1)
     assert engine.build_combos(cfg, st, today) == []
@@ -2819,6 +2826,52 @@ def test_naver_intl():
     assert not S.google_shut()
     S.gate_reset(None)
     print("OK 네이버 국제선: 조건·저장·조합·링크 · 0행이면 유지·중단 · 구글 비율 포기")
+
+
+def test_google_browser_reading():
+    """크롬으로 연 구글 화면 읽기 (v2.72): 데이터 블록 · 검색 응답 · 화면 카드 · 엉뚱한 결과 거르기."""
+    import json as _j
+    from app import gbrowser as GB, search as S
+    def fl(o, d, h, p, day=10):
+        return [["7C", ["Jeju Air"], [[None, None, None, o, "x", "y", d, None, [h, 30], None,
+                [h + 2, 50], 90, None, None, None, None, None, "A", None, None,
+                [2027, 1, day], [2027, 1, day]]]], [[None, p]]]
+    pl = [None, None, [[fl("ICN", "KIX", 9, 400_000), fl("ICN", "KIX", 11, 450_000)]], [[fl("ICN", "KIX", 15, 300_000),
+                                                         fl("ICN", "KIX", 9, 400_000)]]]
+    html = ("<script class='ds:1'>AF_initDataCallback({key: 'ds:1', data:" + _j.dumps(pl)
+            + ", sideChannel: {}});</script>")
+    it = GB.items_from_html(html)
+    assert sorted(x.price for x in it) == [300_000, 400_000, 450_000]          # 두 칸 합치고 중복 제거
+    from app.gparse import parse_tolerant
+    assert len(parse_tolerant(html)) == 3
+    rpc = ")]}'\n\n99\n" + _j.dumps([["wrb.fr", None, _j.dumps(pl)]]) + "\n25\n[[\"di\",9]]"
+    assert len(GB.items_from_rpc(rpc)) == 3
+    assert GB.items_from_rpc(")]}'\n" + _j.dumps([["wrb.fr", None, None, None, None, [13]]])) is None
+    J = lambda date="2027-01-10", d="KIX": GB.Job("k", "u", "ICN", d, date)
+    assert GB.matches(it, J()) and not GB.matches(it, J("2027-01-11")) and not GB.matches(it, J(d="NRT"))
+    card = "9:05\u202fAM\n–\n10:55 AM\nJeju Air\n1 hr 50 min\nICN–KIX\nNonstop\n₩410,000"
+    late = "6:30 PM\n–\n12:20 AM+1\nPeach\n2 hr\nICN–KIX\nNonstop\n₩310,000"
+    home = "Osaka\nICN–KIX\nNonstop\nfrom ₩200,000"
+    c = GB.items_from_cards([card, late, home, card.replace("KIX", "NRT")], "ICN", "KIX", "2027-01-10")
+    assert [(x.price, x.airlines[0]) for x in c] == [(410_000, "Jeju Air"), (310_000, "Peach")]
+    from types import SimpleNamespace as NS
+    leg = NS(origin="ICN", dest="KIX", date=dt.date(2027, 1, 10))
+    full = (dt.time(0), dt.time(23, 59))
+    S.set_excluded_airlines(["MM", "PEACH"])
+    best, sure = S.pick_leg(c, leg, window=full)
+    assert sure and best.price == 410_000 and best.dep_time == "09:05"
+    S.set_excluded_airlines([])
+    assert S.pick_leg(c, leg, window=full, same_day=True)[0].price == 410_000      # 익일 도착 탈락
+    c[0].flights = c[0].flights * 2
+    c[1].flights = c[1].flights * 2
+    assert S.pick_leg(c, leg, window=full) == (None, False)      # 직항 조건이 무시된 응답은 안 믿는다
+    assert S.pick_roundtrip(it, (dt.time(6), dt.time(13))) == 400_000
+    r: dict = {}
+    import main as M
+    assert M._gb_ratio(r, "dom", 50, 100) is False and M._gb_ratio(r, "inline", 50, 100)
+    assert r["dom"] == [0.5]
+    assert "/travel/flights/search?tfs=" in GB.search_url("abc")
+    print("OK 구글 크롬 읽기: 세 경로 · 노선·날짜 대조 · 익일·제외 항공사 · 절반값 방지")
 
 
 def test_unsure_keeps_price_and_order():
@@ -2842,7 +2895,7 @@ def test_unsure_keeps_price_and_order():
     assert o[0].key != k
     # 확인된 '편 없음'만 빈 구간 경고·한 바퀴에 센다
     assert engine.empty_slots(cfg, st, today) == []
-    assert engine.lap_progress(cfg, st, today, [])[0] == 0
+    assert engine.lap_progress(cfg, st, today) == (1, len(legs))
     # 복원: 잘못 지워진 것만, 확인된 '없음'은 건드리지 않고, 파일은 지운다
     a, b = legs[1].key, legs[2].key
     st.legs[a] = {"price": None, "checked_at": "2026-12-22T00:00:00+00:00"}

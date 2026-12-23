@@ -78,6 +78,9 @@ class Settings:
     countries: dict = field(default_factory=dict, repr=False)   # 나라 → 공항 목록 (표시 순서)
     known_empty: list = field(default_factory=list, repr=False)
     block_stop_after: int = 12     # 연속 실패(차단 포함) N건이면 그 실행의 검색 중단 (v2.64·65)
+    google_browser: bool = True    # 요청 방식이 막히면 크롬으로 연다 (v2.72)
+    google_tabs: int = 2
+    naver_intl_max_min: int = 10   # 구글이 거의 안 될 때만, 최대 이만큼
     naver_intl: bool = True        # 국제선을 네이버 왕복으로 수집 (v2.71)
     naver_rt_fresh_days: int = 5   # 그 값을 며칠까지 믿을지
     search_budget_min: int = 30    # 편도 검색 시간 상한(분) (v2.65)  # 빈 구간 경고에서 뺄 노선(운휴 확인)
@@ -247,6 +250,9 @@ def load(path: Path | None = None) -> Settings:
         known_empty=[str(x) for x in (s.get("known_empty") or [])],
         concurrency=max(1, int(sch.get("concurrency", 3))),
         block_stop_after=max(3, int(sch.get("block_stop_after", 12))),
+        google_browser=bool(s.get("google_browser", True)),
+        google_tabs=min(4, max(1, int(s.get("google_tabs", 2)))),
+        naver_intl_max_min=max(3, int(s.get("naver_intl_max_min", 10))),
         naver_intl=bool(s.get("naver_intl", True)),
         naver_rt_fresh_days=max(1, int(s.get("naver_rt_fresh_days", 5))),
         search_budget_min=max(5, int(sch.get("search_budget_min", 30))),

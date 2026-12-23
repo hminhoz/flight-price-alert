@@ -270,7 +270,7 @@ def _get(params: dict) -> str:
     client = Client(impersonate="chrome_145", impersonate_os="macos",
                     referer=True, cookie_store=True, timeout=REQUEST_TIMEOUT)
     try:
-        res = client.get("https://www.google.com/travel/flights", params=params,
+        res = client.get("https://www.google.com/travel/flights/search", params=params,   # v2.72
                          cookies={"SOCS": SOCS_COOKIE} if SOCS_COOKIE else None)
     except Exception as e:  # noqa: BLE001
         note_error(f"연결 {type(e).__name__}")
@@ -415,7 +415,8 @@ def _fetch_page(params: dict) -> str:
                 why = "구글 오류응답"
             else:
                 try:
-                    items = parse_sections(pl[3])
+                    items = parse_sections([s for i in (2, 3) if len(pl) > i
+                                            for s in (pl[i] or []) if isinstance(s, list)])
                 except Exception:  # noqa: BLE001
                     items = None
                 if items:
@@ -773,6 +774,42 @@ def _pick_best(results, window, direct_only, date, origin="?", dest="?",
                  origin, dest, date, n_items, n_direct, n_price, n_time, n_next,
                  lo.strftime("%H:%M"), hi.strftime("%H:%M"), sample)
     return best
+
+
+def pick_leg(items, leg, *, window, preferred_window=None, direct_only=True,
+             same_day=False) -> tuple[LegResult | None, bool]:
+    """이미 받은 항공편에서 조건에 맞는 최저가 (v2.72). (결과, 믿을 수 있나).
+
+    직항 검색인데 직항이 한 편도 없으면 조건이 무시된 응답일 수 있어 믿지 않는다.
+    """
+    if direct_only and not any(len(getattr(i, "flights", None) or []) == 1 for i in items):
+        return None, False
+    best = _pick_best(items, window, direct_only, leg.date.isoformat(),
+                      leg.origin, leg.dest, same_day=same_day)
+    if best is not None and preferred_window is not None:
+        t = parse_time_str(best.dep_time)
+        if t is not None and not (preferred_window[0] <= t <= preferred_window[1]):
+            best.off_window = True
+    return best, True
+
+
+def pick_roundtrip(items, out_window=None, direct_only=True) -> int | None:
+    """왕복 검색 화면(가는 편 목록, 값은 왕복 총액)에서 최저가. 시각 조건은 요청에 심었다 (v2.72)."""
+    prices = []
+    for it in items or []:
+        legs = getattr(it, "flights", None) or []
+        if (direct_only and len(legs) != 1) or not legs:
+            continue
+        a = (getattr(it, "airlines", None) or [""])[0]
+        if is_excluded(str(getattr(it, "type", "") or ""), str(getattr(a, "name", a) or "")):
+            continue
+        t = parse_time(legs[0].departure.time)
+        if out_window and (t is None or not (out_window[0] <= t <= out_window[1])):
+            continue
+        p = parse_price(it.price)
+        if p:
+            prices.append(p)
+    return min(prices, default=None)
 
 
 def polite_delay(rng: tuple[float, float]) -> None:

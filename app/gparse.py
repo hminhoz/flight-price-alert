@@ -144,7 +144,12 @@ def parse_tolerant(html: str) -> list | None:
     # payload[3] 아래에는 구획이 여러 개 있다(추천 항공편 / 그 외 항공편 …).
     # 기본 파서는 [3][0] 하나만 읽어서 나머지를 통째로 버린다. 실측에서
     # 김포-제주가 13편만 잡히고 그마저 전부 시간창 밖이었던 원인 (v1.24).
-    return parse_sections(_get(payload, 3) or [])
+    # v2.72: 추천 항공편 [2]도 함께 읽는다. 공개 라이브러리 둘(fli·swoop)이 같은 응답에서
+    # [2]와 [3]을 모두 항공편 목록으로 읽는다. 겹치면 parse_sections가 중복을 뺀다.
+    secs = [s for i in (2, 3) for s in (_get(payload, i) or []) if isinstance(s, list)] \
+        if all(isinstance(_get(payload, i), (list, type(None))) for i in (2, 3)) \
+        else (_get(payload, 3) or [])
+    return parse_sections(secs)
 
 
 def parse_sections(sections) -> list | None:

@@ -45,6 +45,102 @@ def _left_min() -> float:
     return RUN_BUDGET_MIN - (_t.monotonic() - _RUN["t0"]) / 60 if _RUN["t0"] else RUN_BUDGET_MIN
 
 
+def _gb_ratio(ratios: dict, src: str, new: int, old) -> bool:
+    """직전 값과의 비율을 남긴다. 화면에서 읽은 값이 40% 넘게 싸면 믿지 않는다
+    (1인 값을 2인 값으로 잘못 읽는 사고 방지)."""
+    if not old:
+        return True
+    r = new / old
+    ratios.setdefault(src, []).append(round(r, 2))
+    return not (src == "dom" and r < 0.6)
+
+
+def google_browser_legs(cfg, state, todo, stats):
+    """편도 다리를 크롬으로 조회해 state에 기록한다 (v2.72)."""
+    from app import gbrowser as GB, tfs as TFS
+    from app.search import pick_leg, pop_rejected
+    if not GB.prepare():
+        st = GB.Stats()
+        st.stopped = "브라우저 준비 실패"
+        return st
+    ratios: dict = {}
+    jobs = [GB.Job(x.key, GB.search_url(TFS.build_tfs(
+                [TFS.flight_data(x.date.isoformat(), x.origin, x.dest,
+                                 max_stops=0 if cfg.direct_only else None)],
+                adults=cfg.adults, trip=2), cfg.currency),
+                x.origin, x.dest, x.date.isoformat(), x) for x in todo]
+
+    def on_items(job, items, src):
+        leg = job.payload
+        pref = cfg.window_for(leg.route.key, leg.direction)
+        wide = cfg.fallback_window_for(leg.route.key, leg.direction)
+        best, sure = pick_leg(
+            items, leg, window=wide or pref, preferred_window=pref if wide else None,
+            direct_only=cfg.direct_only,
+            same_day=(cfg.return_arrive_same_day and leg.direction == "ret"
+                      and not leg.route.next_day_ok))
+        if not sure:
+            return False
+        if best is None:
+            state.record_leg(leg.key, price=None,
+                             seen=pop_rejected(leg.origin, leg.dest, leg.date.isoformat()))
+            stats[leg.route.key][1] += 1
+            return True
+        if not _gb_ratio(ratios, src, best.price, (state.legs.get(leg.key) or {}).get("price")):
+            return False
+        state.record_leg(leg.key, price=best.price, airline=best.airline,
+                         dep_time=best.dep_time, arr_time=best.arr_time,
+                         carrier=best.carrier, off_window=best.off_window)
+        stats[leg.route.key][0] += 1
+        return True
+
+    # 남길 시간: 왕복 확인 12 + 제주(네이버) 10 + 정리 4분
+    st = GB.run(jobs, on_items, (_left_min() - 26) * 60, tabs=cfg.google_tabs,
+                prefer=state.meta.get("google_method", ""))
+    if st.ok:
+        state.meta["google_method"] = st.method
+    state.meta["google_ratio"] = {k: {"n": len(v), "mid": sorted(v)[len(v) // 2]}
+                                  for k, v in ratios.items()}
+    return st
+
+
+def google_browser_roundtrips(cfg, state, cs) -> int:
+    """왕복 실가를 크롬으로 확인한다. 가는·오는 편 시각 조건은 주소에 심는다 (v2.72)."""
+    from app import engine, gbrowser as GB, tfs as TFS
+    from app.search import pick_roundtrip
+    targets = [c for c in engine.verify_targets(cfg, cs) if not c.is_cross]
+
+    def job(c):
+        w = [cfg.effective_window(c.route.key, d) for d in ("out", "ret")]
+        a, b = c.route.origin, c.route.destination
+        stop = 0 if cfg.direct_only else None
+        legs = [TFS.flight_data(c.dep.isoformat(), a, b, max_stops=stop,
+                                dep_window=(w[0][0].hour, w[0][1].hour)),
+                TFS.flight_data(c.ret.isoformat(), b, a, max_stops=stop,
+                                dep_window=(w[1][0].hour, w[1][1].hour))]
+        return GB.Job(c.key, GB.search_url(TFS.build_tfs(legs, adults=cfg.adults, trip=1),
+                                           cfg.currency), a, b, c.dep.isoformat(), c)
+
+    def on_items(j, items, src):
+        c = j.payload
+        p = pick_roundtrip(items, cfg.effective_window(c.route.key, "out"), cfg.direct_only)
+        if not p or (src == "dom" and p < 0.35 * c.price):
+            return False
+        c.rt_price = p
+        state.rt_prices[c.key] = {"price": p, "at": dt.datetime.now(
+            dt.timezone.utc).isoformat(timespec="seconds")}
+        return True
+
+    st = GB.run([job(c) for c in targets], on_items,
+                min(cfg.verify_budget_min, _left_min() - 4) * 60, tabs=cfg.google_tabs,
+                prefer=state.meta.get("google_method", ""))
+    state.meta.setdefault("last_run", {}).update({
+        "rt_asked": st.asked, "rt_ok": st.ok, "rt_pages": st.pages, "rt_stopped": st.stopped,
+        "rt_cheaper": sum(1 for c in targets if c.rt_price and c.rt_price < c.price),
+        "rt_pool": len([c for c in engine.verify_pool(cfg, cs) if not c.is_cross])})
+    return st.ok
+
+
 def main() -> int:
     import time as _t
     _RUN["t0"] = _t.monotonic()
@@ -187,6 +283,7 @@ def main() -> int:
     _t0 = _time.monotonic()
     _budget = cfg.search_budget_min * 60
     gate_reset(_t0 + _budget)
+    got_keys: set = set()        # 요청 방식으로 답을 받은 다리
     unsure: list = []            # 응답을 못 믿은 다리 — 시간이 남으면 한 번 더 (v2.70)
 
     def work(leg):
@@ -253,6 +350,7 @@ def main() -> int:
             last_errors[leg.route.key] = f"차단: {err.why}"[:140]
             return
         if err is None:
+            got_keys.add(leg.key)
             if res:
                 state.record_leg(leg.key, price=res.price, airline=res.airline,
                                  dep_time=res.dep_time, arr_time=res.arr_time,
@@ -294,6 +392,13 @@ def main() -> int:
         failed += skipped - _sk         # 시간이 모자라 못 한 재시도는 여전히 '시도했으나 실패'
         skipped = _sk
     attempted -= skipped          # 중단으로 건너뛴 다리는 시도가 아니다
+    # ---- 구글을 크롬으로 (v2.72) — 요청 방식으로 못 받은 다리 ----
+    gb = None
+    if cfg.google_browser and (skipped or failed) and os.environ.get("NO_VERIFY") != "1":
+        gb = google_browser_legs(cfg, state, [x for x in legs if x.key not in got_keys], stats)
+        if gb.asked:
+            attempted, failed = len(got_keys) + gb.asked, gb.asked - gb.ok
+            skipped = len(legs) - attempted
     state.record_run_stats(attempted=attempted, failed=failed)
     # `legs_new`(처음 보는 노선·날짜)는 감시 대상 날짜가 고정이라 초기 이후
     # 영원히 0이었다 → 폐기. 대신 **가격을 실제로 확보한 건수**를 센다 (v2.36).
@@ -303,7 +408,10 @@ def main() -> int:
         "stopped": brk["why"], "google_shut": google_shut(), **gate_stats(),
         "rt_asked": 0, "rt_ok": 0, "rt_cheaper": 0,      # 확인을 건너뛰면 지난 값이 남던 것
         "search_min": round((_time.monotonic() - _t0) / 60, 1),
+        **(gb.as_meta() if gb else {"gb_asked": 0, "gb_ok": 0, "gb_pages": 0}),
     })
+    if gb:
+        state.meta["google_browser_diag"] = gb.diag[:8]
     # 실패 원인을 **데이터에 남긴다** (v2.64). Actions 로그는 밖에서 볼 수 없어
     # 12월 실패 때 원인을 데이터로 짐작할 수밖에 없었다.
     state.meta["last_errors"] = {
@@ -479,11 +587,14 @@ def main() -> int:
         log.info("네이버 수동 수집 종료 · 저장 완료")
         return 0
 
-    # ---- 네이버 국제선 왕복 (v2.71) — 구글 상태와 무관하게 매번 ----
-    if cfg.naver_intl and not dry and not (brief or digest or naver_probe or tfs_probe):
+    # ---- 네이버 국제선 왕복: **예비** (v2.72). 구글이 거의 안 된 실행에서만, 짧게 ----
+    _g_ok = int((state.meta.get("last_run") or {}).get("legs_ok", 0))
+    state.meta.setdefault("last_run", {}).update(
+        {f"nvi_{k}": 0 for k in ("asked", "ok", "none", "unsure", "min")} | {"nvi_stopped": ""})
+    if (cfg.naver_intl and _g_ok < 20 and not dry
+            and not (brief or digest or naver_probe or tfs_probe)):
         from app import naver_intl as NVI
-        # 구글이 살아 있으면 왕복 확인 몫(15분)을 남기고, 죽었으면 남은 시간을 다 쓴다
-        room = _left_min() - 4 - (0 if google_shut() else cfg.verify_budget_min)
+        room = min(cfg.naver_intl_max_min, _left_min() - 4)
         state.naver_rt = NVI.prune(state.naver_rt, today)
         try:
             ns = NVI.collect(cfg, state.naver_rt, today, room * 60, tuple(cfg.naver_delay_sec))
@@ -540,6 +651,11 @@ def main() -> int:
         """
         if not (cs and cfg.verify_roundtrip) or dry_skip_network():
             return 0
+        if gb and gb.stopped.startswith("중단"):
+            log.info("사람 확인 화면이 떠서 왕복 확인도 이번엔 하지 않는다")
+            return 0
+        if gb and gb.ok >= 5 and not (naver_probe or tfs_probe or brief or digest):
+            return google_browser_roundtrips(cfg, state, cs)
         if brk["stop"] and brk["why"].startswith(("연속 실패", "구글 응답 없음")):
             log.info("편도 검색이 연속 실패로 중단돼 왕복 확인도 건너뜀")
             return 0
