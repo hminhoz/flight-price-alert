@@ -16,7 +16,7 @@ import sys
 from app import engine, notify
 from app.search import (Blocked, DeadlineReached, NoFlightData, NoResultBlock,
                         SearchError, Transient, diag_pages, error_kinds,
-                        gate_reset, gate_stats,
+                        gate_reset, gate_stats, google_shut,
                         polite_delay, pop_rejected, search_leg,
                         search_roundtrip)
 from app.settings import load
@@ -211,7 +211,9 @@ def main() -> int:
                           and not leg.route.next_day_ok),
             ), None
         except DeadlineReached:
-            brk["stop"], brk["why"] = True, f"시간 상한 {cfg.search_budget_min}분"
+            brk["stop"] = True
+            brk["why"] = ("구글 응답 없음" if google_shut()
+                          else f"시간 상한 {cfg.search_budget_min}분")
             return leg, None, "skip"
         except Exception as e:  # noqa: BLE001 - 분류는 아래에서
             return leg, None, e
@@ -298,7 +300,8 @@ def main() -> int:
     state.meta.setdefault("last_run", {}).update({
         "legs": attempted, "legs_ok": sum(v[0] for v in stats.values()),
         "failed": failed, "blocked": blocked, "skipped": skipped,
-        "stopped": brk["why"], **gate_stats(),
+        "stopped": brk["why"], "google_shut": google_shut(), **gate_stats(),
+        "rt_asked": 0, "rt_ok": 0, "rt_cheaper": 0,      # 확인을 건너뛰면 지난 값이 남던 것
         "search_min": round((_time.monotonic() - _t0) / 60, 1),
     })
     # 실패 원인을 **데이터에 남긴다** (v2.64). Actions 로그는 밖에서 볼 수 없어
@@ -476,6 +479,27 @@ def main() -> int:
         log.info("네이버 수동 수집 종료 · 저장 완료")
         return 0
 
+    # ---- 네이버 국제선 왕복 (v2.71) — 구글 상태와 무관하게 매번 ----
+    if cfg.naver_intl and not dry and not (brief or digest or naver_probe or tfs_probe):
+        from app import naver_intl as NVI
+        # 구글이 살아 있으면 왕복 확인 몫(15분)을 남기고, 죽었으면 남은 시간을 다 쓴다
+        room = _left_min() - 4 - (0 if google_shut() else cfg.verify_budget_min)
+        state.naver_rt = NVI.prune(state.naver_rt, today)
+        try:
+            ns = NVI.collect(cfg, state.naver_rt, today, room * 60, tuple(cfg.naver_delay_sec))
+        except Exception as e:  # noqa: BLE001 - 수집 실패가 저장·화면을 막지 않는다
+            log.info("네이버 국제선 오류: %s", str(e)[:200])
+            ns = {"asked": 0, "ok": 0, "stopped": f"{type(e).__name__}: {str(e)[:150]}", "diag": []}
+        state.meta.setdefault("last_run", {}).update({
+            f"nvi_{k}": ns.get(k) for k in ("asked", "ok", "none", "unsure", "total", "min", "stopped")})
+        state.meta["naver_intl_diag"] = ns.get("diag") or []
+        # 수집원이 바뀌면 값의 성격이 조금 달라진다(9/30 실측 ±4%). 그 차이를 '싸졌다'로
+        # 알리지 않게 모든 기준가를 관측기간(2일)만큼 다시 지켜본다. 한 번만.
+        if ns.get("ok") and not state.meta.get("naver_intl_since"):
+            state.meta["naver_intl_since"] = today.isoformat()
+            for b in state.baselines.values():
+                b["_seeded"] = today.isoformat()
+
     # ---- 판정 & 알림 ----
     combos = engine.build_combos(cfg, state, today)
 
@@ -516,7 +540,7 @@ def main() -> int:
         """
         if not (cs and cfg.verify_roundtrip) or dry_skip_network():
             return 0
-        if brk["stop"] and brk["why"].startswith("연속 실패"):
+        if brk["stop"] and brk["why"].startswith(("연속 실패", "구글 응답 없음")):
             log.info("편도 검색이 연속 실패로 중단돼 왕복 확인도 건너뜀")
             return 0
         if naver_probe or tfs_probe or brief or digest:

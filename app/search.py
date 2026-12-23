@@ -323,6 +323,8 @@ def _run_query(q, korea_market=False):
 # 막힌 동안 계속 두드리면 시간만 버리고 제한만 길어진다. 쓸 수 없는 응답이 이어지면
 # 모든 작업자가 함께 쉬고, 다시 몇 건만 보내 풀렸는지 본다.
 GATE_AFTER = 8                 # 쓸 수 없는 응답이 연속 이만큼이면 쉰다
+RATE_AFTER, RATE_MIN = 24, 0.35  # 이만큼 받아 봤는데 성공률이 이보다 낮아도 접는다
+GIVE_UP_AFTER = 16             # 연속 이만큼이면 이번 실행에선 구글을 접는다 (v2.71)
 GATE_PAUSES = (20, 40, 60)     # 초. 점점 길게, 최대 1분 (더 길면 풀린 구간을 놓친다)
 _gate = {"bad": 0, "level": 0, "until": 0.0, "deadline": None, "paused": 0.0, "count": 0}
 _gate_lock = threading.Lock()
@@ -335,7 +337,11 @@ class DeadlineReached(RuntimeError):
 def gate_reset(deadline: float | None = None) -> None:
     """단계(편도/왕복)를 시작할 때 부른다. deadline은 time.monotonic() 기준."""
     with _gate_lock:
-        _gate.update(bad=0, level=0, until=0.0, deadline=deadline)
+        _gate.update(bad=0, level=0, until=0.0, deadline=deadline, row=0, shut=False, n=0, good=0)
+
+
+def google_shut() -> bool:
+    return bool(_gate.get("shut"))
 
 
 def gate_stats() -> dict:
@@ -348,6 +354,8 @@ def _gate_wait() -> None:
         with _gate_lock:
             now = time.monotonic()
             dl, until = _gate["deadline"], _gate["until"]
+            if _gate.get("shut"):
+                raise DeadlineReached("구글 응답 없음")
         if dl is not None and now >= dl:
             raise DeadlineReached()
         if now >= until:
@@ -357,10 +365,20 @@ def _gate_wait() -> None:
 
 def _gate_note(ok: bool) -> None:
     with _gate_lock:
+        _gate["n"] = _gate.get("n", 0) + 1
+        _gate["good"] = _gate.get("good", 0) + bool(ok)
+        # 가끔 하나씩 성공하면 '연속' 조건에 안 걸려 30분을 다 쓴다(12/22~23 실측: 15%).
+        # 비율로도 접는다. 정상일 때는 대부분 성공하므로 걸리지 않는다 (v2.71).
+        if _gate["n"] >= RATE_AFTER and _gate["good"] < RATE_MIN * _gate["n"]:
+            _gate["shut"] = True
         if ok:
-            _gate["bad"] = _gate["level"] = 0
+            _gate["bad"] = _gate["level"] = _gate["row"] = 0
             return
         _gate["bad"] += 1
+        _gate["row"] = _gate.get("row", 0) + 1
+        if _gate["row"] >= GIVE_UP_AFTER:
+            _gate["shut"] = True
+            return
         now = time.monotonic()
         if _gate["bad"] >= GATE_AFTER and now >= _gate["until"]:
             pause = GATE_PAUSES[min(_gate["level"], len(GATE_PAUSES) - 1)]
@@ -404,7 +422,9 @@ def _fetch_page(params: dict) -> str:
                     _gate_note(True)
                     note_error("재요청으로 복구" if a else "정상 응답")
                     return html
-                why = "빈 결과"
+                # 12/16 새 빌드: 검색 조건을 무시하고 항공권 **첫 화면**을 준다 (v2.71)
+                why = ("새 페이지(첫 화면)" if "Find Cheap Flights Worldwide" in html[:200_000]
+                       or (isinstance(pl, list) and len(pl) <= 2) else "빈 결과")
                 with _err_lock:
                     if sum(1 for d in _diag_pages if d.get("kind") == "빈 결과") < 2:
                         d = page_summary(html, _last_page.get("status"),

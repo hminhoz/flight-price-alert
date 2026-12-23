@@ -185,6 +185,7 @@ def main():
     test_new_format_scan()
     test_page_retry_and_verifying()
     test_crash_is_saved()
+    test_naver_intl()
     test_unsure_keeps_price_and_order()
 
     print("\n=== 전체 통과 ===")
@@ -2753,6 +2754,73 @@ def test_page_retry_and_verifying():
     print("OK 요청 제한 대응: 재요청 1번 · 이어지면 함께 쉼 · 풀리면 재개")
 
 
+def test_naver_intl():
+    """네이버 국제선 왕복: 실물 줄 해석 → 조건 → 저장 → 조합 → 화면 (v2.71)."""
+    from app import naver as NV, naver_intl as NI, notify, search as S
+    cfg = load()
+    NV.set_allow_card_condition(cfg.naver_card_condition)
+    today = dt.date.today()
+    r = next(x for x in cfg.routes if x.origin == "ICN" and x.destination == "HKG")
+    late = "홍콩익스프레스 | 09:40ICN | 12:30HKG | 직항, 03시간 50분 | 21:00HKG | 01:40ICN | +1일 | 직항, 03시간 40분 | 성인/모든 결제수단 | 왕복 | 200,000 | 원~"
+    good = "홍콩익스프레스 | 09:40ICN | 12:30HKG | 직항, 03시간 50분 | 16:00HKG | 20:30ICN | 직항, 03시간 30분 | 성인/모든 결제수단 | 왕복 | 260,000 | 원~"
+    other = good.replace("20:30ICN", "20:30GMP").replace("260,000", "150,000")
+    best, seen = NI.choose(cfg, r, [late, other, good])
+    assert best["price"] == 260_000 and best["card_cond"] is False, best
+    assert any("+1" in s for s in seen)
+    # 시간창 안에서 떠나도 자정을 넘겨 오면 탈락, 익일 허용 노선(발리)만 통과
+    over = good.replace("16:00HKG | 20:30ICN |", "18:30HKG | 00:10ICN | +1일 |").replace("260,000", "100,000")
+    b2, s2 = NI.choose(cfg, r, [over, good])
+    assert b2["price"] == 260_000 and "18:30(+1)" in s2, (b2, s2)
+    nd = next(x for x in cfg.routes if x.next_day_ok)
+    w = cfg.effective_window(nd.key, "ret")
+    h = f"{w[1]:%H}:00"
+    ow_ = f"{cfg.effective_window(nd.key, 'out')[0]:%H}:30"
+    row = (f"제주항공 | {ow_}{nd.origin} | 20:00{nd.destination} | 직항, 07시간 10분 | {h}{nd.destination} | "
+           f"07:30{nd.origin} | +1일 | 직항, 07시간 00분 | 성인/모든 결제수단 | 왕복 | 500,000 | 원~")
+    assert NI.choose(cfg, nd, [row])[0], (w, row)
+    # 실제 전체 후보: 도시×월을 섞어 앞부분만 봐도 모든 묶음이 들어온다
+    jobs = NI.plan(cfg, {}, today)
+    assert len(jobs) == len(NI.candidates(cfg, today)) == len({NI.key_of(a.key, b, c) for a, b, c in jobs})
+    units = {(engine._seoul_group(cfg, a), b.strftime("%Y-%m")) for a, b, _ in jobs}
+    head = {(engine._seoul_group(cfg, a), b.strftime("%Y-%m")) for a, b, _ in jobs[:len(units)]}
+    assert head == units
+    # 수집: 0행은 이전 값을 지우지 않고, 연속 0행이면 멈춘다
+    dep = next(b for a, b, c in jobs if a.key == r.key and c == cfg.trip_nights[0])
+    known: dict = {}
+    k = NI.key_of(r.key, dep, cfg.trip_nights[0])
+    assert NI.record(known, k, cfg, best, [], True) == "가격"
+    assert known[k]["price"] == 260_000 * cfg.adults
+    assert NI.record(known, k, cfg, None, [], False) == "모름" and known[k]["price"]
+    NI.REST_SEC, _rs = 0, NI.REST_SEC
+    st_ = NI.collect(cfg, {}, today, 9999, (0, 0), reader=(lambda *a: {"rows": []}, lambda: None))
+    NI.REST_SEC = _rs
+    assert st_["asked"] == NI.STOP_AFTER_EMPTY + 3 and st_["ok"] == 0 and st_["diag"]
+    # 조합: 구글 다리가 하나도 없어도 만들어지고, 네이버 링크로 나간다
+    st = State.__new__(State)
+    st.legs, st.meta, st.naver_legs, st.rt_prices, st.naver_rt = {}, {}, {}, {}, known
+    cs = engine.build_combos(cfg, st, today)
+    assert [c.key for c in cs] == [k] and cs[0].pay == 260_000 * cfg.adults
+    txt = "\n".join(notify.entry_lines(cfg, cs[0]))
+    assert "flight.naver.com" in txt and "google" not in txt and "260,000" in txt, txt
+    assert "09:40" in txt and "16:00" in txt
+    assert engine.verify_pool(cfg, cs) == []      # 이미 왕복 총액이라 다시 묻지 않는다
+    assert engine.lap_progress(cfg, st, today, cs)[0] == 1
+    # 오래된 값은 쓰지 않는다
+    known[k]["at"] = NI._iso_ago(24 * cfg.naver_rt_fresh_days + 1)
+    assert engine.build_combos(cfg, st, today) == []
+    # 구글: 드문드문 성공해도 비율로 접고, 다음 실행에서 다시 연다
+    S.gate_reset(None)
+    for i in range(S.RATE_AFTER):
+        S._gate_note(i % 6 == 0)
+    assert S.google_shut()
+    S.gate_reset(None)
+    for i in range(60):
+        S._gate_note(i % 5 != 0)
+    assert not S.google_shut()
+    S.gate_reset(None)
+    print("OK 네이버 국제선: 조건·저장·조합·링크 · 0행이면 유지·중단 · 구글 비율 포기")
+
+
 def test_unsure_keeps_price_and_order():
     """못 믿을 응답이 가격을 지우지 않고, 먼 날짜도 차례가 온다 (v2.70)."""
     import json as _j, pathlib, tempfile
@@ -2774,7 +2842,7 @@ def test_unsure_keeps_price_and_order():
     assert o[0].key != k
     # 확인된 '편 없음'만 빈 구간 경고·한 바퀴에 센다
     assert engine.empty_slots(cfg, st, today) == []
-    assert engine.lap_progress(cfg, st, today) == (1, len(legs))
+    assert engine.lap_progress(cfg, st, today, [])[0] == 0
     # 복원: 잘못 지워진 것만, 확인된 '없음'은 건드리지 않고, 파일은 지운다
     a, b = legs[1].key, legs[2].key
     st.legs[a] = {"price": None, "checked_at": "2026-12-22T00:00:00+00:00"}
