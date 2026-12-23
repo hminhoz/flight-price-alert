@@ -2252,7 +2252,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-23T12:55:16+00:00"
  },
  "GMP-KIX|ret|2027-01-10": {
   "airline": "Korean Air",
@@ -5493,6 +5494,11 @@
   "off_window": false,
   "price": 746800
  },
+ "ICN-DAD|out|2027-01-21": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-23T12:55:16+00:00"
+ },
  "ICN-DAD|out|2027-01-23": {
   "airline": "Jeju Air",
   "arr_time": "13:05",
@@ -8191,6 +8197,11 @@
   "off_window": false,
   "price": 1139200,
   "tried_at": "2026-12-23T03:25:51+00:00"
+ },
+ "ICN-HAN|out|2027-01-21": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-23T12:54:11+00:00"
  },
  "ICN-HAN|out|2027-02-11": {
   "airline": "Korean Air",
@@ -13249,7 +13260,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-23T12:54:11+00:00"
  },
  "ICN-NRT|out|2027-01-09": {
   "airline": "Air Seoul",
@@ -14069,7 +14081,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-23T12:55:16+00:00"
  },
  "ICN-OKA|out|2027-01-13": {
   "airline": "Korean Air",

@@ -14,71 +14,64 @@
    3186
   ],
   "495657895:h": [
-   "26a01e234f42",
-   "5edd03b12b92",
-   "6ea00c5101ce",
-   "675dc6a08487",
-   "568493408ad6",
-   "8f480794ac11",
-   "0ae7b5307cef",
-   "8217636cc6b5",
-   "77f0054fd7f2",
-   "c83c79a0f9b1"
+   "9ee74460f3f9",
+   "b133c35615e2",
+   "739351d6e858",
+   "3b7cb36928f9",
+   "2bf50fbeee5d",
+   "46018aee9edd",
+   "4fa39350f7d7",
+   "d1c747b5bf53",
+   "395056b772aa",
+   "1ccf7ff4e958"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-23T10:56:39+00:00",
+ "cycle_started_at": "2026-12-23T12:54:05+00:00",
  "first_run": "2026-07-24",
- "last_cycle_done_at": "2026-12-23T10:56:39+00:00",
+ "last_cycle_done_at": "2026-12-23T12:54:05+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-23T11:26:39+00:00",
+  "at": "2026-12-23T12:55:17+00:00",
   "by_route": {
-   "GMP-CJU": "NoFlightData: CJU-GMP 2027-01-06",
-   "GMP-HND": "NoFlightData: GMP-HND 2027-01-07",
-   "ICN-BKK": "NoFlightData: BKK-ICN 2027-01-20",
-   "ICN-CNX": "Transient: 확인 페이지",
-   "ICN-CTS": "Transient: 확인 페이지",
-   "ICN-DAD": "NoFlightData: ICN-DAD 2027-01-06",
-   "ICN-DMK": "Transient: 확인 페이지",
-   "ICN-DPS": "NoFlightData: DPS-ICN 2027-01-20",
-   "ICN-FUK": "NoFlightData: ICN-FUK 2027-01-21",
-   "ICN-HAN": "NoFlightData: HAN-ICN 2027-01-20",
-   "ICN-HKG": "NoResultBlock: len=1364459",
-   "ICN-KIX": "NoFlightData: KIX-ICN 2027-01-05",
-   "ICN-MFM": "Transient: 확인 페이지",
-   "ICN-NGO": "NoFlightData: ICN-NGO 2027-01-08",
-   "ICN-NRT": "NoFlightData: ICN-NRT 2027-01-06",
-   "ICN-OKA": "NoFlightData: ICN-OKA 2027-01-21",
-   "ICN-SGN": "NoResultBlock: len=1364634",
-   "ICN-TPE": "NoFlightData: TPE-ICN 2027-01-06"
+   "GMP-KIX": "NoFlightData: KIX-GMP 2027-01-09",
+   "ICN-DAD": "Transient: 확인 페이지",
+   "ICN-HAN": "NoFlightData: ICN-HAN 2027-01-21",
+   "ICN-NRT": "NoFlightData: ICN-NRT 2027-01-08",
+   "ICN-OKA": "Transient: 확인 페이지"
   },
   "kinds": {
-   "응답: 결과 블록 없음": 7,
-   "응답: 빈 결과": 112,
-   "응답: 확인 페이지": 14,
-   "재요청으로 복구": 1
+   "응답: 새 페이지(첫 화면)": 12,
+   "응답: 확인 페이지": 4
   }
  },
  "last_failure_alert": "2026-12-23T11:43:06+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 35,
-  "legs": 36,
+  "failed": 5,
+  "google_shut": true,
+  "legs": 5,
   "legs_new": 0,
-  "legs_ok": 1,
+  "legs_ok": 0,
   "naver_new": 0,
-  "paused_min": 29.0,
-  "pauses": 31,
-  "rt_asked": 37,
+  "nvi_asked": 17,
+  "nvi_min": 13.1,
+  "nvi_none": 0,
+  "nvi_ok": 5,
+  "nvi_stopped": "연속 0행 (막힘으로 보임)",
+  "nvi_total": 1460,
+  "nvi_unsure": 12,
+  "paused_min": 1.0,
+  "pauses": 2,
+  "rt_asked": 0,
   "rt_cheaper": 0,
   "rt_ok": 0,
   "rt_pool": 231,
-  "search_min": 30.0,
-  "skipped": 1834,
-  "stopped": "시간 상한 30분",
-  "total_min": 46.5
+  "search_min": 1.2,
+  "skipped": 1865,
+  "stopped": "구글 응답 없음",
+  "total_min": 15.8
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-23",
@@ -104,16 +97,29 @@
    0
   ]
  },
+ "naver_intl_diag": [
+  {
+   "key": "ICN-NGO|2027-02-18|3n",
+   "text": "Naver\n사용자 링크\n로그인\n서비스 더보기\n여행상품\n여행정보\n0\n로그인 후 등급확인\n마이페이지\n여행핫딜\n항공\n호텔\n투어·티켓\n패키지\nFor U\n56\n왕복\n편도\n다구간\n인천\nICN\n인천국제공항\n나고야\nNGO\n주부국제공항\n02.18.목\n02.21.일\n성인 2명\n일반석\n직항만\n검색\n트래블클럽\n로그인 후 등급확인 하세요\n항공권 가격 변동 그래프 로딩 중\n왕복 동시 선택\n왕복 개별 선택\n가는편·오는편을 한 번에 선택해요\n카드혜택\n가격 낮은 순\n개인정보처리방침\n이용약관\n사업자정보 공개\n고객센터\n로그인\n전체서비스\n사업자등록번호\n220-81-62517\n통신판매번호\n2006-경기성남-0692\n대표이사\n최수연\n전화번호\n1588-3820\n이메일\nccnaver@naver.com\n주소\n경기도 성남시 분당구 정자일로 95 NAVER 1784, 13561\n호스팅 서비스 제공\nNAVER Cloud\n\n네이버 항공권은 제휴사에서 제공하는 항공권 스케줄 및 가격정보를 비교, 중개하는 서비스로서 네이버㈜는 통신판매의 당사자가 아니며, 항공권 검색 결과, 구매 및 환불 등과 관련한 의무와 책임은 각 판매자에게 있습니다.\n\nNAVER",
+   "title": "네이버 항공권"
+  },
+  {
+   "key": "ICN-CTS|2026-12-31|3n",
+   "text": "Naver\n사용자 링크\n로그인\n서비스 더보기\n여행상품\n여행정보\n0\n로그인 후 등급확인\n마이페이지\n여행핫딜\n항공\n호텔\n투어·티켓\n패키지\nFor U\n56\n왕복\n편도\n다구간\n인천\nICN\n인천국제공항\n삿포로\nCTS\n치토세공항\n12.31.목\n01.03.일\n성인 2명\n일반석\n직항만\n검색\n트래블클럽\n로그인 후 등급확인 하세요\n항공권 가격 변동 그래프 로딩 중\n왕복 동시 선택\n왕복 개별 선택\n가는편·오는편을 한 번에 선택해요\n카드혜택\n가격 낮은 순\n개인정보처리방침\n이용약관\n사업자정보 공개\n고객센터\n로그인\n전체서비스\n사업자등록번호\n220-81-62517\n통신판매번호\n2006-경기성남-0692\n대표이사\n최수연\n전화번호\n1588-3820\n이메일\nccnaver@naver.com\n주소\n경기도 성남시 분당구 정자일로 95 NAVER 1784, 13561\n호스팅 서비스 제공\nNAVER Cloud\n\n네이버 항공권은 제휴사에서 제공하는 항공권 스케줄 및 가격정보를 비교, 중개하는 서비스로서 네이버㈜는 통신판매의 당사자가 아니며, 항공권 검색 결과, 구매 및 환불 등과 관련한 의무와 책임은 각 판매자에게 있습니다.\n\nNAVER",
+   "title": "네이버 항공권"
+  },
+  {
+   "key": "ICN-CTS|2027-01-09|3n",
+   "text": "Naver\n사용자 링크\n로그인\n서비스 더보기\n여행상품\n여행정보\n0\n로그인 후 등급확인\n마이페이지\n여행핫딜\n항공\n호텔\n투어·티켓\n패키지\nFor U\n56\n왕복\n편도\n다구간\n인천\nICN\n인천국제공항\n삿포로\nCTS\n치토세공항\n01.09.토\n01.12.화\n성인 2명\n일반석\n직항만\n검색\n트래블클럽\n로그인 후 등급확인 하세요\n항공권 가격 변동 그래프 로딩 중\n왕복 동시 선택\n왕복 개별 선택\n가는편·오는편을 한 번에 선택해요\n카드혜택\n가격 낮은 순\n개인정보처리방침\n이용약관\n사업자정보 공개\n고객센터\n로그인\n전체서비스\n사업자등록번호\n220-81-62517\n통신판매번호\n2006-경기성남-0692\n대표이사\n최수연\n전화번호\n1588-3820\n이메일\nccnaver@naver.com\n주소\n경기도 성남시 분당구 정자일로 95 NAVER 1784, 13561\n호스팅 서비스 제공\nNAVER Cloud\n\n네이버 항공권은 제휴사에서 제공하는 항공권 스케줄 및 가격정보를 비교, 중개하는 서비스로서 네이버㈜는 통신판매의 당사자가 아니며, 항공권 검색 결과, 구매 및 환불 등과 관련한 의무와 책임은 각 판매자에게 있습니다.\n\nNAVER",
+   "title": "네이버 항공권"
+  }
+ ],
+ "naver_intl_since": "2026-12-23",
  "naver_last_run": "2026-12-23",
  "naver_remain": 0,
- "naver_runs": 2,
+ "naver_runs": 3,
  "naver_total": 108,
  "recent_runs": [
-  {
-   "at": "2026-12-22T02:28:02+00:00",
-   "attempted": 69,
-   "failed": 58
-  },
   {
    "at": "2026-12-22T09:35:51+00:00",
    "attempted": 24,
@@ -158,6 +164,11 @@
    "at": "2026-12-23T11:26:39+00:00",
    "attempted": 36,
    "failed": 35
+  },
+  {
+   "at": "2026-12-23T12:55:17+00:00",
+   "attempted": 5,
+   "failed": 5
   }
  ],
  "rt_shape": {
