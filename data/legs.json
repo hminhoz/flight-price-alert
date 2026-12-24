@@ -1196,7 +1196,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-24T23:16:26+00:00"
  },
  "GMP-HND|out|2027-01-16": {
   "airline": "Korean Air",
@@ -7712,6 +7713,16 @@
   "price": null,
   "tried_at": "2026-12-24T17:57:36+00:00"
  },
+ "ICN-DMK|ret|2027-01-24": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-24T23:16:02+00:00"
+ },
+ "ICN-DMK|ret|2027-01-25": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-24T23:17:08+00:00"
+ },
  "ICN-DMK|ret|2027-01-27": {
   "airline": "",
   "arr_time": "",
@@ -12475,6 +12486,20 @@
   "price": 451858,
   "tried_at": "2026-12-24T18:16:42+00:00"
  },
+ "ICN-KIX|ret|2027-02-08": {
+  "airline": "Air Seoul",
+  "arr_time": "20:05",
+  "carrier": "RS",
+  "checked_at": "2026-12-24T23:44:28+00:00",
+  "confirmed": true,
+  "dep_time": "18:00",
+  "history": {
+   "2026-12-24": 748432
+  },
+  "off_window": false,
+  "price": 748432,
+  "tried_at": "2026-12-24T23:44:28+00:00"
+ },
  "ICN-KIX|ret|2027-02-09": {
   "airline": "",
   "arr_time": "",
@@ -15992,7 +16017,8 @@
    "2026-12-22": 499800
   },
   "off_window": false,
-  "price": 499800
+  "price": 499800,
+  "tried_at": "2026-12-24T23:16:00+00:00"
  },
  "ICN-NRT|out|2027-01-16": {
   "airline": "Air Busan",
