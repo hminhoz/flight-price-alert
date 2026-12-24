@@ -2,193 +2,210 @@
  "baseline_metric": "pay-v2",
  "board_ids": {
   "495657895": [
-   3215,
-   3216,
-   3217,
-   3218,
-   3219,
-   3220,
-   3221,
-   3222,
-   3223,
-   3224
+   3235,
+   3236,
+   3237,
+   3238,
+   3239,
+   3240,
+   3241,
+   3242,
+   3243
   ],
   "495657895:h": [
-   "03d5a98e8549",
-   "3823fbc9f5e9",
-   "1dc5fd818bc3",
-   "6941ba670e34",
-   "94e199080ea1",
-   "4ee7e1d4954b",
-   "36929fd61e28",
-   "35149a53426f",
-   "1482a9ddf1a1",
-   "370a29ea3650"
+   "9ca80ef406e2",
+   "530faa31445e",
+   "54b4f02f3776",
+   "44933a592fa5",
+   "6a0dd3293968",
+   "3ce183d48026",
+   "d6b864b86bbe",
+   "bf7fcea8ed1b",
+   "7898efacc472"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-24T03:43:09+00:00",
+ "cycle_started_at": "2026-12-24T10:41:54+00:00",
  "first_run": "2026-07-24",
  "google_browser_diag": [
   {
    "cards": [],
-   "key": "ICN-NGO|out|2027-01-14",
-   "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nSeoul ICN\nNagoya NGO\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned.\n\nOops, something went wrong.\n\nReload\n\nLanguage​English (United States)\nLocation​United S",
-   "title": "Seoul to Nagoya | Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTQoAGoHCAESA0lDTnIHCAESA05HT0ABQAFIAZgBAg&hl=en&curr=KRW",
-   "why": "검색 응답이 빔"
-  },
-  {
-   "cards": [],
-   "key": "ICN-MYJ|out|2027-01-22",
+   "key": "ICN-MFM|out|2027-01-09",
    "method": "chrome",
    "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights to anywhere\nExplore destinations\nUs",
    "title": "Find Cheap Flights Worldwide & Book Your Ticket - Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjIoAGoHCAESA0lDTnIHCAESA01ZSkABQAFIAZgBAg&hl=en&curr=KRW",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMDkoAGoHCAESA0lDTnIHCAESA01GTUABQAFIAZgBAg&hl=en&curr=KRW",
    "why": "첫 화면"
   },
   {
    "cards": [],
-   "key": "ICN-HAN|out|2027-01-14",
+   "key": "ICN-SGN|out|2027-02-18",
    "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights from United States to anywhere\nChic",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights to anywhere\nExplore destinations\nUs",
    "title": "Find Cheap Flights Worldwide & Book Your Ticket - Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTQoAGoHCAESA0lDTnIHCAESA0hBTkABQAFIAZgBAg&hl=en&curr=KRW",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDItMTgoAGoHCAESA0lDTnIHCAESA1NHTkABQAFIAZgBAg&hl=en&curr=KRW",
    "why": "첫 화면"
+  },
+  {
+   "cards": [],
+   "key": "ICN-CNX|out|2027-02-18",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
+   "title": "Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDItMTgoAGoHCAESA0lDTnIHCAESA0NOWEABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "결과 안 뜸"
+  },
+  {
+   "cards": [],
+   "key": "ICN-CNX|ret|2027-02-22",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
+   "title": "Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDItMjIoAGoHCAESA0NOWHIHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "결과 안 뜸"
+  },
+  {
+   "cards": [],
+   "key": "ICN-DMK|out|2027-01-14",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nSeoul ICN\nBangkok DMK\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned.\n\nOops, something went wrong.\n\nReload\n\nLanguage​English (United States)\nLocation​United ",
+   "title": "Seoul to Bangkok | Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTQoAGoHCAESA0lDTnIHCAESA0RNS0ABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "구글 화면 오류"
+  },
+  {
+   "cards": [],
+   "key": "ICN-DMK|ret|2027-01-10",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nBangkok DMK\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned.\n\nOops, something went wrong.\n\nReload\n\nLanguage​English (United States)\nLocation​United ",
+   "title": "Bangkok to Seoul | Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTAoAGoHCAESA0RNS3IHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "구글 화면 오류"
   },
   {
    "cards": [],
    "key": "ICN-DMK|ret|2027-01-26",
    "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nBangkok DMK\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned.\n\nOops, something went wrong.\n\nReload\n\nLanguage​English (United States)\nLocation​United ",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nBangkok DMK\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned, alternative suggestions found.\nNo nonstop flights found\nThere might not be daily nonsto",
    "title": "Bangkok to Seoul | Google Flights",
    "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjYoAGoHCAESA0RNS3IHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
    "why": "검색 응답이 빔"
   },
   {
-   "cards": [],
-   "key": "ICN-DMK|out|2027-01-27",
-   "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
-   "title": "Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjcoAGoHCAESA0lDTnIHCAESA0RNS0ABQAFIAZgBAg&hl=en&curr=KRW",
-   "why": "결과 안 뜸"
-  },
-  {
-   "cards": [],
+   "cards": [
+    "6:10 PM\n – \n7:50 PM\nEASTAR JET\n1 hr 40 min\nKOJ–ICN\nNonstop\n191 kg CO2e\n+7% emissions\nPrice unavailable",
+    "6:10 PM6:10 PM on Mon, Dec 28 – 7:50 PM7:50 PM on Mon, Dec 28EASTAR JET1 hr 40 minKOJKagoshima International Airport–ICNIncheon International AirportNonstop191 kg CO2e+7% emissions+7% emissionsPrice unavailableDepartureMon, Dec 28191 kg CO2e+7% emissions+7% emissionsPrice unavailable6:10 PMKOJ7:50 PMICNPrice unavailableNonstopNonstop1 hr 40 minEASTAR JET191 kg CO2e+7% emissions+7% emissions"
+   ],
    "key": "ICN-KOJ|ret|2026-12-28",
    "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
-   "title": "Google Flights",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nKagoshima KOJ\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\n1 result returned.\nBest\nCheapest\nTrack prices\nTrack prices from Kagoshima to Seoul departing 2026-12-28\nDe",
+   "title": "Kagoshima to Seoul | Google Flights",
    "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjYtMTItMjgoAGoHCAESA0tPSnIHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
-   "why": "결과 안 뜸"
+   "why": "검색 응답이 빔"
   }
  ],
  "google_method": "chrome",
- "google_ratio": {},
- "last_cycle_done_at": "2026-12-24T03:43:09+00:00",
+ "google_ratio": {
+  "inline": {
+   "mid": 1.0,
+   "n": 69
+  }
+ },
+ "last_cycle_done_at": "2026-12-24T10:41:54+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-24T03:59:09+00:00",
+  "at": "2026-12-24T11:18:31+00:00",
   "by_route": {
-   "ICN-HAN": "NoFlightData: ICN-HAN 2027-01-14",
-   "ICN-KOJ": "Transient: 확인 페이지",
-   "ICN-MYJ": "NoFlightData: ICN-MYJ 2027-01-22",
-   "ICN-NGO": "Transient: 확인 페이지"
+   "GMP-CJU": "NoFlightData: GMP-CJU 2027-01-22",
+   "GMP-TSA": "NoFlightData: GMP-TSA 2027-01-14",
+   "ICN-HKG": "NoResultBlock: len=1365458",
+   "ICN-NRT": "Transient: 확인 페이지"
   },
   "kinds": {
-   "응답: 새 페이지(첫 화면)": 12,
-   "응답: 확인 페이지": 4
+   "응답: 결과 블록 없음": 1,
+   "응답: 새 페이지(첫 화면)": 14,
+   "응답: 확인 페이지": 1
   }
  },
  "last_failure_alert": "2026-12-23T11:43:06+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 38,
-  "gb_asked": 40,
+  "failed": 104,
+  "gb_asked": 295,
   "gb_method": "chrome",
   "gb_methods": {
    "chrome": [
-    36,
-    2
-   ],
-   "chromium": [
-    4,
-    0
+    295,
+    191
    ]
   },
-  "gb_min": 14.3,
-  "gb_ok": 2,
-  "gb_pages": 40,
-  "gb_sec": 0.5,
+  "gb_min": 35.3,
+  "gb_ok": 191,
+  "gb_pages": 295,
+  "gb_sec": 1.4,
   "gb_src": {
-   "inline": 2
+   "inline": 191
   },
-  "gb_stopped": "성공률 낮음 (2/40)",
+  "gb_stopped": "시간 상한",
   "gb_why": {
-   "검색 응답이 빔": 5,
-   "결과 안 뜸": 2,
-   "첫 화면": 31
+   "검색 응답이 빔": 8,
+   "결과 안 뜸": 5,
+   "구글 화면 오류": 34,
+   "첫 화면": 57
   },
   "google_shut": true,
-  "legs": 40,
+  "legs": 295,
   "legs_new": 0,
-  "legs_ok": 1,
+  "legs_ok": 184,
   "naver_new": 0,
-  "nvi_asked": 24,
-  "nvi_min": 9.4,
+  "nvi_asked": 0,
+  "nvi_min": 0,
   "nvi_none": 0,
-  "nvi_ok": 23,
-  "nvi_stopped": "시간 상한",
+  "nvi_ok": 0,
+  "nvi_stopped": "",
   "nvi_total": 1420,
-  "nvi_unsure": 1,
+  "nvi_unsure": 0,
   "paused_min": 1.0,
   "pauses": 2,
-  "rt_asked": 0,
-  "rt_cheaper": 0,
-  "rt_ok": 0,
-  "rt_pages": 117,
-  "rt_pool": 351,
+  "rt_asked": 201,
+  "rt_cheaper": 92,
+  "rt_ok": 158,
+  "rt_pages": 201,
+  "rt_pool": 450,
   "rt_stopped": "시간 상한",
-  "search_min": 16.0,
-  "skipped": 1786,
+  "search_min": 36.6,
+  "skipped": 1531,
   "stopped": "구글 응답 없음",
-  "total_min": 42.5
+  "total_min": 57.5
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-24",
  "naver_dstat": {
   "ret": [
-   36,
-   8277,
-   27
+   14,
+   3065,
+   12
   ],
   "ret·왕복형": [
-   36,
-   8175,
+   14,
+   3065,
    0
   ],
   "ret·왕복형(재시도)": [
-   6,
-   102,
+   1,
+   0,
    0
   ],
   "세션1": [
    12,
-   1000,
-   10
+   1100,
+   11
   ],
   "세션2": [
-   12,
-   1100,
-   11
-  ],
-  "세션3": [
-   12,
-   1100,
-   11
+   2,
+   200,
+   2
   ]
  },
  "naver_intl_diag": [
@@ -201,14 +218,9 @@
  "naver_intl_since": "2026-12-23",
  "naver_last_run": "2026-12-24",
  "naver_remain": 0,
- "naver_runs": 3,
+ "naver_runs": 4,
  "naver_total": 106,
  "recent_runs": [
-  {
-   "at": "2026-12-22T14:12:16+00:00",
-   "attempted": 488,
-   "failed": 45
-  },
   {
    "at": "2026-12-22T17:45:19+00:00",
    "attempted": 75,
@@ -253,6 +265,11 @@
    "at": "2026-12-24T03:59:09+00:00",
    "attempted": 40,
    "failed": 38
+  },
+  {
+   "at": "2026-12-24T11:18:31+00:00",
+   "attempted": 295,
+   "failed": 104
   }
  ],
  "rt_shape": {
