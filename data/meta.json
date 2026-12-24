@@ -2,181 +2,208 @@
  "baseline_metric": "pay-v2",
  "board_ids": {
   "495657895": [
-   3199,
-   3200,
-   3201,
-   3202,
-   3203,
-   3204,
-   3205,
-   3206
+   3215,
+   3216,
+   3217,
+   3218,
+   3219,
+   3220,
+   3221,
+   3222,
+   3223,
+   3224
   ],
   "495657895:h": [
-   "17227f144817",
-   "30b1234056c8",
-   "12a3462194a1",
-   "2418d9142600",
-   "ccafe02eb7a8",
-   "434650b8ac05",
-   "f4ef612d2ae9",
-   "48ed466641de"
+   "8d958d013290",
+   "59b58c931a77",
+   "874575dc8691",
+   "a1edfdb92a0d",
+   "cf229fc7b573",
+   "225e6ff8e8ff",
+   "80d1f9e3d750",
+   "2c79c163e81e",
+   "030ea5812aea",
+   "b431dc4c126b"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-23T18:14:20+00:00",
+ "cycle_started_at": "2026-12-23T23:31:35+00:00",
  "first_run": "2026-07-24",
  "google_browser_diag": [
   {
    "cards": [],
-   "key": "ICN-DPS|out|2027-01-14",
-   "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
-   "title": "Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTQoAGoHCAESA0lDTnIHCAESA0RQU0ABQAFIAZgBAg&hl=en&curr=KRW",
-   "why": "결과 안 뜸"
-  },
-  {
-   "cards": [],
-   "key": "ICN-DMK|out|2027-01-21",
+   "key": "ICN-MFM|out|2027-01-14",
    "method": "chrome",
    "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights to anywhere\nExplore destinations\nUs",
    "title": "Find Cheap Flights Worldwide & Book Your Ticket - Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjEoAGoHCAESA0lDTnIHCAESA0RNS0ABQAFIAZgBAg&hl=en&curr=KRW",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTQoAGoHCAESA0lDTnIHCAESA01GTUABQAFIAZgBAg&hl=en&curr=KRW",
    "why": "첫 화면"
   },
   {
    "cards": [],
-   "key": "ICN-BKK|out|2027-01-14",
+   "key": "GMP-KIX|out|2027-01-22",
    "method": "chrome",
    "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
    "title": "Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTQoAGoHCAESA0lDTnIHCAESA0JLS0ABQAFIAZgBAg&hl=en&curr=KRW",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjIoAGoHCAESA0dNUHIHCAESA0tJWEABQAFIAZgBAg&hl=en&curr=KRW",
    "why": "결과 안 뜸"
   },
   {
    "cards": [],
-   "key": "GMP-HND|out|2027-01-22",
+   "key": "ICN-NRT|out|2027-01-14",
    "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights from United States to anywhere\nChic",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nFlights\nOne way\n2\nEconomy\nSearch\nFlexible? Discover the best flight deals with AI\nDescribe your ideal trip, and let Google Flights find the best deals for you\nExplore deals with AI\nFind and book cheap flights worldwide and track prices\nFind cheap flights to anywhere\nExplore destinations\nUs",
    "title": "Find Cheap Flights Worldwide & Book Your Ticket - Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjIoAGoHCAESA0dNUHIHCAESA0hOREABQAFIAZgBAg&hl=en&curr=KRW",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMTQoAGoHCAESA0lDTnIHCAESA05SVEABQAFIAZgBAg&hl=en&curr=KRW",
    "why": "첫 화면"
+  },
+  {
+   "cards": [],
+   "key": "ICN-DMK|out|2027-01-22",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nSeoul ICN\nBangkok DMK\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned.\n\nOops, something went wrong.\n\nReload\n\nLanguage​English (United States)\nLocation​United ",
+   "title": "Seoul to Bangkok | Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjIoAGoHCAESA0lDTnIHCAESA0RNS0ABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "검색 응답이 빔"
+  },
+  {
+   "cards": [
+    "6:10 PM\n – \n7:50 PM\nEASTAR JET\n1 hr 40 min\nKOJ–ICN\nNonstop\n191 kg CO2e\n+7% emissions\nPrice unavailable",
+    "6:10 PM6:10 PM on Sat, Jan 23 – 7:50 PM7:50 PM on Sat, Jan 23EASTAR JET1 hr 40 minKOJKagoshima International Airport–ICNIncheon International AirportNonstop191 kg CO2e+7% emissions+7% emissionsPrice unavailableDepartureSat, Jan 23191 kg CO2e+7% emissions+7% emissionsPrice unavailable6:10 PMKOJ7:50 PMICNPrice unavailableNonstopNonstop1 hr 40 minEASTAR JET191 kg CO2e+7% emissions+7% emissions"
+   ],
+   "key": "ICN-KOJ|ret|2027-01-23",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nKagoshima KOJ\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\n1 result returned.\nBest\nCheapest\nTrack prices\nTrack prices from Kagoshima to Seoul departing 2027-01-23\nJa",
+   "title": "Kagoshima to Seoul | Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjMoAGoHCAESA0tPSnIHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "검색 응답이 빔"
+  },
+  {
+   "cards": [],
+   "key": "ICN-CTS|out|2026-12-30",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
+   "title": "Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjYtMTItMzAoAGoHCAESA0lDTnIHCAESA0NUU0ABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "결과 안 뜸"
   }
  ],
  "google_method": "chrome",
- "google_ratio": {},
- "last_cycle_done_at": "2026-12-23T18:14:20+00:00",
+ "google_ratio": {
+  "inline": {
+   "mid": 1.0,
+   "n": 60
+  }
+ },
+ "last_cycle_done_at": "2026-12-23T23:31:35+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-23T18:17:14+00:00",
+  "at": "2026-12-24T00:07:29+00:00",
   "by_route": {
-   "GMP-HND": "NoResultBlock: len=1365938",
-   "ICN-BKK": "NoFlightData: ICN-BKK 2027-01-14",
-   "ICN-DMK": "NoResultBlock: len=1365087",
-   "ICN-DPS": "Transient: 구글 오류응답"
+   "GMP-HND": "Transient: 확인 페이지",
+   "GMP-KIX": "NoResultBlock: len=1374657",
+   "ICN-MFM": "NoResultBlock: len=1363504",
+   "ICN-NRT": "NoFlightData: ICN-NRT 2027-01-14",
+   "ICN-OKA": "NoFlightData: ICN-OKA 2027-01-22"
   },
   "kinds": {
    "응답: 결과 블록 없음": 4,
-   "응답: 구글 오류응답": 3,
-   "응답: 새 페이지(첫 화면)": 7,
-   "응답: 확인 페이지": 2
+   "응답: 새 페이지(첫 화면)": 12,
+   "응답: 확인 페이지": 1
   }
  },
  "last_failure_alert": "2026-12-23T11:43:06+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 5,
-  "gb_asked": 5,
-  "gb_method": "",
+  "failed": 84,
+  "gb_asked": 298,
+  "gb_method": "chrome",
   "gb_methods": {
    "chrome": [
+    294,
+    214
+   ],
+   "chromium": [
     4,
     0
    ]
   },
-  "gb_min": 1.2,
-  "gb_ok": 0,
-  "gb_pages": 5,
-  "gb_sec": null,
-  "gb_src": {},
-  "gb_stopped": "중단: 사람 확인 화면",
+  "gb_min": 34.3,
+  "gb_ok": 214,
+  "gb_pages": 298,
+  "gb_sec": 1.4,
+  "gb_src": {
+   "inline": 214
+  },
+  "gb_stopped": "시간 상한",
   "gb_why": {
+   "검색 응답이 빔": 27,
    "결과 안 뜸": 2,
-   "첫 화면": 2
+   "첫 화면": 55
   },
   "google_shut": true,
-  "legs": 5,
+  "legs": 298,
   "legs_new": 0,
-  "legs_ok": 0,
+  "legs_ok": 201,
   "naver_new": 0,
-  "nvi_asked": 23,
-  "nvi_min": 9.5,
-  "nvi_none": 2,
-  "nvi_ok": 17,
-  "nvi_stopped": "시간 상한",
+  "nvi_asked": 0,
+  "nvi_min": 0,
+  "nvi_none": 0,
+  "nvi_ok": 0,
+  "nvi_stopped": "",
   "nvi_total": 1420,
-  "nvi_unsure": 4,
+  "nvi_unsure": 0,
   "paused_min": 1.0,
   "pauses": 2,
-  "rt_asked": 0,
-  "rt_cheaper": 0,
-  "rt_ok": 0,
-  "rt_pages": 5,
-  "rt_pool": 269,
-  "rt_stopped": "중단: 사람 확인 화면",
-  "search_min": 2.9,
-  "skipped": 1821,
+  "rt_asked": 117,
+  "rt_cheaper": 59,
+  "rt_ok": 86,
+  "rt_pages": 117,
+  "rt_pool": 351,
+  "rt_stopped": "시간 상한",
+  "search_min": 35.9,
+  "skipped": 1528,
   "stopped": "구글 응답 없음",
-  "total_min": 23.0
+  "total_min": 58.1
  },
  "naver_cursor": 63,
  "naver_day": "2026-12-24",
  "naver_dstat": {
   "out": [
-   16,
-   3663,
-   15
+   6,
+   1772,
+   6
   ],
   "out·왕복형": [
-   16,
-   3663,
-   0
-  ],
-  "out·왕복형(재시도)": [
-   1,
-   0,
+   6,
+   1772,
    0
   ],
   "ret": [
-   9,
-   2166,
-   6
+   13,
+   3393,
+   11
   ],
   "ret·왕복형": [
-   9,
-   2166,
+   13,
+   3393,
    0
   ],
   "ret·왕복형(재시도)": [
-   1,
+   2,
    0,
    0
   ],
   "세션1": [
    12,
-   1100,
-   11
+   1000,
+   10
   ],
   "세션2": [
-   12,
-   1100,
-   11
-  ],
-  "세션3": [
-   1,
-   100,
-   1
+   7,
+   700,
+   7
   ]
  },
  "naver_intl_diag": [
@@ -199,14 +226,9 @@
  "naver_intl_since": "2026-12-23",
  "naver_last_run": "2026-12-24",
  "naver_remain": 0,
- "naver_runs": 1,
+ "naver_runs": 2,
  "naver_total": 106,
  "recent_runs": [
-  {
-   "at": "2026-12-22T12:08:36+00:00",
-   "attempted": 828,
-   "failed": 639
-  },
   {
    "at": "2026-12-22T12:55:58+00:00",
    "attempted": 545,
@@ -251,6 +273,11 @@
    "at": "2026-12-23T18:17:14+00:00",
    "attempted": 5,
    "failed": 5
+  },
+  {
+   "at": "2026-12-24T00:07:29+00:00",
+   "attempted": 298,
+   "failed": 84
   }
  ],
  "rt_shape": {
@@ -267,5 +294,5 @@
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
  "startup_sent": true,
- "tg_offset": 74160651
+ "tg_offset": 74160659
 }
