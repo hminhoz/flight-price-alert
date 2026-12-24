@@ -1,13 +1,4 @@
 {
- "GMP-CJU|out|2026-12-24": {
-  "airline": "진에어",
-  "at": "2026-12-23T03:27:23+00:00",
-  "card_cond": false,
-  "dep_time": "06:05",
-  "price": 113400,
-  "seat": "특가석",
-  "source": "naver"
- },
  "GMP-CJU|out|2026-12-25": {
   "airline": "트리니티항공",
   "at": "2026-12-21T20:02:15+00:00",
@@ -347,15 +338,6 @@
   "card_cond": false,
   "dep_time": "06:00",
   "price": 236200,
-  "seat": "할인석",
-  "source": "naver"
- },
- "GMP-CJU|ret|2026-12-24": {
-  "airline": "트리니티항공",
-  "at": "2026-12-22T09:37:48+00:00",
-  "card_cond": false,
-  "dep_time": "21:05",
-  "price": 57400,
   "seat": "할인석",
   "source": "naver"
  },

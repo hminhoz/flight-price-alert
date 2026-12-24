@@ -2,30 +2,32 @@
  "baseline_metric": "pay-v2",
  "board_ids": {
   "495657895": [
-   3235,
-   3277,
-   3237,
-   3238,
-   3239,
-   3240,
-   3241,
-   3242,
-   3243
+   3293,
+   3294,
+   3295,
+   3296,
+   3297,
+   3298,
+   3299,
+   3300,
+   3301,
+   3302
   ],
   "495657895:h": [
-   "7bd32706c190",
-   "8233e4e6eb68",
-   "0144923bf8e0",
-   "e41eb25572bf",
-   "902c9fadb22d",
-   "812d39842e89",
-   "94b57a4a59c2",
-   "8be9d3dcc5fd",
-   "bbdfb5c2c4cf"
+   "cd7d99974829",
+   "2740ba8e856f",
+   "da741036a0d1",
+   "73f44d4c189a",
+   "7fad321991d5",
+   "03be63571edb",
+   "2e4c846d4709",
+   "a0bcd6210725",
+   "1cc5174cbb32",
+   "d6e8c9b52bd0"
   ]
  },
  "cycle_shards": [],
- "cycle_started_at": "2026-12-24T12:34:14+00:00",
+ "cycle_started_at": "2026-12-24T17:56:23+00:00",
  "first_run": "2026-07-24",
  "google_browser_diag": [
   {
@@ -48,110 +50,149 @@
   },
   {
    "cards": [],
-   "key": "GMP-TSA|ret|2027-01-23",
+   "key": "ICN-DMK|ret|2027-01-25",
    "method": "chrome",
-   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
-   "title": "Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjMoAGoHCAESA1RTQXIHCAESA0dNUEABQAFIAZgBAg&hl=en&curr=KRW",
-   "why": "결과 안 뜸"
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nBangkok DMK\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned.\n\nOops, something went wrong.\n\nReload\n\nLanguage​English (United States)\nLocation​United ",
+   "title": "Bangkok to Seoul | Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjUoAGoHCAESA0RNS3IHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "구글 화면 오류"
   },
   {
    "cards": [],
-   "key": "ICN-DMK|ret|2027-01-24",
+   "key": "ICN-DMK|ret|2027-01-26",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nBangkok DMK\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned.\n\nOops, something went wrong.\n\nReload\n\nLanguage​English (United States)\nLocation​United ",
+   "title": "Bangkok to Seoul | Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjYoAGoHCAESA0RNS3IHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "구글 화면 오류"
+  },
+  {
+   "cards": [],
+   "key": "ICN-MYJ|ret|2026-12-29",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nMatsuyama MYJ\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned, alternative suggestions found.\nNo nonstop flights found\nThere might not be daily nons",
+   "title": "Matsuyama to Seoul | Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjYtMTItMjkoAGoHCAESA01ZSnIHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "검색 응답이 빔"
+  },
+  {
+   "cards": [],
+   "key": "ICN-DMK|ret|2027-02-01",
+   "method": "chrome",
+   "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in\nLoading results\nFlight search\nOne way\n2\nEconomy\nBangkok DMK\nSeoul ICN\nFilters\nAll filters (1)\nNonstop\nAirlines\nBags\nPrice\nTimes\nEmissions\nConnecting airports\nDuration\nSearch results\nNo results returned, alternative suggestions found.\nNo nonstop flights found\nThere might not be daily nonsto",
+   "title": "Bangkok to Seoul | Google Flights",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDItMDEoAGoHCAESA0RNS3IHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
+   "why": "검색 응답이 빔"
+  },
+  {
+   "cards": [],
+   "key": "ICN-BKK|ret|2027-02-09",
    "method": "chrome",
    "text": "Skip to main content\nAccessibility feedback\nExplore\nFlights\nHotels\nVacation rentals\nChange appearance\nSign in",
    "title": "Google Flights",
-   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDEtMjQoAGoHCAESA0RNS3IHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
+   "url": "https://www.google.com/travel/flights/search?tfs=GiASCjIwMjctMDItMDkoAGoHCAESA0JLS3IHCAESA0lDTkABQAFIAZgBAg&hl=en&curr=KRW",
    "why": "결과 안 뜸"
   }
  ],
  "google_method": "chrome",
- "google_ratio": {},
- "last_cycle_done_at": "2026-12-24T12:34:14+00:00",
+ "google_ratio": {
+  "inline": {
+   "mid": 0.99,
+   "n": 57
+  }
+ },
+ "last_cycle_done_at": "2026-12-24T17:56:23+00:00",
  "last_cycle_report": "2026-07-26",
  "last_errors": {
-  "at": "2026-12-24T12:43:49+00:00",
+  "at": "2026-12-24T18:33:06+00:00",
   "by_route": {
-   "ICN-DMK": "NoFlightData: DMK-ICN 2027-01-10",
-   "ICN-KOJ": "NoFlightData: KOJ-ICN 2027-01-23"
+   "GMP-TSA": "NoResultBlock: len=1364937",
+   "ICN-BKK": "NoFlightData: ICN-BKK 2027-01-15",
+   "ICN-DMK": "Transient: 구글 오류응답",
+   "ICN-KIX": "Transient: 확인 페이지"
   },
   "kinds": {
    "응답: 결과 블록 없음": 1,
+   "응답: 구글 오류응답": 2,
    "응답: 새 페이지(첫 화면)": 12,
-   "응답: 확인 페이지": 3
+   "응답: 확인 페이지": 2
   }
  },
  "last_failure_alert": "2026-12-23T11:43:06+00:00",
  "last_obs_report": "2026-07-25",
  "last_run": {
   "blocked": 0,
-  "failed": 25,
+  "failed": 106,
   "gb2_asked": 1,
   "gb2_min": 0.0,
   "gb2_ok": 0,
   "gb2_stopped": "중단: 사람 확인 화면",
-  "gb_asked": 24,
+  "gb_asked": 289,
   "gb_method": "chrome",
   "gb_methods": {
    "chrome": [
-    24,
-    0
+    289,
+    183
    ]
   },
-  "gb_min": 8.3,
-  "gb_ok": 0,
-  "gb_pages": 24,
-  "gb_sec": null,
-  "gb_src": {},
-  "gb_stopped": "성공률 낮음 (0/24)",
+  "gb_min": 35.4,
+  "gb_ok": 183,
+  "gb_pages": 289,
+  "gb_sec": 1.4,
+  "gb_src": {
+   "inline": 183
+  },
+  "gb_stopped": "시간 상한",
   "gb_why": {
-   "결과 안 뜸": 2,
-   "첫 화면": 22
+   "검색 응답이 빔": 7,
+   "결과 안 뜸": 1,
+   "구글 화면 오류": 36,
+   "첫 화면": 62
   },
   "google_shut": true,
-  "legs": 25,
+  "legs": 289,
   "legs_new": 0,
-  "legs_ok": 0,
+  "legs_ok": 170,
   "naver_new": 0,
-  "nvi_asked": 23,
-  "nvi_min": 9.4,
-  "nvi_none": 2,
-  "nvi_ok": 18,
-  "nvi_stopped": "시간 상한",
+  "nvi_asked": 0,
+  "nvi_min": 0,
+  "nvi_none": 0,
+  "nvi_ok": 0,
+  "nvi_stopped": "",
   "nvi_total": 1420,
-  "nvi_unsure": 3,
+  "nvi_unsure": 0,
   "paused_min": 1.0,
   "pauses": 2,
-  "rt_asked": 0,
-  "rt_cheaper": 0,
-  "rt_ok": 0,
-  "rt_pages": 201,
-  "rt_pool": 450,
+  "rt_asked": 222,
+  "rt_cheaper": 122,
+  "rt_ok": 194,
+  "rt_pages": 222,
+  "rt_pool": 492,
   "rt_stopped": "시간 상한",
   "rule_bad": {},
-  "search_min": 9.6,
-  "skipped": 1757,
+  "search_min": 36.7,
+  "skipped": 1449,
   "stopped": "구글 응답 없음",
   "synced": "",
-  "total_min": 20.3
+  "total_min": 52.8
  },
  "naver_cursor": 63,
- "naver_day": "2026-12-24",
+ "naver_day": "2026-12-25",
  "naver_dstat": {
   "ret": [
-   2,
-   383,
-   1
+   1,
+   94,
+   0
   ],
   "ret·왕복형": [
-   2,
-   383,
+   1,
+   94,
    0
   ],
   "세션1": [
-   2,
-   200,
-   2
+   1,
+   100,
+   1
   ]
  },
  "naver_intl_diag": [
@@ -172,16 +213,11 @@
   }
  ],
  "naver_intl_since": "2026-12-23",
- "naver_last_run": "2026-12-24",
+ "naver_last_run": "2026-12-25",
  "naver_remain": 0,
- "naver_runs": 5,
- "naver_total": 106,
+ "naver_runs": 1,
+ "naver_total": 104,
  "recent_runs": [
-  {
-   "at": "2026-12-22T22:58:22+00:00",
-   "attempted": 73,
-   "failed": 52
-  },
   {
    "at": "2026-12-23T03:26:35+00:00",
    "attempted": 64,
@@ -226,6 +262,11 @@
    "at": "2026-12-24T12:43:49+00:00",
    "attempted": 24,
    "failed": 24
+  },
+  {
+   "at": "2026-12-24T18:33:06+00:00",
+   "attempted": 289,
+   "failed": 106
   }
  ],
  "rt_shape": {
@@ -242,5 +283,5 @@
  "sent_epoch": "v2.20-shown-only",
  "shard_cursor": 0,
  "startup_sent": true,
- "tg_offset": 74160689
+ "tg_offset": 74160690
 }
