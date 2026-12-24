@@ -7194,7 +7194,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-24T12:34:20+00:00"
  },
  "ICN-DMK|out|2027-01-15": {
   "airline": "",
@@ -7220,6 +7221,11 @@
   "history": {},
   "price": null,
   "tried_at": "2026-12-23T18:14:26+00:00"
+ },
+ "ICN-DMK|out|2027-01-22": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-24T12:34:20+00:00"
  },
  "ICN-DMK|out|2027-01-29": {
   "airline": "",
@@ -7345,7 +7351,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-24T12:35:24+00:00"
  },
  "ICN-DMK|ret|2027-01-11": {
   "history": {},
@@ -12463,6 +12470,11 @@
   "history": {},
   "price": null,
   "tried_at": "2026-12-23T03:19:29+00:00"
+ },
+ "ICN-KOJ|ret|2027-01-23": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-24T12:35:24+00:00"
  },
  "ICN-KOJ|ret|2027-01-24": {
   "airline": "Jeju Air",
