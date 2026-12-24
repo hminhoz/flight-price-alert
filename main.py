@@ -95,7 +95,7 @@ def google_browser_legs(cfg, state, todo, stats, reserve_min: float = 26):
         return True
 
     # 남길 시간: 왕복 확인 12 + 제주(네이버) 10 + 정리 4분
-    st = GB.run(jobs, on_items, (_left_min() - reserve_min) * 60, tabs=cfg.google_tabs,
+    st = GB.run(jobs, on_items, min(cfg.google_browser_max_min, _left_min() - reserve_min) * 60, tabs=cfg.google_tabs,
                 prefer=state.meta.get("google_method", ""))
     if st.ok:
         state.meta["google_method"] = st.method
@@ -408,6 +408,7 @@ def main() -> int:
         "failed": failed, "blocked": blocked, "skipped": skipped,
         "stopped": brk["why"], "google_shut": google_shut(), **gate_stats(),
         "rt_asked": 0, "rt_ok": 0, "rt_cheaper": 0,      # 확인을 건너뛰면 지난 값이 남던 것
+        "synced": os.environ.get("FPA_SYNC_NOTE", ""),
         "search_min": round((_time.monotonic() - _t0) / 60, 1),
         **(gb.as_meta() if gb else {"gb_asked": 0, "gb_ok": 0, "gb_pages": 0}),
     })
@@ -629,7 +630,10 @@ def main() -> int:
             gb.stopped = g2.stopped
 
     # ---- 판정 & 알림 ----
-    combos = engine.build_combos(cfg, state, today)
+    combos, _bad = engine.audit_rules(cfg, engine.build_combos(cfg, state, today), today)
+    state.meta.setdefault("last_run", {})["rule_bad"] = _bad
+    if _bad:
+        log.info("규칙 위반으로 뺀 조합: %s", _bad)
 
     def dry_skip_network() -> bool:
         """DRY_RUN 중에도 왕복 검증은 실제로 돌려봐야 진단이 되므로 기본은 실행.
@@ -1095,4 +1099,9 @@ def _run_guarded() -> int:
 
 
 if __name__ == "__main__":
+    # 앞 실행을 기다렸다 시작했으면 최신 가격·코드로 다시 시작한다 (v2.75)
+    from app import gitsync
+    if gitsync.prepare():
+        sys.stdout.flush()
+        os.execv(sys.executable, [sys.executable, *sys.argv])
     sys.exit(_run_guarded())

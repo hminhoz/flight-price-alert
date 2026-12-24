@@ -49,7 +49,7 @@ def is_excluded_departure(cfg: Settings, d: dt.date) -> bool:
 def all_legs(cfg: Settings, today: dt.date) -> list[Leg]:
     """오늘 이후, 기간 내 유효한 모든 leg. 제외 출발일은 검색에서 뺀다."""
     legs: list[Leg] = []
-    start = max(cfg.period_start, today)
+    start = max(cfg.period_start, today + dt.timedelta(days=1))   # 오늘 출발은 뺀다 (v2.74)
     for route in cfg.routes:
         out_dates: set[dt.date] = set()
         ret_dates: set[dt.date] = set()
@@ -260,7 +260,8 @@ def build_combos(cfg: Settings, state: State, today: dt.date) -> list[Combo]:
 
     for route in cfg.routes:
         city = _seoul_group(cfg, route)
-        d = max(cfg.period_start, today)
+        # 오늘 출발편은 뺀다. 12/24 저녁 고정판에 아침에 이미 떠난 편이 4줄 나갔다 (v2.74)
+        d = max(cfg.period_start, today + dt.timedelta(days=1))
         while d <= cfg.period_end:
             if not is_excluded_departure(cfg, d):
                 o = state.fresh_leg_price(
@@ -502,21 +503,77 @@ def order_legs(cfg: Settings, state, legs: list[Leg], today: dt.date) -> list[Le
     return out
 
 
+def audit_rules(cfg: Settings, combos: list[Combo], today: dt.date) -> tuple[list, dict]:
+    """만들어진 조합을 **정한 규칙과 다시 대조**한다 (v2.74). (통과한 것, 위반별 건수).
+
+    조합은 여러 단계(요청·크롬·네이버·예비)에서 온다. 단계마다 조건을 거르지만 하나라도
+    빠뜨리면 조용히 새어 나온다. 화면·알림 직전에 한곳에서 다시 보고, 어긋난 것은 빼며,
+    결과를 고정판 상태줄에 적는다. 규칙은 config.yaml에서 읽으므로 설정을 바꾸면 같이 바뀐다.
+    """
+    now = dt.datetime.now(dt.timezone.utc)
+    ex = {str(a).upper() for a in cfg.exclude_airlines}
+
+    def tm(s):
+        try:
+            return dt.time(*map(int, str(s)[:5].split(":")))
+        except (TypeError, ValueError):
+            return None
+
+    def inside(route, way, t):
+        return any(w and w[0] <= t <= w[1] for w in (
+            cfg.effective_window(route.key, way), cfg.window_for(route.key, way),
+            cfg.fallback_window_for(route.key, way)))
+    ok, bad = [], {}
+    for c in combos:
+        o, b, back = c.out_leg, c.ret_leg, c.ret_route or c.route
+        od, bd, ba = tm(o.get("dep_time")), tm(b.get("dep_time")), tm(b.get("arr_time"))
+        why = []
+        if not today < c.dep <= c.ret <= cfg.period_end:
+            why.append("기간")
+        if is_excluded_departure(cfg, c.dep):
+            why.append("출발 요일")
+        if c.nights not in cfg.trip_nights:
+            why.append("박수")
+        if (od and not inside(c.route, "out", od)) or (bd and not inside(back, "ret", bd)):
+            why.append("시간대")
+        if (cfg.return_arrive_same_day and not back.next_day_ok and ba and bd and ba < bd):
+            why.append("자정 넘김")
+        if any((x.get("carrier") or "").upper() in ex or "피치" in (x.get("airline") or "")
+               or "PEACH" in (x.get("airline") or "").upper() for x in (o, b)) and ex:
+            why.append("제외 항공사")
+        for x in (o, b):
+            at = x.get("checked_at") or x.get("at")
+            lim = max(cfg.leg_freshness_days, cfg.naver_rt_fresh_days) + 1
+            if at and (now - dt.datetime.fromisoformat(at)).total_seconds() > lim * 86400:
+                why.append("오래된 값")
+                break
+        for w in why:
+            bad[w] = bad.get(w, 0) + 1
+        if not why:
+            ok.append(c)
+    return ok, bad
+
+
 def fill_first(cfg: Settings, state, legs: list[Leg], today: dt.date,
                per_unit: int = 3) -> list[Leg]:
     """조합이 하나도 없는 **도시×월**의 다리를 맨 앞으로 (v2.73).
 
     고정판은 도시마다 달별로 최소 하나를 보여 주기로 했는데, 전체를 도는 데 며칠 걸리는
     동안 어떤 달은 통째로 비었다(12/24: 마카오 1·2월, 호치민·치앙마이 2월). 가는 편과
-    그 짝(오는 편)을 함께 넣어야 조합이 된다. 20시간 안에 본 것은 다시 앞세우지 않는다.
+    그 짝(오는 편)을 함께 넣어야 조합이 된다. 못 읽은 것은 다음 실행에서 다시 앞세운다
+    (2시간). '편 없음'이 확인된 것은 앞세우지 않는다.
     """
     have = {(c.city, c.dep.strftime("%Y-%m")) for c in build_combos(cfg, state, today)}
-    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=20)).isoformat()
+    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=2)).isoformat()
     by_key = {x.key: x for x in legs}
 
     def ready(x):
         e = state.legs.get(x.key) or {}
         return bool(e.get("price") or e.get("confirmed"))
+
+    def dead(x):          # '조건 맞는 편 없음'이 확인된 다리 — 짝을 채워도 조합이 안 된다 (v2.74)
+        e = state.legs.get(x.key) or {}
+        return bool(e.get("confirmed")) and not e.get("price")
     units: dict = {}
     for x in legs:
         u = (_seoul_group(cfg, x.route), x.date.strftime("%Y-%m"))
@@ -525,7 +582,7 @@ def fill_first(cfg: Settings, state, legs: list[Leg], today: dt.date,
         for n in cfg.trip_nights:
             back = by_key.get(f"{x.route.key}|ret|{(x.date + dt.timedelta(days=n)).isoformat()}")
             pair = [y for y in (x, back) if y is not None and not ready(y)]
-            if back is not None and pair and all(
+            if back is not None and pair and not dead(x) and not dead(back) and all(
                     (state.legs.get(y.key) or {}).get("tried_at", "") < cut for y in pair):
                 units.setdefault(u, []).append(((x.date.day * 7) % 31, len(pair), n, pair))
     front: list[Leg] = []
@@ -603,7 +660,12 @@ def run_status(cfg: Settings, state, combos: list[Combo]) -> str:
         got = r.get("rt_ok", 0) if r.get("rt_asked") else None
         parts.append(frac("왕복", known, r["rt_pool"], got))
     # 실패는 **0이어도 적는다.** 0을 봐야 정상임이 확인된다.
-    parts.append(f"실패 {r.get('failed', 0):,}")
+    # '실패'라고만 적으니 실행 자체가 실패한 것으로 읽혔다(12/24) → 무슨 숫자인지 적는다
+    parts.append(f"못 읽음 {r.get('failed', 0):,}(다음에 재시도)" if r.get("failed") else "못 읽음 0")
+    if "rule_bad" in r:
+        rb = r["rule_bad"]
+        parts.append("규칙 점검 ✓" if not rb else
+                     "⚠ 규칙 위반 제외 " + "·".join(f"{k} {v}" for k, v in rb.items()))
     if m.get("last_crash"):
         parts.append(f"⚠ 지난 실행 중단: {m['last_crash'].get('error', '')[:60]}")
     # 차단은 실패의 한 종류지만 대처가 다르다(코드 문제가 아님) — 따로 보인다 (v2.64)

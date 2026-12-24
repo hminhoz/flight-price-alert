@@ -187,6 +187,8 @@ def main():
     test_crash_is_saved()
     test_naver_intl()
     test_google_browser_reading()
+    test_gitsync()
+    test_audit_rules()
     test_fill_first()
     test_unsure_keeps_price_and_order()
 
@@ -2873,6 +2875,81 @@ def test_google_browser_reading():
     assert r["dom"] == [0.5]
     assert "/travel/flights/search?tfs=" in GB.search_url("abc")
     print("OK 구글 크롬 읽기: 세 경로 · 노선·날짜 대조 · 익일·제외 항공사 · 절반값 방지")
+
+
+def test_gitsync():
+    """대기 중 다른 실행이 저장했을 때: 최신으로 옮겨 새 코드로 재시작 · 충돌은 이번 값 (v2.75)."""
+    import os, shutil, subprocess, tempfile
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    w = tempfile.mkdtemp()
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+           "GIT_COMMITTER_EMAIL": "t@t", "GITHUB_ACTIONS": "true"}
+    env.pop("FPA_SYNCED", None)
+
+    def g(*a, d):
+        r = subprocess.run(["git", *a], cwd=d, env=env, capture_output=True, text=True)
+        assert r.returncode == 0, (a, r.stderr)
+        return r.stdout.strip()
+
+    def put(d, name, s):
+        os.makedirs(os.path.dirname(f"{d}/{name}"), exist_ok=True)
+        open(f"{d}/{name}", "w").write(s)
+    stub = ("import sys, os\nfrom app import gitsync\nif gitsync.prepare():\n"
+            "    os.execv(sys.executable, [sys.executable, *sys.argv])\nprint('%s', open('data/a.json').read())\n")
+    try:
+        g("init", "-q", "--bare", "-b", "main", "o.git", d=w)
+        g("clone", "-q", "o.git", "a", d=w)
+        a, b = f"{w}/a", f"{w}/b"
+        g("checkout", "-q", "-B", "main", d=a)
+        put(a, "main.py", stub % "옛코드")
+        put(a, "app/__init__.py", "")
+        shutil.copy(f"{root}/app/gitsync.py", f"{a}/app/gitsync.py")
+        put(a, "data/a.json", "1")
+        g("add", "-A", d=a); g("commit", "-qm", "1", d=a); g("push", "-q", "origin", "main", d=a)
+        g("clone", "-q", "o.git", "b", d=w)
+        put(a, "main.py", stub % "새코드")
+        put(a, "data/a.json", "2")
+        g("commit", "-qam", "2", d=a); g("push", "-q", "origin", "main", d=a)
+        run = lambda: subprocess.run([sys.executable, "main.py"], cwd=b, env=env,
+                                     capture_output=True, text=True).stdout.strip()
+        assert run() == "새코드 2"          # 옮기고 → 새 코드로 → 최신 데이터
+        assert run() == "새코드 2"          # 이미 최신이면 그대로
+        put(a, "data/a.json", "3")
+        g("commit", "-qam", "3", d=a); g("push", "-q", "origin", "main", d=a)
+        put(b, "data/a.json", "9")
+        g("commit", "-qam", "9", d=b); g("pull", "-q", "--rebase", d=b)
+        assert open(f"{b}/data/a.json").read() == "9"      # 충돌하면 이번 실행 값
+    finally:
+        shutil.rmtree(w, ignore_errors=True)
+    print("OK 대기한 실행: 최신으로 옮겨 재시작 · 저장 충돌은 이번 값으로")
+
+
+def test_audit_rules():
+    """규칙을 하나씩 어긴 조합이 전부 걸러지는가 (v2.74)."""
+    from dataclasses import replace
+    cfg, today = load(), dt.date.today()
+    route = next(x for x in cfg.routes if x.origin == "ICN" and x.destination == "HKG")
+    dep = today + dt.timedelta(days=1)
+    while engine.is_excluded_departure(cfg, dep):
+        dep += dt.timedelta(days=1)
+    ow, rw = cfg.effective_window(route.key, "out"), cfg.effective_window(route.key, "ret")
+    at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    o = {"price": 1, "airline": "Jeju Air", "carrier": "7C", "dep_time": f"{ow[0]:%H:%M}", "arr_time": "12:00", "checked_at": at}
+    b = {**o, "dep_time": f"{rw[0]:%H:%M}", "arr_time": "23:00"}
+    good = engine.Combo(route=route, dep=dep, nights=cfg.trip_nights[0], price=2, out_leg=o, ret_leg=b,
+                        city=engine._seoul_group(cfg, route))
+    assert engine.audit_rules(cfg, [good], today) == ([good], {})
+    sunday = dep + dt.timedelta(days=(6 - dep.weekday()) % 7)
+    old = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=9)).isoformat()
+    for name, c in (("기간", replace(good, dep=today)), ("출발 요일", replace(good, dep=sunday)),
+                    ("박수", replace(good, nights=2)), ("시간대", replace(good, out_leg={**o, "dep_time": "23:30"})),
+                    ("자정 넘김", replace(good, ret_leg={**b, "arr_time": "00:40"})),
+                    ("제외 항공사", replace(good, out_leg={**o, "carrier": "MM"})),
+                    ("오래된 값", replace(good, ret_leg={**b, "checked_at": old}))):
+        ok, bad = engine.audit_rules(cfg, [c, good], today)
+        assert ok == [good] and bad.get(name) == 1, (name, bad)
+    assert all(x.date > today for x in engine.all_legs(cfg, today))
+    print("OK 규칙 자동 점검: 7가지 위반 모두 걸러냄 · 오늘 출발 제외")
 
 
 def test_fill_first():
