@@ -55,8 +55,8 @@ def _gb_ratio(ratios: dict, src: str, new: int, old) -> bool:
     return not (src == "dom" and r < 0.6)
 
 
-def google_browser_legs(cfg, state, todo, stats):
-    """편도 다리를 크롬으로 조회해 state에 기록한다 (v2.72)."""
+def google_browser_legs(cfg, state, todo, stats, reserve_min: float = 26):
+    """편도 다리를 크롬으로 조회해 state에 기록한다 (v2.72). reserve_min: 뒤에 남길 분."""
     from app import gbrowser as GB, tfs as TFS
     from app.search import pick_leg, pop_rejected
     if not GB.prepare():
@@ -95,7 +95,7 @@ def google_browser_legs(cfg, state, todo, stats):
         return True
 
     # 남길 시간: 왕복 확인 12 + 제주(네이버) 10 + 정리 4분
-    st = GB.run(jobs, on_items, (_left_min() - 26) * 60, tabs=cfg.google_tabs,
+    st = GB.run(jobs, on_items, (_left_min() - reserve_min) * 60, tabs=cfg.google_tabs,
                 prefer=state.meta.get("google_method", ""))
     if st.ok:
         state.meta["google_method"] = st.method
@@ -395,7 +395,8 @@ def main() -> int:
     # ---- 구글을 크롬으로 (v2.72) — 요청 방식으로 못 받은 다리 ----
     gb = None
     if cfg.google_browser and (skipped or failed) and os.environ.get("NO_VERIFY") != "1":
-        gb = google_browser_legs(cfg, state, [x for x in legs if x.key not in got_keys], stats)
+        gb_todo = engine.fill_first(cfg, state, [x for x in legs if x.key not in got_keys], today)
+        gb = google_browser_legs(cfg, state, gb_todo, stats)
         if gb.asked:
             attempted, failed = len(got_keys) + gb.asked, gb.asked - gb.ok
             skipped = len(legs) - attempted
@@ -610,6 +611,22 @@ def main() -> int:
             state.meta["naver_intl_since"] = today.isoformat()
             for b in state.baselines.values():
                 b["_seeded"] = today.isoformat()
+
+    # ---- 구글 한 번 더 (v2.73) — 막히는 때는 물결처럼 오간다. 앞에서 거의 못 읽었고
+    # 시간이 남았으면 다시 본다. 사람 확인 화면이 떴던 실행에서는 하지 않는다.
+    if (gb and gb.asked and gb.ok < 20 and not gb.stopped.startswith("중단")
+            and _left_min() > 16 + 6):
+        g2 = google_browser_legs(cfg, state, gb_todo[gb.asked:], stats, reserve_min=16)
+        log.info("구글 두 번째 시도: %d/%d", g2.ok, g2.asked)
+        lr = state.meta.setdefault("last_run", {})
+        lr.update(gb2_asked=g2.asked, gb2_ok=g2.ok, gb2_stopped=g2.stopped, gb2_min=g2.min,
+                  legs=lr.get("legs", 0) + g2.asked, gb_ok=gb.ok + g2.ok,
+                  legs_ok=sum(v[0] for v in stats.values()),
+                  failed=lr.get("failed", 0) + g2.asked - g2.ok,
+                  skipped=max(0, lr.get("skipped", 0) - g2.asked))
+        gb.ok, gb.asked = gb.ok + g2.ok, gb.asked + g2.asked
+        if g2.stopped.startswith("중단"):
+            gb.stopped = g2.stopped
 
     # ---- 판정 & 알림 ----
     combos = engine.build_combos(cfg, state, today)

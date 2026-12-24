@@ -502,6 +502,42 @@ def order_legs(cfg: Settings, state, legs: list[Leg], today: dt.date) -> list[Le
     return out
 
 
+def fill_first(cfg: Settings, state, legs: list[Leg], today: dt.date,
+               per_unit: int = 3) -> list[Leg]:
+    """조합이 하나도 없는 **도시×월**의 다리를 맨 앞으로 (v2.73).
+
+    고정판은 도시마다 달별로 최소 하나를 보여 주기로 했는데, 전체를 도는 데 며칠 걸리는
+    동안 어떤 달은 통째로 비었다(12/24: 마카오 1·2월, 호치민·치앙마이 2월). 가는 편과
+    그 짝(오는 편)을 함께 넣어야 조합이 된다. 20시간 안에 본 것은 다시 앞세우지 않는다.
+    """
+    have = {(c.city, c.dep.strftime("%Y-%m")) for c in build_combos(cfg, state, today)}
+    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=20)).isoformat()
+    by_key = {x.key: x for x in legs}
+
+    def ready(x):
+        e = state.legs.get(x.key) or {}
+        return bool(e.get("price") or e.get("confirmed"))
+    units: dict = {}
+    for x in legs:
+        u = (_seoul_group(cfg, x.route), x.date.strftime("%Y-%m"))
+        if x.direction != "out" or u in have:
+            continue
+        for n in cfg.trip_nights:
+            back = by_key.get(f"{x.route.key}|ret|{(x.date + dt.timedelta(days=n)).isoformat()}")
+            pair = [y for y in (x, back) if y is not None and not ready(y)]
+            if back is not None and pair and all(
+                    (state.legs.get(y.key) or {}).get("tried_at", "") < cut for y in pair):
+                units.setdefault(u, []).append(((x.date.day * 7) % 31, len(pair), n, pair))
+    front: list[Leg] = []
+    for i in range(per_unit):
+        for u, cands in units.items():
+            cands.sort(key=lambda c: c[:3])
+            if i < len(cands):
+                front += [y for y in cands[i][3] if y not in front]
+    seen = {x.key for x in front}
+    return front + [x for x in legs if x.key not in seen]
+
+
 def lap_progress(cfg: Settings, state, today: dt.date) -> tuple[int, int]:
     """한 바퀴 진행도: 최근 신선도 기한 안에 **결과를 확인한** 다리 / 전체 (v2.70)."""
     cut = (dt.datetime.now(dt.timezone.utc)

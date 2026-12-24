@@ -31,13 +31,17 @@ from .gparse import _Airport, _Itinerary, _Segment, _Stamp, extract_payload, par
 log = logging.getLogger(__name__)
 
 SEARCH_URL = "https://www.google.com/travel/flights/search"
-WAIT_SEC = 20                 # 한 페이지에서 결과를 기다리는 시간
+# 12/23~24 실측: 성공 313건이 전부 페이지에 박힌 데이터(inline)였고 중앙값 1.4초. 오래 기다려
+# 살아난 건이 하나도 없는데 허탕마다 8~20초를 썼다 → 빨리 판단한다 (v2.73).
+WAIT_SEC = 8                  # 한 페이지에서 결과를 기다리는 시간
+WAIT_RPC = 12                 # 페이지가 검색을 스스로 부르는 중이면 이만큼
+WAIT_HOME = 3                 # 첫 화면이면 이만큼만
 GAP = (3.0, 5.0)              # 조회 사이 간격 (탭마다)
 COOL = (6, 12, 24, 48)        # 탭이 연속으로 허탕일 때 쉬는 시간
 TRIES = 3                     # 한 건을 최대 몇 번 (실패한 건 맨 뒤로)
 RETRY_AFTER = 180             # 다시 보기까지 최소 간격
 PROBE = 4                     # 실행 방식 하나를 판단하는 건수
-STOP_AFTER, STOP_RATE = 40, 0.10
+STOP_AFTER, STOP_RATE = 24, 0.10
 
 # (이름, playwright 채널). 둘 다 가상 화면에 창을 띄우는 보통 브라우저다.
 METHODS = (("chrome", "chrome"), ("chromium", "chromium"))
@@ -208,7 +212,7 @@ async def read_page(page, job: Job, wait_sec: float = None) -> tuple[list | None
         res = await page.goto(job.url, wait_until="domcontentloaded", timeout=40000)
         if res is not None and res.status in (403, 429):
             raise CheckPage(f"HTTP {res.status}")
-        while time.monotonic() - t0 < wait_sec:
+        while time.monotonic() - t0 < (max(wait_sec, WAIT_RPC) if seen["rpc"] else wait_sec):
             if "/sorry/" in page.url:
                 raise CheckPage("사람 확인 화면")
             for src in ("inline", "rpc"):
@@ -226,9 +230,11 @@ async def read_page(page, job: Job, wait_sec: float = None) -> tuple[list | None
                 if it:
                     return it, "dom", info
             # 첫 화면이 떴고 검색도 안 불렀으면 더 기다려도 소용없다
-            if (time.monotonic() - t0 > min(8, wait_sec / 2) and not n and not seen["rpc"]
+            if (time.monotonic() - t0 > min(WAIT_HOME, wait_sec / 2) and not n and not seen["rpc"]
                     and str(info.get("title", "")).startswith("Find Cheap Flights")):
                 return None, "첫 화면", info
+            if not n and "something went wrong" in str(info.get("text", "")):
+                return None, "구글 화면 오류", info
             await asyncio.sleep(0.5)
         if "/sgsync" in page.url:
             return None, "확인 중 화면", info
@@ -319,6 +325,8 @@ async def _run(jobs: list[Job], on_items: Callable, budget_sec: float, tabs: int
         try:
             # 방식 고르기: 몇 건씩 해 보고 되는 쪽으로. 지난번에 되던 것부터
             for name, ch in order:
+                if opened and ch == "chromium":
+                    break           # 크롬이 떴으면 충분하다. chromium은 12건 중 0건이었다 (v2.73)
                 try:
                     br, ctx = await _open(pw, ch, headless)
                     if setup:
@@ -405,6 +413,24 @@ def run(jobs: list[Job], on_items: Callable, budget_sec: float, *, tabs: int = 2
 
 
 def prepare() -> bool:
-    """playwright와 가상 화면 준비. 크롬 자체는 GitHub 서버에 이미 있다."""
+    """playwright와 가상 화면 준비.
+
+    GitHub 서버엔 크롬이 이미 있어 playwright 꾸러미만 있으면 된다. v2.72는 chromium까지
+    내려받느라 실행마다 5분 넘게 썼다(12/23~24 실측) → 크롬이 없을 때만 받는다 (v2.73).
+    """
+    import shutil
+    import subprocess
+    import sys
     from . import naver_browser_probe as PB
-    return PB._ensure_playwright() and bool(PB._start_display())
+    if shutil.which("google-chrome"):
+        try:
+            import playwright  # noqa: F401
+            ok = True
+        except ImportError:
+            ok = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "playwright"],
+                                capture_output=True, text=True).returncode == 0
+            import importlib
+            importlib.invalidate_caches()
+    else:
+        ok = PB._ensure_playwright()
+    return ok and bool(PB._start_display())

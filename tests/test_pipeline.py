@@ -187,6 +187,7 @@ def main():
     test_crash_is_saved()
     test_naver_intl()
     test_google_browser_reading()
+    test_fill_first()
     test_unsure_keeps_price_and_order()
 
     print("\n=== 전체 통과 ===")
@@ -2872,6 +2873,31 @@ def test_google_browser_reading():
     assert r["dom"] == [0.5]
     assert "/travel/flights/search?tfs=" in GB.search_url("abc")
     print("OK 구글 크롬 읽기: 세 경로 · 노선·날짜 대조 · 익일·제외 항공사 · 절반값 방지")
+
+
+def test_fill_first():
+    """조합이 없는 도시×월의 가는 편·오는 편 짝이 맨 앞으로 (v2.73)."""
+    cfg, today = load(), dt.date.today()
+    st = State.__new__(State)
+    st.legs, st.meta, st.naver_legs, st.rt_prices, st.naver_rt = {}, {}, {}, {}, {}
+    legs = [x for x in engine.all_legs(cfg, today)]
+    out = engine.fill_first(cfg, st, legs, today)
+    assert sorted(x.key for x in out) == sorted(x.key for x in legs)       # 빠지거나 겹치지 않는다
+    keys = {x.key for x in out[:12]}
+    a = out[0]
+    assert a.direction == "out" and any(
+        f"{a.route.key}|ret|{(a.date + dt.timedelta(days=n)).isoformat()}" in keys for n in cfg.trip_nights)
+    unit = (engine._seoul_group(cfg, a.route), a.date.strftime("%Y-%m"))
+    # 그 도시×월에 조합이 생기면 더는 앞세우지 않는다
+    for x in out[:2]:
+        st.record_leg(x.key, price=300_000, airline="Jeju Air",
+                      dep_time="09:00" if x.direction == "out" else "16:00", arr_time="20:00", carrier="7C")
+    assert any((c.city, c.dep.strftime("%Y-%m")) == unit for c in engine.build_combos(cfg, st, today))
+    out2 = engine.fill_first(cfg, st, legs, today)
+    n_units = len({(engine._seoul_group(cfg, x.route), x.date.strftime("%Y-%m")) for x in legs})
+    assert unit not in {(engine._seoul_group(cfg, x.route), x.date.strftime("%Y-%m"))
+                        for x in out2[:n_units] if x.direction == "out"}
+    print("OK 빈 도시×월 먼저: 짝으로 앞세움 · 채워지면 뒤로")
 
 
 def test_unsure_keeps_price_and_order():

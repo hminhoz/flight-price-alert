@@ -85,7 +85,7 @@ class Settings:
     naver_rt_fresh_days: int = 5   # 그 값을 며칠까지 믿을지
     search_budget_min: int = 30    # 편도 검색 시간 상한(분) (v2.65)  # 빈 구간 경고에서 뺄 노선(운휴 확인)
     concurrency: int = 3
-    leg_freshness_days: int = 3  # 콤보 계산 시 다리(leg) 가격의 최대 허용 나이
+    leg_freshness_days: int = 5  # 콤보 계산 시 다리(leg) 가격의 최대 허용 나이
 
     # 노선별 시간창 override: {route_key: {"out": (lo, hi), "ret": (lo, hi)}}
     route_windows: dict = field(default_factory=dict, repr=False)
