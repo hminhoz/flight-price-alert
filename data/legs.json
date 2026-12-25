@@ -8160,7 +8160,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-25T11:07:18+00:00"
  },
  "ICN-DMK|out|2026-12-30": {
   "airline": "",
@@ -8309,6 +8310,11 @@
   "history": {},
   "off_window": false,
   "price": null
+ },
+ "ICN-DMK|out|2027-01-30": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-25T11:07:18+00:00"
  },
  "ICN-DMK|ret|2026-12-26": {
   "airline": "",
@@ -8501,6 +8507,11 @@
   "history": {},
   "off_window": false,
   "price": null
+ },
+ "ICN-DMK|ret|2027-01-30": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-25T11:08:22+00:00"
  },
  "ICN-DMK|ret|2027-02-21": {
   "airline": "",
@@ -15969,7 +15980,8 @@
    "2026-12-14": 723909
   },
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-25T11:08:22+00:00"
  },
  "ICN-MYJ|ret|2026-12-30": {
   "airline": "",
