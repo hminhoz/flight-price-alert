@@ -8729,6 +8729,11 @@
   "price": null,
   "tried_at": "2026-12-25T23:13:51+00:00"
  },
+ "ICN-DMK|out|2027-02-05": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-26T10:39:05+00:00"
+ },
  "ICN-DMK|ret|2026-12-26": {
   "airline": "",
   "arr_time": "",
@@ -13107,7 +13112,8 @@
    "2026-12-22": 480961
   },
   "off_window": false,
-  "price": 480961
+  "price": 480961,
+  "tried_at": "2026-12-26T10:39:05+00:00"
  },
  "ICN-HKG|ret|2027-01-17": {
   "airline": "",
@@ -14708,9 +14714,18 @@
   "tried_at": "2026-12-25T18:13:57+00:00"
  },
  "ICN-KOJ|out|2027-01-16": {
-  "history": {},
-  "price": null,
-  "tried_at": "2026-12-22T17:39:54+00:00"
+  "airline": "Jeju Air",
+  "arr_time": "14:15",
+  "carrier": "7C",
+  "checked_at": "2026-12-26T10:57:57+00:00",
+  "confirmed": true,
+  "dep_time": "12:40",
+  "history": {
+   "2026-12-26": 617800
+  },
+  "off_window": false,
+  "price": 617800,
+  "tried_at": "2026-12-26T10:57:57+00:00"
  },
  "ICN-KOJ|out|2027-01-20": {
   "history": {},
@@ -15701,6 +15716,11 @@
   "off_window": false,
   "price": 379200,
   "tried_at": "2026-12-24T18:10:15+00:00"
+ },
+ "ICN-MFM|out|2027-02-05": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-26T10:38:03+00:00"
  },
  "ICN-MFM|out|2027-02-06": {
   "airline": "Jeju Air",
@@ -19867,7 +19887,8 @@
    "2026-12-22": 878400
   },
   "off_window": false,
-  "price": 878400
+  "price": 878400,
+  "tried_at": "2026-12-26T10:38:03+00:00"
  },
  "ICN-OKA|out|2027-01-20": {
   "airline": "",
