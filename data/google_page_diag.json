@@ -1,10 +1,10 @@
 {
- "at": "2026-12-26T20:39:02+00:00",
+ "at": "2026-12-27T00:16:19+00:00",
  "pages": [
   {
    "status": 200,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMDYoAGoFEgNJQ05yBRIDRE1LQgIBAUgBmAEC&hl=en-US&curr=KRW",
-   "len": 1844916,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDItMDcoAGoFEgNETUtyBRIDSUNOQgIBAUgBmAEC&hl=en-US&curr=KRW",
+   "len": 1791558,
    "title": "Find Cheap Flights Worldwide &amp; Book Your Ticket - Google Flights",
    "script_classes": [
     "ds:0",
@@ -62,186 +62,14 @@
        "str"
       ],
       [
-       3,
-       [
-        19
-       ],
+       1,
        [
         9
-       ],
-       [
-        10
        ]
       ]
      ],
-     "code_paths": [
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        0,
-        29
-       ],
-       "LAX"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        0,
-        49
-       ],
-       "ORD"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        1,
-        29
-       ],
-       "LAS"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        1,
-        49
-       ],
-       "ORD"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        2,
-        29
-       ],
-       "SFO"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        2,
-        49
-       ],
-       "ORD"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        0,
-        29
-       ],
-       "LAS"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        0,
-        49
-       ],
-       "DFW"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        1,
-        29
-       ],
-       "LAX"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        1,
-        49
-       ],
-       "DFW"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        2,
-        29
-       ],
-       "DEN"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        2,
-        49
-       ],
-       "DFW"
-      ]
-     ],
-     "ancestor": {
-      "path": [
-       1,
-       0,
-       18,
-       0,
-       0
-      ],
-      "json": "[[[\"2027-02-18\", \"2027-02-24\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"F9\", \"Frontier\", 0, 290, null, null, null, null, [[\"/m/030qb3t\", 4], \"Los Angeles\", [null, null, [[\"https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQMhH-5QLR4jl_J2o7PabGb4KFh84-Y6erZfvzPYPvg8mrgdHia6ApCCF5jQkXDOcg62zKbPH-tNvuzdEci0hsQfGSrPeRB7G6qEdjdLw\"]]], [34.0549076, -118.242643]], null, null, [[null, 133276], \"CjRITDZfcks5d2I5VUVBTWdvM2dCRy0tLS0tLS0tLXZ0bnoxM0FBQUFBR3N3STZzRlROdDRBEkVjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wMzBxYjN0LU9SRC1MQVgtMC0yMDI3LTAyLTE4LTIwMjctMDItMjQaCwickQgQABoDS1JXOC9wjE4=\"], null, \"LAX\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"ORD\"], [\"2027-02-22\", \"2027-03-03\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"F9\", \"Frontier\", 1, 1079, null, null, null, null, [[\"/m/0cv3w\", 4], \"Las Vegas\", [null, null, [[\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiX2UPfdX9mgDQf_1EB8twX7tfj7FgOdBaxw0tf8ZDFHCeybwmh59liIZlGhLiZUGsZTzWOIOcsviEkj0EcArt4srl74uh5I6PE-s0Ig\"]]], [36.171563, -115.1391009]], null, null, [[null, 198287], \"CjRITDZfcks5d2I5VUVBTWdvM2dCRy0tLS0tLS0tLXZ0bnoxM0FBQUFBR3N3STZzRlROdDRBEkNjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wY3Yzdy1PUkQtTEFTLTEtMjAyNy0wMi0yMi0yMDI3LTAzLTAzGgsIj40MEAAaA0tSVzgvcJh0\"], null, \"LAS\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"ORD\"], [\"2027-02-22\", \"2027-03-02\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"F9\", \"Frontier\", 1, 1415, null, null, null, null, [[\"/m/0d6lp\", 4], \"San Francisco\", [null, null, [[\"https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQBOfnh8dX81gWcPhJ5MUWqOBz1GhVHY3RgkjY8inhDyE48m11wv2IMnKkFU7PS0P9AFNrWwRCU6tzU9mGWM0q7xwlpTRGi7nKZc5neJw\"]]], [37.7749295, -122.4194155]], null, null, [[null, 192954], \"CjRITDZfcks5d2I5VUVBTWdvM2dCRy0tLS0tLS0tLXZ0bnoxM0FBQUFBR3N3STZzRlROdDRBEkNjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wZDZscC1PUkQtU0ZPLTEtMjAyNy0wMi0yMi0yMDI3LTAzLTAyGgsIuuMLEAAaA0tSVzgvcIhx\"], null, \"SFO\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"ORD\"]], [[\"/m/01_d4\", 4], \"Chicago\", [null, null, [[\"https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSEbkaNUzwDH9FM3-PewYxnCB3CbPXibkrSgyOk8qfGMoW8E5M_MeyOLSjaZt68Qs04ihcCPDR9G-LejxcW0S8QfQSpjOLmjuYx6MH7Mw\"]]], [41.88325, -87.6323879]]]"
-     }
+     "code_paths": [],
+     "ancestor": null
     },
     "ds:2": {
      "shape": [
@@ -253,12 +81,12 @@
    },
    "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s",
    "kind": "빈 결과",
-   "payload": "[[None, None, 0, 'qyMwa4_gE-Ky3ugPoczI4Q8'], [[18, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, [[[[['2027-02-18', '2027-02-24', None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'F9', 'Frontier', 0, 290, None, None, None, None, [['/m/030qb3t', 4], 'Los Angeles', [None, None, [['https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQMhH-5QLR4jl_J2o7PabGb4KFh84-Y6erZfvzPYPvg8mrgdHia6ApCCF5jQkXDOcg62zKbPH-tNvuzdEci0hsQfGSrPeRB7G6qEdjdLw']]], [34.0549076, -118.242643]], None, None, [[None, 133276], 'CjRITDZfcks5d2I5VUVBTWdvM2dCRy0tLS0tLS0tLXZ0bnoxM0FBQUFBR3N3STZzRlROdDRBEkVjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wMzBxYjN0LU9SRC1MQVgtMC0yMDI3LTAyLTE4LTIwMjctMDItMjQaCwickQgQABoDS1JXOC9wjE4='], None, 'LAX', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'ORD'], ['2027-02-22', '2027-03-03', None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'F9', 'Frontier', 1, 1079, None, None, None, None, [['/m/0cv3w', 4], 'Las Vegas', [None, None, [['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiX2UPfdX9mgDQf_1EB8twX7tfj7FgOdBaxw0tf8ZDFHCeybwmh59liIZlGhLiZUGsZTzWOIOcsviEkj0EcArt4srl74uh5I6PE-s0Ig']]], [36.171563, -115.1391009]], None, None, [[None, 198287], 'CjRITDZfcks5d2I5VUVBTWdvM2dCRy0tLS0tLS0tLXZ0bnoxM0FBQUFBR3N3STZzRlROdDRBEkNjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wY3Yzdy1PUkQtTEFTLTEtMjAyNy0"
+   "payload": "[[None, None, 0, 'jFYwa-KgL9jnr8oPjtrI2Qw'], [[8, None, None, None, None, None, None, None, [None, None, None, None, None, None, None, [8, 9, 10, 11, 12]]]]]"
   },
   {
    "status": 200,
-   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMTcoAGoFEgNCS0tyBRIDSUNOQgIBAUgBmAEC&hl=en-US&curr=KRW",
-   "len": 1856066,
+   "url": "https://www.google.com/travel/flights/search?tfs=GhwSCjIwMjctMDEtMTcoAGoFEgNNWUpyBRIDSUNOQgIBAUgBmAEC&hl=en-US&curr=KRW",
+   "len": 1802936,
    "title": "Find Cheap Flights Worldwide &amp; Book Your Ticket - Google Flights",
    "script_classes": [
     "ds:0",
@@ -316,186 +144,14 @@
        "str"
       ],
       [
-       3,
-       [
-        19
-       ],
+       1,
        [
         9
-       ],
-       [
-        10
        ]
       ]
      ],
-     "code_paths": [
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        0,
-        29
-       ],
-       "LAX"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        0,
-        49
-       ],
-       "ORD"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        1,
-        29
-       ],
-       "LAS"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        1,
-        49
-       ],
-       "ORD"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        2,
-        29
-       ],
-       "SFO"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        0,
-        0,
-        2,
-        49
-       ],
-       "ORD"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        0,
-        29
-       ],
-       "LAS"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        0,
-        49
-       ],
-       "DFW"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        1,
-        29
-       ],
-       "LAX"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        1,
-        49
-       ],
-       "DFW"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        2,
-        29
-       ],
-       "DEN"
-      ],
-      [
-       [
-        1,
-        0,
-        18,
-        0,
-        1,
-        0,
-        2,
-        49
-       ],
-       "DFW"
-      ]
-     ],
-     "ancestor": {
-      "path": [
-       1,
-       0,
-       18,
-       0,
-       0
-      ],
-      "json": "[[[\"2027-02-18\", \"2027-02-24\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"F9\", \"Frontier\", 0, 290, null, null, null, null, [[\"/m/030qb3t\", 4], \"Los Angeles\", [null, null, [[\"https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQMhH-5QLR4jl_J2o7PabGb4KFh84-Y6erZfvzPYPvg8mrgdHia6ApCCF5jQkXDOcg62zKbPH-tNvuzdEci0hsQfGSrPeRB7G6qEdjdLw\"]]], [34.0549076, -118.242643]], null, null, [[null, 133276], \"CjRIcnE4cE1PSkVLYzhBRnEwcEFCRy0tLS0tLS0tLXlpcHIxNkFBQUFBR3N3STYwQUV2MVVBEkVjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wMzBxYjN0LU9SRC1MQVgtMC0yMDI3LTAyLTE4LTIwMjctMDItMjQaCwickQgQABoDS1JXOC9wjE4=\"], null, \"LAX\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"ORD\"], [\"2027-02-22\", \"2027-03-03\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"F9\", \"Frontier\", 1, 1079, null, null, null, null, [[\"/m/0cv3w\", 4], \"Las Vegas\", [null, null, [[\"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiX2UPfdX9mgDQf_1EB8twX7tfj7FgOdBaxw0tf8ZDFHCeybwmh59liIZlGhLiZUGsZTzWOIOcsviEkj0EcArt4srl74uh5I6PE-s0Ig\"]]], [36.171563, -115.1391009]], null, null, [[null, 198287], \"CjRIcnE4cE1PSkVLYzhBRnEwcEFCRy0tLS0tLS0tLXlpcHIxNkFBQUFBR3N3STYwQUV2MVVBEkNjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wY3Yzdy1PUkQtTEFTLTEtMjAyNy0wMi0yMi0yMDI3LTAzLTAzGgsIj40MEAAaA0tSVzgvcJh0\"], null, \"LAS\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"ORD\"], [\"2027-02-22\", \"2027-03-02\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"F9\", \"Frontier\", 1, 1415, null, null, null, null, [[\"/m/0d6lp\", 4], \"San Francisco\", [null, null, [[\"https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQBOfnh8dX81gWcPhJ5MUWqOBz1GhVHY3RgkjY8inhDyE48m11wv2IMnKkFU7PS0P9AFNrWwRCU6tzU9mGWM0q7xwlpTRGi7nKZc5neJw\"]]], [37.7749295, -122.4194155]], null, null, [[null, 192954], \"CjRIcnE4cE1PSkVLYzhBRnEwcEFCRy0tLS0tLS0tLXlpcHIxNkFBQUFBR3N3STYwQUV2MVVBEkNjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wZDZscC1PUkQtU0ZPLTEtMjAyNy0wMi0yMi0yMDI3LTAzLTAyGgsIuuMLEAAaA0tSVzgvcIhx\"], null, \"SFO\", null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, \"ORD\"]], [[\"/m/01_d4\", 4], \"Chicago\", [null, null, [[\"https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSEbkaNUzwDH9FM3-PewYxnCB3CbPXibkrSgyOk8qfGMoW8E5M_MeyOLSjaZt68Qs04ihcCPDR9G-LejxcW0S8QfQSpjOLmjuYx6MH7Mw\"]]], [41.88325, -87.6323879]]]"
-     }
+     "code_paths": [],
+     "ancestor": null
     },
     "ds:2": {
      "shape": [
@@ -507,7 +163,7 @@
    },
    "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content\"><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"color-scheme\" content=\"light dark\"><meta name=\"google-site-verification\" content=\"sxp7zFOFUzk09RdlFhuH2SoCn5nOkXgomiLeLIQ48p0\"><meta name=\"google-site-verification\" content=\"uceYfkdbu7tdKGywiwSr1p0cIbqdYOwMDkNq5jVFwMA\"><meta name=\"google-site-verification\" content=\"O5G3B9VUIil1GEVlPw3BfdeYn_kZeNd_6rsDolHah5w\"><meta name=\"google-site-verification\" content=\"hU5-JhTB7DyiEACObYa4GcZxXOTY5FykMqegq9lCAqA\"><meta name=\"application-name\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-title\" content=\"Google Flights\"><meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\"><meta name=\"msapplication-tap-highlight\" content=\"no\"><link rel=\"preconnect\" href=\"//lh3.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh4.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh5.googleusercontent.com\"><link rel=\"preconnect\" href=\"//lh6.googleusercontent.com\"><link rel=\"manifest\" crossorigin=\"use-credentials\" href=\"_/FlightsFrontendUi/flights_manifest.json\"><link rel=\"home\" href=\"/travel/flights?source=hsi3&amp;lfhs=2\"><link rel=\"msapplication-s",
    "kind": "빈 결과",
-   "payload": "[[None, None, 0, 'rCMwa8f3PP_1y-8Pj-rF8Ao'], [[18, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, [[[[['2027-02-18', '2027-02-24', None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'F9', 'Frontier', 0, 290, None, None, None, None, [['/m/030qb3t', 4], 'Los Angeles', [None, None, [['https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQMhH-5QLR4jl_J2o7PabGb4KFh84-Y6erZfvzPYPvg8mrgdHia6ApCCF5jQkXDOcg62zKbPH-tNvuzdEci0hsQfGSrPeRB7G6qEdjdLw']]], [34.0549076, -118.242643]], None, None, [[None, 133276], 'CjRIcnE4cE1PSkVLYzhBRnEwcEFCRy0tLS0tLS0tLXlpcHIxNkFBQUFBR3N3STYwQUV2MVVBEkVjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wMzBxYjN0LU9SRC1MQVgtMC0yMDI3LTAyLTE4LTIwMjctMDItMjQaCwickQgQABoDS1JXOC9wjE4='], None, 'LAX', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'ORD'], ['2027-02-22', '2027-03-03', None, None, None, None, None, None, None, None, None, None, None, None, None, None, 'F9', 'Frontier', 1, 1079, None, None, None, None, [['/m/0cv3w', 4], 'Las Vegas', [None, None, [['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiX2UPfdX9mgDQf_1EB8twX7tfj7FgOdBaxw0tf8ZDFHCeybwmh59liIZlGhLiZUGsZTzWOIOcsviEkj0EcArt4srl74uh5I6PE-s0Ig']]], [36.171563, -115.1391009]], None, None, [[None, 198287], 'CjRIcnE4cE1PSkVLYzhBRnEwcEFCRy0tLS0tLS0tLXlpcHIxNkFBQUFBR3N3STYwQUV2MVVBEkNjaGVhcGVzdFJvdW5kVHJpcC0vbS8wMV9kNC0vbS8wY3Yzdy1PUkQtTEFTLTEtMjAyNy0"
+   "payload": "[[None, None, 0, 'jlYwa7zvEv6tr8oP75uGgQQ'], [[8, None, None, None, None, None, None, None, [None, None, None, None, None, None, None, [8, 9, 10, 11, 12]]]]]"
   }
  ]
 }

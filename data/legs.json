@@ -4393,6 +4393,20 @@
   "price": 545594,
   "tried_at": "2026-12-26T21:13:53+00:00"
  },
+ "GMP-TSA|ret|2027-02-22": {
+  "airline": "Trinity Airways",
+  "arr_time": "17:30",
+  "carrier": "TW",
+  "checked_at": "2026-12-27T00:38:20+00:00",
+  "confirmed": true,
+  "dep_time": "14:05",
+  "history": {
+   "2026-12-27": 626422
+  },
+  "off_window": false,
+  "price": 626422,
+  "tried_at": "2026-12-27T00:38:20+00:00"
+ },
  "GMP-TSA|ret|2027-02-28": {
   "airline": "Trinity Airways",
   "arr_time": "17:30",
@@ -9000,6 +9014,16 @@
   "price": null,
   "tried_at": "2026-12-26T20:30:43+00:00"
  },
+ "ICN-DMK|ret|2027-02-07": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-27T00:06:40+00:00"
+ },
+ "ICN-DMK|ret|2027-02-08": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-27T00:07:02+00:00"
+ },
  "ICN-DMK|ret|2027-02-21": {
   "airline": "",
   "arr_time": "",
@@ -13096,7 +13120,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-27T00:07:44+00:00"
  },
  "ICN-HKG|ret|2027-01-18": {
   "history": {},
@@ -15163,7 +15188,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-27T00:07:02+00:00"
  },
  "ICN-KOJ|ret|2027-01-18": {
   "history": {},
@@ -17227,7 +17253,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-27T00:06:40+00:00"
  },
  "ICN-MYJ|ret|2027-01-18": {
   "airline": "",
@@ -20798,6 +20825,11 @@
    "16:50"
   ],
   "tried_at": "2026-12-24T18:18:05+00:00"
+ },
+ "ICN-OKA|ret|2027-02-09": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-27T00:07:44+00:00"
  },
  "ICN-OKA|ret|2027-02-10": {
   "airline": "Korean Air",
