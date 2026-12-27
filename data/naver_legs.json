@@ -323,15 +323,6 @@
   "seat": "할인석",
   "source": "naver"
  },
- "GMP-CJU|ret|2026-12-27": {
-  "airline": "이스타항공",
-  "at": "2026-12-26T10:48:52+00:00",
-  "card_cond": true,
-  "dep_time": "21:10",
-  "price": 272400,
-  "seat": "일반석",
-  "source": "naver"
- },
  "GMP-CJU|ret|2026-12-28": {
   "airline": "제주항공",
   "at": "2026-12-25T11:11:05+00:00",
@@ -549,11 +540,11 @@
   "source": "naver"
  },
  "GMP-CJU|ret|2027-01-21": {
-  "airline": "제주항공",
-  "at": "2026-12-24T11:20:32+00:00",
+  "airline": "파라타항공",
+  "at": "2026-12-27T19:21:23+00:00",
   "card_cond": false,
-  "dep_time": "21:20",
-  "price": 59200,
+  "dep_time": "21:10",
+  "price": 66200,
   "seat": "특가석",
   "source": "naver"
  },
