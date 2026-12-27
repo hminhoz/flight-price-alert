@@ -1905,7 +1905,8 @@
   "dep_time": "",
   "history": {},
   "off_window": false,
-  "price": null
+  "price": null,
+  "tried_at": "2026-12-27T23:17:56+00:00"
  },
  "GMP-HND|ret|2027-01-19": {
   "history": {},
@@ -6746,6 +6747,20 @@
   "price": 788496,
   "tried_at": "2026-12-27T14:33:51+00:00"
  },
+ "ICN-CNX|ret|2027-02-28": {
+  "airline": "Trinity Airways",
+  "arr_time": "04:30",
+  "carrier": "TW",
+  "checked_at": "2026-12-27T23:37:08+00:00",
+  "confirmed": true,
+  "dep_time": "21:25",
+  "history": {
+   "2026-12-27": 843526
+  },
+  "off_window": false,
+  "price": 843526,
+  "tried_at": "2026-12-27T23:37:08+00:00"
+ },
  "ICN-CTS|out|2026-12-30": {
   "airline": "Air Premia",
   "arr_time": "12:20",
@@ -7304,14 +7319,18 @@
   "tried_at": "2026-12-26T21:10:04+00:00"
  },
  "ICN-CTS|ret|2027-01-03": {
-  "airline": "",
-  "arr_time": "",
-  "carrier": "",
-  "checked_at": "2026-12-22T14:02:00+00:00",
-  "dep_time": "",
-  "history": {},
+  "airline": "Trinity Airways",
+  "arr_time": "18:10",
+  "carrier": "TW",
+  "checked_at": "2026-12-27T23:25:16+00:00",
+  "confirmed": true,
+  "dep_time": "14:40",
+  "history": {
+   "2026-12-27": 946454
+  },
   "off_window": false,
-  "price": null
+  "price": 946454,
+  "tried_at": "2026-12-27T23:25:16+00:00"
  },
  "ICN-CTS|ret|2027-01-04": {
   "airline": "Trinity Airways",
@@ -9168,6 +9187,16 @@
   "history": {},
   "price": null,
   "tried_at": "2026-12-27T19:11:37+00:00"
+ },
+ "ICN-DMK|out|2027-02-12": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-27T23:16:54+00:00"
+ },
+ "ICN-DMK|out|2027-02-13": {
+  "history": {},
+  "price": null,
+  "tried_at": "2026-12-27T23:17:56+00:00"
  },
  "ICN-DMK|ret|2026-12-28": {
   "airline": "",
@@ -13968,6 +13997,20 @@
   "off_window": false,
   "price": 349372,
   "tried_at": "2026-12-27T14:32:58+00:00"
+ },
+ "ICN-HKG|ret|2027-02-28": {
+  "airline": "Hong Kong Express",
+  "arr_time": "21:05",
+  "carrier": "UO",
+  "checked_at": "2026-12-27T23:36:14+00:00",
+  "confirmed": true,
+  "dep_time": "16:40",
+  "history": {
+   "2026-12-27": 396998
+  },
+  "off_window": false,
+  "price": 396998,
+  "tried_at": "2026-12-27T23:36:14+00:00"
  },
  "ICN-KIX|out|2026-12-30": {
   "airline": "Air Busan",
@@ -22561,7 +22604,8 @@
    "2026-12-22": 720272
   },
   "off_window": false,
-  "price": 720272
+  "price": 720272,
+  "tried_at": "2026-12-27T23:16:54+00:00"
  },
  "ICN-SGN|ret|2027-01-19": {
   "history": {},
@@ -24064,5 +24108,19 @@
   "off_window": false,
   "price": 363649,
   "tried_at": "2026-12-27T14:33:33+00:00"
+ },
+ "ICN-TPE|ret|2027-02-28": {
+  "airline": "Tigerair Taiwan",
+  "arr_time": "23:30",
+  "carrier": "IT",
+  "checked_at": "2026-12-27T23:36:42+00:00",
+  "confirmed": true,
+  "dep_time": "20:00",
+  "history": {
+   "2026-12-27": 444477
+  },
+  "off_window": false,
+  "price": 444477,
+  "tried_at": "2026-12-27T23:36:42+00:00"
  }
 }
