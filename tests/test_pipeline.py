@@ -187,6 +187,8 @@ def main():
     test_crash_is_saved()
     test_naver_intl()
     test_google_browser_reading()
+    test_google_waits_until_open()
+    test_no_false_failure_alert()
     test_gitsync()
     test_audit_rules()
     test_fill_first()
@@ -1142,8 +1144,30 @@ def test_live_board():
     big = [mk(r, d, 300_000 + i * 7000 + d * 100)
            for i, r in enumerate(cfg.routes) for d in range(1, 15)]
     parts = format_board(cfg, big, "07/26 14:07", dt.date(2026, 8, 1))
+    from app import notify as N
+    n_city = len({engine._seoul_group(cfg, r) for r in cfg.routes})
+    assert len(parts) == -(-n_city // N.BOARD_CITIES), (len(parts), n_city)    # 도시 2개씩 (v2.77)
     for pm in parts:
-        assert len(pm) < TELEGRAM_LIMIT, f"한 통이 {len(pm)}자로 제한을 넘었다"
+        assert N.visible_len(pm) < TELEGRAM_LIMIT and len(pm) < 10_000, (N.visible_len(pm), len(pm))
+    # 가격이 달라져도 통 수는 그대로 → 지우고 다시 보내는 일이 없다
+    few = format_board(cfg, [c for c in big if c.dep.day < 3], "07/26 14:07", dt.date(2026, 8, 1))
+    assert len(few) == len(parts)
+    # 거절되면 돌아갈 예전 묶음: 원문까지 4096자 안
+    for pm in format_board(cfg, big, "07/26 14:07", dt.date(2026, 8, 1), narrow=True):
+        assert len(pm) < TELEGRAM_LIMIT
+    assert N.visible_len('<a href="https://x.y/zzz">가나</a> &amp; <b>1</b>') == 6
+    from types import SimpleNamespace as NS
+    keep = N.requests.post
+    try:
+        N.requests.post = lambda *a, **k: NS(status_code=400, text='{"description":"Bad Request: ENTITIES_TOO_LONG"}')
+        N.REJECTED_LONG.clear()
+        N._post("t", "sendMessage", {"text": "가" * 5000})
+        assert N.REJECTED_LONG == ["sendMessage"]
+        N._post("t", "sendMessage", {"text": "짧음"})
+        assert len(N.REJECTED_LONG) == 1
+    finally:
+        N.requests.post = keep
+        N.REJECTED_LONG.clear()
     board = "\n".join(parts)
 
     # v1.98: **모든 날짜에 링크**. 그래서 여러 통으로 나눈다.
@@ -2269,8 +2293,11 @@ def test_board_grouped_by_country():
     assert text.index("🇰🇷 국내") < text.index("🇯🇵 일본") < text.index("🇻🇳 베트남") < text.index("🇹🇭 태국")
     # 일본 안에서는 싼 오사카가 후쿠오카보다 먼저
     assert text.index("오사카") < text.index("후쿠오카"), text
-    # 나라 줄은 나라의 첫 도시 앞에 한 번만 (오사카·후쿠오카 사이엔 없다)
-    assert text.count("🇯🇵 일본") == 1, text
+    # 나라 줄은 **한 통 안에서** 한 번만. 다음 통으로 넘어가면 다시 붙는다 (v2.77 도시 2개씩)
+    parts = format_board(cfg, combos, "x")
+    assert len(parts) == 3 and all(m.count("🇯🇵 일본") <= 1 for m in parts), text
+    same = format_board(cfg, [c for c in combos if c.route.destination in ("FUK", "KIX")], "x")
+    assert len(same) == 1 and same[0].count("🇯🇵 일본") == 1
 
     # 통을 넘어가면 다음 통 첫머리에 나라 줄을 다시 붙인다
     big = "x" * 3000
@@ -2875,6 +2902,84 @@ def test_google_browser_reading():
     assert r["dom"] == [0.5]
     assert "/travel/flights/search?tfs=" in GB.search_url("abc")
     print("OK 구글 크롬 읽기: 세 경로 · 노선·날짜 대조 · 익일·제외 항공사 · 절반값 방지")
+
+
+def test_google_waits_until_open():
+    """닫혀 있으면 한 탭으로 드문드문, 열리면 두 탭으로, 다시 닫히면 다시 기다린다 (v2.76)."""
+    import asyncio, types
+    from app import gbrowser as GB
+    keep = {k: getattr(GB, k) for k in ("read_page", "_open", "GAP", "CLOSED_GAP", "WAIT_SEC", "IDLE")}
+    mods = {k: sys.modules.get(k) for k in ("playwright", "playwright.async_api")}
+
+    class PW:
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a): pass
+    fake = types.ModuleType("playwright.async_api")
+    fake.async_playwright = PW
+    sys.modules["playwright"], sys.modules["playwright.async_api"] = types.ModuleType("playwright"), fake
+    live = {"now": 0, "max_closed": 0, "max_open": 0, "n": 0}
+
+    class Ctx:
+        async def new_page(self): return types.SimpleNamespace(url="")
+
+    class Br:
+        async def close(self): pass
+
+    async def op(*a): return Br(), Ctx()
+
+    async def rp(page, job, wait_sec=None):
+        live["n"] += 1
+        opened = 31 <= live["n"] <= 90          # 앞 30쪽은 닫힘 → 60쪽 열림 → 닫힘
+        live["now"] += 1
+        await asyncio.sleep(0.002)
+        k = "max_open" if 40 <= live["n"] <= 85 else "max_closed" if live["n"] <= 30 else None
+        if k:
+            live[k] = max(live[k], live["now"])
+        live["now"] -= 1
+        if live["n"] == 140:
+            raise GB.CheckPage("사람 확인 화면")
+        return ([1], "inline", {}) if opened else (None, "첫 화면", {})
+    try:
+        GB.read_page, GB._open, GB.GAP, GB.CLOSED_GAP, GB.WAIT_SEC, GB.IDLE = rp, op, (0, 0), (0.001,), 1, 0.0005
+        st = GB.run([GB.Job(str(i), "u", "A", "B", "d") for i in range(300)], lambda *a: True, 60, tabs=2)
+    finally:
+        for k, v in keep.items():
+            setattr(GB, k, v)
+        for k, v in mods.items():
+            if v is None:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+    assert st.ok == 60, st.as_meta()                  # 30쪽 허탕에도 포기하지 않았다
+    assert [p[1] for p in st.phases] == ["닫힘", "열림", "닫힘", "닫힘"], st.phases
+    assert live["max_closed"] == 1 and live["max_open"] == 2, live
+    assert st.stopped.startswith("중단") and live["n"] <= 141     # 사람 확인이 뜨면 바로 멈춘다
+    # 요청 방식은 문을 닫아 두면 한 건도 나가지 않는다
+    from app import search as S
+    S.gate_reset(None); S.gate_shut()
+    old, S._get = S._get, lambda *a, **k: (_ for _ in ()).throw(AssertionError("요청이 나갔다"))
+    try:
+        S.search_leg("ICN", "KIX", "2027-01-10", adults=2, window=(dt.time(0), dt.time(23, 59)))
+        assert False
+    except S.DeadlineReached:
+        pass
+    finally:
+        S._get = old
+        S.gate_reset(None)
+    print("OK 구글 기다리기: 닫힘=한 탭 · 열림=두 탭 · 포기 안 함 · 사람 확인이면 중단")
+
+
+def test_no_false_failure_alert():
+    """하루 안에 제대로 읽은 실행이 있으면 실패 경보를 보내지 않는다 (v2.76)."""
+    cfg = load()
+    st = State.__new__(State)
+    now = dt.datetime.now(dt.timezone.utc)
+    runs = [{"at": "x", "attempted": 24, "failed": 24}] * 5
+    st.meta = {"recent_runs": list(runs), "last_good_run": (now - dt.timedelta(hours=20)).isoformat()}
+    assert engine.failure_alert_needed(cfg, st) is None and "last_failure_alert" not in st.meta
+    st.meta["last_good_run"] = (now - dt.timedelta(hours=25)).isoformat()
+    assert "실패" in engine.failure_alert_needed(cfg, st)
+    print("OK 실패 경보: 하루 안에 성공이 있으면 조용히")
 
 
 def test_gitsync():

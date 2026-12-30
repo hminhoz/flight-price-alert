@@ -208,6 +208,19 @@ def _buy_note(cfg, c) -> str:
 
 TELEGRAM_LIMIT = 4096     # 텔레그램 한 통 한도
 _SAFE_LEN = 3900          # 조립 시 여유를 둔 상한
+# 고정판 묶음 (v2.77). 텔레그램은 **보이는 글자**로 4096자를 세고 링크 주소는 세지 않는다.
+# 전엔 주소까지 세어 도시 하나에 한 통꼴(17통)이 됐다. 도시 수로 묶으면 통 수가 늘 같아서
+# 실행마다 지우고 다시 보내고 고정하는 일도 줄어든다(통 수가 바뀔 때만 다시 보낸다).
+BOARD_CITIES = 2
+_WIDE_RAW = 9000          # 서식 총량에도 비공개 한도가 있다(ENTITIES_TOO_LONG) → 원문도 상한을 둔다
+REJECTED_LONG: list = []  # 길어서 거절된 전송. 있으면 main이 예전 묶음으로 되돌린다
+
+
+def visible_len(text: str) -> int:
+    """텔레그램이 세는 길이: 태그를 뺀 글자, UTF-16 단위."""
+    import html as _h
+    import re as _re
+    return len(_h.unescape(_re.sub(r"<[^>]+>", "", text)).encode("utf-16-le")) // 2
 
 
 def pick_dates(combos: list, top_n: int, min_per_month: bool = False) -> list:
@@ -280,7 +293,7 @@ def _foot(cfg, body: str) -> str:
     return " · ".join(parts)
 
 
-def pack(cfg, title: str, blocks: list, lead: str = "") -> list[str]:
+def pack(cfg, title: str, blocks: list, lead: str = "", per_msg: int = 0) -> list[str]:
     """도시 블록들을 텔레그램 한 통 한도에 맞게 나눈다. **분할 규칙도 공용.**
 
     통이 여러 개면 **모든 통의 제목에** `i/총`을 붙인다 (첫 통만 번호가 없어
@@ -292,7 +305,17 @@ def pack(cfg, title: str, blocks: list, lead: str = "") -> list[str]:
     나라 줄을 다시 붙인다 — 통을 따로 열어도 어느 나라인지 보이게 (v2.46).
     나라 줄을 독립 블록으로 두면 통 끝에 나라 줄만 남고 도시는 다음 통으로
     갈리는 수가 있어 블록에 붙여 넣는다.
+
+    per_msg를 주면 길이 대신 **블록 개수**로 묶는다(고정판, v2.77). 보이는 글자와 원문
+    상한은 그래도 지킨다.
     """
+    def full(rows: list, n: int) -> bool:
+        s = "\n".join(rows)
+        if not per_msg:
+            return len(s) + len(title) + 90 > _SAFE_LEN
+        extra = len(title) + len(lead) + 200
+        return (n > per_msg or visible_len(s) + extra > _SAFE_LEN or len(s) + extra > _WIDE_RAW)
+    count = 0
     msgs: list[list[str]] = []
     cur: list[str] = []
     cur_country = None
@@ -301,8 +324,10 @@ def pack(cfg, title: str, blocks: list, lead: str = "") -> list[str]:
         if country and country != cur_country:
             b = f"<b>{country}</b>\n\n{b}"
         cand = cur + ["", b] if cur else [b]
-        if cur and len("\n".join(cand)) + len(title) + 90 > _SAFE_LEN:
+        count += 1
+        if cur and full(cand, count):
             msgs.append(cur)
+            count = 1
             if country and country == cur_country:      # 나라가 통을 넘어간다
                 b = f"<b>{country}</b>\n\n{b}"
             cur = [b]
@@ -571,7 +596,8 @@ def format_alerts(cfg: Settings, alerts: list[Alert],
 
 def format_board(cfg: Settings, combos: list, stamp: str,
                  today: "dt.date | None" = None,
-                 month: int | None = None, status: str = "") -> list[str]:
+                 month: int | None = None, status: str = "",
+                 narrow: bool = False) -> list[str]:
     """📌 고정판 — 실행마다 조용히 수정되는, 방에 고정해두는 현황판.
 
     수정 방식이라 알림이 울리지 않는다. 통이 여러 개여도 연달아 붙어 있어
@@ -580,7 +606,8 @@ def format_board(cfg: Settings, combos: list, stamp: str,
     """
     return _screen(cfg, combos, month,
                    icon="📌", name="최저가 현황",
-                   extra=f"{stamp} 기준", top_n=cfg.board_top_n, status=status)
+                   extra=f"{stamp} 기준", top_n=cfg.board_top_n, status=status,
+                   per_msg=0 if narrow else BOARD_CITIES)
 
 
 def format_digest(cfg: Settings, combos: list, subtitle: str = "",
@@ -599,7 +626,7 @@ def format_digest(cfg: Settings, combos: list, subtitle: str = "",
 
 def _screen(cfg: Settings, combos: list, month: int | None, *,
             icon: str, name: str, extra: str, top_n: int,
-            status: str = "") -> list[str]:
+            status: str = "", per_msg: int = 0) -> list[str]:
     """고정판·전체시세의 **공통 본체**. 다른 건 아이콘·이름·개수뿐이다."""
     from .engine import _seoul_group, city_label
 
@@ -634,7 +661,7 @@ def _screen(cfg: Settings, combos: list, month: int | None, *,
         picked = pick_dates(city_combos, top_n, min_per_month=True)   # 고정판·전체시세
         block = city_block(cfg, picked, city_label(cfg, picked[0].route))
         blocks.append((country_of(picked[0].route), block) if order else block)
-    return pack(cfg, title, blocks, lead=status)
+    return pack(cfg, title, blocks, lead=status, per_msg=per_msg)
 
 
 
@@ -650,6 +677,9 @@ def _post(token: str, method: str, payload: dict):
                           json=payload, timeout=15)
         if r.status_code != 200:
             log.info("telegram %s %s: %s", method, r.status_code, r.text[:180])
+            if (r.status_code == 400 and "too long" in r.text.lower().replace("_", " ")
+                    and len(str(payload.get("text", ""))) > TELEGRAM_LIMIT):
+                REJECTED_LONG.append(method)
             return None
         return r.json().get("result")
     except requests.RequestException as e:

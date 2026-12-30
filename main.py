@@ -16,7 +16,7 @@ import sys
 from app import engine, notify
 from app.search import (Blocked, DeadlineReached, NoFlightData, NoResultBlock,
                         SearchError, Transient, diag_pages, error_kinds,
-                        gate_reset, gate_stats, google_shut,
+                        gate_reset, gate_shut, gate_stats, google_shut,
                         polite_delay, pop_rejected, search_leg,
                         search_roundtrip)
 from app.settings import load
@@ -37,6 +37,7 @@ log = logging.getLogger("main")
 
 
 _RUN = {"t0": None, "state": None}
+GOOD_RUN = 50           # 한 실행에서 이만큼 읽으면 제대로 된 실행 (v2.76)
 RUN_BUDGET_MIN = 62     # 실행 전체 상한(분). 워크플로 제한 75분 − 준비·커밋 여유 (v2.69)
 
 
@@ -104,6 +105,24 @@ def google_browser_legs(cfg, state, todo, stats, reserve_min: float = 26):
     return st
 
 
+def http_canary(cfg, legs, n: int = 3) -> bool:
+    """요청 방식이 되살아났는지 실행 끝에 3건만 본다. 2건 이상 되면 다음 실행부터 다시 쓴다 (v2.76)."""
+    import time as _t
+    ok = 0
+    gate_reset(None)
+    for leg in legs[:n]:
+        try:
+            search_leg(leg.origin, leg.dest, leg.date.isoformat(), adults=cfg.adults,
+                       window=cfg.window_for(leg.route.key, leg.direction), currency=cfg.currency,
+                       direct_only=cfg.direct_only, retries=1)
+            ok += 1
+        except Exception:  # noqa: BLE001
+            pass
+        _t.sleep(2)
+    log.info("요청 방식 확인: %d/%d", ok, n)
+    return ok >= 2
+
+
 def google_browser_roundtrips(cfg, state, cs) -> int:
     """왕복 실가를 크롬으로 확인한다. 가는·오는 편 시각 조건은 주소에 심는다 (v2.72)."""
     from app import engine, gbrowser as GB, tfs as TFS
@@ -135,7 +154,7 @@ def google_browser_roundtrips(cfg, state, cs) -> int:
                 min(cfg.verify_budget_min, _left_min() - 4) * 60, tabs=cfg.google_tabs,
                 prefer=state.meta.get("google_method", ""))
     state.meta.setdefault("last_run", {}).update({
-        "rt_asked": st.asked, "rt_ok": st.ok, "rt_pages": st.pages, "rt_stopped": st.stopped,
+        "rt_asked": st.asked, "rt_ok": st.ok, "rt_pages": st.pages, "rt_stopped": st.stopped, "rt_phases": st.phases[:20],
         "rt_cheaper": sum(1 for c in targets if c.rt_price and c.rt_price < c.price),
         "rt_pool": len([c for c in engine.verify_pool(cfg, cs) if not c.is_cross])})
     return st.ok
@@ -283,6 +302,11 @@ def main() -> int:
     _t0 = _time.monotonic()
     _budget = cfg.search_budget_min * 60
     gate_reset(_t0 + _budget)
+    # 요청 방식은 12/23~30 28회 동안 성과가 거의 0이었고, 시작하자마자 수십 건을 빠르게 보내
+    # 뒤따르는 크롬 조회까지 의심받게 했을 수 있다 → 되는 것이 확인된 뒤에만 쓴다 (v2.76).
+    # 확인은 실행 끝에 3건만(http_canary).
+    if cfg.google_browser and not state.meta.get("google_http_ok"):
+        gate_shut()
     got_keys: set = set()        # 요청 방식으로 답을 받은 다리
     unsure: list = []            # 응답을 못 믿은 다리 — 시간이 남으면 한 번 더 (v2.70)
 
@@ -400,6 +424,8 @@ def main() -> int:
         if gb.asked:
             attempted, failed = len(got_keys) + gb.asked, gb.asked - gb.ok
             skipped = len(legs) - attempted
+        if google_shut():
+            state.meta["google_http_ok"] = False
     state.record_run_stats(attempted=attempted, failed=failed)
     # `legs_new`(처음 보는 노선·날짜)는 감시 대상 날짜가 고정이라 초기 이후
     # 영원히 0이었다 → 폐기. 대신 **가격을 실제로 확보한 건수**를 센다 (v2.36).
@@ -613,21 +639,29 @@ def main() -> int:
             for b in state.baselines.values():
                 b["_seeded"] = today.isoformat()
 
-    # ---- 구글 한 번 더 (v2.73) — 막히는 때는 물결처럼 오간다. 앞에서 거의 못 읽었고
-    # 시간이 남았으면 다시 본다. 사람 확인 화면이 떴던 실행에서는 하지 않는다.
+    # ---- 구글 이어서 (v2.76) — 아직 안 열렸으면 남은 시간을 여기에 다 쓴다. 왕복 확인은
+    # 어차피 다리 값이 있어야 의미가 있다. 사람 확인 화면이 떴던 실행에서는 하지 않는다.
+    lr = state.meta.setdefault("last_run", {})
+    for k in [k for k in lr if k.startswith("gb2_")]:
+        lr.pop(k)                     # 지난 실행의 값이 남아 있던 것
     if (gb and gb.asked and gb.ok < 20 and not gb.stopped.startswith("중단")
-            and _left_min() > 16 + 6):
-        g2 = google_browser_legs(cfg, state, gb_todo[gb.asked:], stats, reserve_min=16)
-        log.info("구글 두 번째 시도: %d/%d", g2.ok, g2.asked)
-        lr = state.meta.setdefault("last_run", {})
+            and _left_min() > 5 + 3):
+        g2 = google_browser_legs(cfg, state, gb_todo, stats, reserve_min=5)
+        log.info("구글 이어서: %d/%d", g2.ok, g2.asked)
         lr.update(gb2_asked=g2.asked, gb2_ok=g2.ok, gb2_stopped=g2.stopped, gb2_min=g2.min,
-                  legs=lr.get("legs", 0) + g2.asked, gb_ok=gb.ok + g2.ok,
+                  gb2_phases=g2.phases[:20], legs=lr.get("legs", 0) + g2.asked, gb_ok=gb.ok + g2.ok,
                   legs_ok=sum(v[0] for v in stats.values()),
                   failed=lr.get("failed", 0) + g2.asked - g2.ok,
                   skipped=max(0, lr.get("skipped", 0) - g2.asked))
         gb.ok, gb.asked = gb.ok + g2.ok, gb.asked + g2.asked
         if g2.stopped.startswith("중단"):
             gb.stopped = g2.stopped
+
+    # 최종 숫자로 이번 실행을 기록한다 (경보는 이걸 본다, v2.76)
+    if state.meta.get("recent_runs") and lr.get("legs"):
+        state.meta["recent_runs"][-1].update(attempted=lr["legs"], failed=lr.get("failed", 0))
+    if lr.get("legs_ok", 0) >= GOOD_RUN:
+        state.meta["last_good_run"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
     # ---- 판정 & 알림 ----
     combos, _bad = engine.audit_rules(cfg, engine.build_combos(cfg, state, today), today)
@@ -932,7 +966,8 @@ def main() -> int:
     if brief:
         stamp = (dt.datetime.now(dt.timezone.utc)
                  + dt.timedelta(hours=9)).strftime("%m/%d %H:%M")
-        for _m in notify.format_board(cfg, combos, stamp, today, manual_month):
+        for _m in notify.format_board(cfg, combos, stamp, today, manual_month,
+                                      narrow=bool(state.meta.get("board_narrow"))):
             notify.send(_m)
         log.info("월 요약 전송 (%s월) · 상태 저장하지 않음", manual_month)
         return 0
@@ -941,7 +976,8 @@ def main() -> int:
     if wants_brief and not digest:
         stamp = (dt.datetime.now(dt.timezone.utc)
                  + dt.timedelta(hours=9)).strftime("%m/%d %H:%M")
-        for _m in notify.format_board(cfg, combos, stamp, today, digest_month):
+        for _m in notify.format_board(cfg, combos, stamp, today, digest_month,
+                                      narrow=bool(state.meta.get("board_narrow"))):
             notify.send(_m)
         log.info("텔레그램 월 요약 처리 완료 (%s월)", digest_month)
 
@@ -1034,10 +1070,19 @@ def main() -> int:
         stamp = (dt.datetime.now(dt.timezone.utc)
                  + dt.timedelta(hours=9)).strftime("%m/%d %H:%M")
         try:
-            state.meta["board_ids"] = notify.upsert_board(
-                notify.format_board(cfg, combos, stamp, today,
-                                    status=engine.run_status(cfg, state, combos)),
-                state.board_ids())
+            def _board():
+                return notify.upsert_board(
+                    notify.format_board(cfg, combos, stamp, today,
+                                        status=engine.run_status(cfg, state, combos),
+                                        narrow=bool(state.meta.get("board_narrow"))),
+                    state.board_ids())
+            notify.REJECTED_LONG.clear()
+            state.meta["board_ids"] = _board()
+            if notify.REJECTED_LONG and not state.meta.get("board_narrow"):
+                # 텔레그램이 길다고 거절 → 예전 묶음으로 바로 다시, 앞으로도 그렇게 (v2.77)
+                log.info("고정판 묶음이 길어 거절됨 → 예전 방식으로 되돌림")
+                state.meta["board_narrow"] = True
+                state.meta["board_ids"] = _board()
             log.info("고정판 갱신 완료")
         except Exception as e:  # noqa: BLE001 - 고정판 실패가 알림을 막지 않는다
             log.info("고정판 갱신 실패: %s", str(e)[:150])
@@ -1064,6 +1109,9 @@ def main() -> int:
         log.info("DRY_RUN: 상태를 저장하지 않고 종료 (수집분 폐기, 다음 실행에서 재수집)")
         return 0
 
+    if (cfg.google_browser and google_shut() and legs and _left_min() > 1
+            and not (gb and gb.stopped.startswith("중단"))):
+        state.meta["google_http_ok"] = http_canary(cfg, legs)
     state.meta.setdefault("last_run", {})["total_min"] = round(RUN_BUDGET_MIN - _left_min(), 1)
     state.meta.pop("last_crash", None)
     state.save()

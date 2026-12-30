@@ -37,11 +37,17 @@ WAIT_SEC = 8                  # 한 페이지에서 결과를 기다리는 시�
 WAIT_RPC = 12                 # 페이지가 검색을 스스로 부르는 중이면 이만큼
 WAIT_HOME = 3                 # 첫 화면이면 이만큼만
 GAP = (3.0, 5.0)              # 조회 사이 간격 (탭마다)
-COOL = (6, 12, 24, 48)        # 탭이 연속으로 허탕일 때 쉬는 시간
 TRIES = 3                     # 한 건을 최대 몇 번 (실패한 건 맨 뒤로)
 RETRY_AFTER = 180             # 다시 보기까지 최소 간격
-PROBE = 4                     # 실행 방식 하나를 판단하는 건수
-STOP_AFTER, STOP_RATE = 24, 0.10
+
+# 열림/닫힘 (v2.76). 12/23~30 실행 28회 실측: 구글은 한 번 '열리면' 거의 100% 답하다가
+# 약 180~230건 뒤 '닫히고', 15~20분 지나면 다시 열린다. 시작 직후엔 대개 닫혀 있다(7~36분 뒤 열림).
+# 전엔 24건 안에 안 되면 포기해서 실행의 절반을 날렸다 → 포기하지 않고, 닫혔을 땐 탭 하나로
+# 드문드문 두드려 보다가 열리면 두 탭으로 달린다. 닫힌 동안 덜 두드리는 것이 예의이기도 하다.
+CLOSED_GAP = (20, 40, 60)     # 닫혔을 때 두드리는 간격(초), 뒤로 갈수록 길게
+IDLE = 1.0                    # 쉬는 탭이 문이 열렸나 보는 간격
+OPEN_AFTER = 2                # 연속 이만큼 되면 열린 것
+CLOSE_LAST, CLOSE_MIN = 10, 2 # 최근 10건 중 2건도 안 되면 닫힌 것
 
 # (이름, playwright 채널). 둘 다 가상 화면에 창을 띄우는 보통 브라우저다.
 METHODS = (("chrome", "chrome"), ("chromium", "chromium"))
@@ -61,6 +67,7 @@ class Job:
     payload: Any = None
     tries: int = 0
     not_before: float = 0.0
+    counted: bool = False
 
 
 @dataclass
@@ -76,12 +83,13 @@ class Stats:
     min: float = 0.0
     sec: list = field(default_factory=list)
     diag: list = field(default_factory=list)
+    phases: list = field(default_factory=list)    # [분, 열림/닫힘, 누적 성공, 누적 쪽수]
 
     def as_meta(self) -> dict:
         return {"gb_asked": self.asked, "gb_ok": self.ok, "gb_pages": self.pages,
                 "gb_method": self.method, "gb_methods": self.methods,
                 "gb_why": dict(self.why), "gb_src": dict(self.src),
-                "gb_stopped": self.stopped, "gb_min": self.min,
+                "gb_stopped": self.stopped, "gb_min": self.min, "gb_phases": self.phases[:20],
                 "gb_sec": round(statistics.median(self.sec), 1) if self.sec else None}
 
 
@@ -281,13 +289,32 @@ async def _run(jobs: list[Job], on_items: Callable, budget_sec: float, tabs: int
             q.append(j)
         return None
 
+    gate = {"open": False, "row": 0, "last": deque(maxlen=CLOSE_LAST), "knock": 0}
+
+    def mark() -> None:
+        st.phases.append([round((time.monotonic() - t0) / 60, 1),
+                          "열림" if gate["open"] else "닫힘", st.ok, st.pages])
+
+    def note(good: bool) -> None:
+        gate["row"] = gate["row"] + 1 if good else 0
+        gate["last"].append(good)
+        if not gate["open"] and gate["row"] >= OPEN_AFTER:
+            gate["open"], gate["knock"] = True, 0
+            gate["last"].clear()
+            mark()
+        elif gate["open"] and len(gate["last"]) == CLOSE_LAST and sum(gate["last"]) < CLOSE_MIN:
+            gate["open"], gate["row"] = False, 0
+            mark()
+
     async def one(page, name: str) -> bool | None:
         job = take()
         if job is None:
             return None
-        job.tries += 1
+        was_open = gate["open"]
         st.pages += 1
-        st.asked += job.tries == 1
+        if not job.counted:
+            job.counted = True
+            st.asked += 1
         a = time.monotonic()
         try:
             items, why, info = await read_page(page, job)
@@ -303,87 +330,89 @@ async def _run(jobs: list[Job], on_items: Callable, budget_sec: float, tabs: int
         m = st.methods.setdefault(name, [0, 0])
         m[0] += 1
         m[1] += good
+        note(good)
         if good:
             st.ok += 1
             st.src[why] += 1
             st.sec.append(time.monotonic() - a)
+            return True
+        st.why[why] += 1
+        if sum(d["why"] == why for d in st.diag) < 2:
+            st.diag.append({"why": why, "method": name, "key": job.key,
+                            "url": str(page.url)[:200], "title": info.get("title"),
+                            "text": info.get("text"),
+                            "cards": (info.get("cards") or [])[:2]})
+        if not was_open:
+            # 닫혀 있어서 안 된 것은 그 건의 잘못이 아니다. 횟수를 세지 않고 앞쪽에 되돌린다
+            # (맨 앞은 아니다 — 원래 안 되는 한 건이 두드리기를 독차지하지 않게)
+            q.insert(min(4, len(q)), job)
         else:
-            st.why[why] += 1
-            if sum(d["why"] == why for d in st.diag) < 2:
-                st.diag.append({"why": why, "method": name, "key": job.key,
-                                "url": str(page.url)[:200], "title": info.get("title"),
-                                "text": info.get("text"),
-                                "cards": (info.get("cards") or [])[:2]})
+            job.tries += 1
             if job.tries < TRIES:
                 job.not_before = time.monotonic() + RETRY_AFTER
                 q.append(job)
-        return good
+        return False
 
     async with async_playwright() as pw:
-        order = sorted(methods, key=lambda x: x[0] != prefer)
-        best, opened = None, {}
+        br = None
         try:
-            # 방식 고르기: 몇 건씩 해 보고 되는 쪽으로. 지난번에 되던 것부터
-            for name, ch in order:
-                if opened and ch == "chromium":
-                    break           # 크롬이 떴으면 충분하다. chromium은 12건 중 0건이었다 (v2.73)
+            for name, ch in sorted(methods, key=lambda x: x[0] != prefer):
                 try:
                     br, ctx = await _open(pw, ch, headless)
                     if setup:
                         await setup(ctx)
                     page = await ctx.new_page()
+                    st.method = name
+                    break
                 except Exception as e:  # noqa: BLE001
                     st.why[f"{name} 실행 실패"] += 1
                     st.diag.append({"why": f"{name} 실행 실패", "text": str(e)[:300]})
-                    continue
-                opened[name] = (br, ctx, page)
-                for _ in range(PROBE):
-                    if time.monotonic() > end - WAIT_SEC or await one(page, name) is None:
-                        break
-                    await asyncio.sleep(random.uniform(*GAP))
-                n, k = st.methods.get(name, [0, 0])
-                if best is None or k / max(n, 1) > best[1]:
-                    best = (name, k / max(n, 1))
-                if n and k >= n / 2:
-                    break
-            if best is None:
+            if not st.method:
                 st.stopped = "브라우저를 못 띄움"
                 return
-            st.method = best[0]
-            for name in list(opened):
-                if name != best[0]:
-                    await opened.pop(name)[0].close()
-            _, ctx, page = opened[best[0]]
+            mark()
 
-            async def tab(pg):
-                miss = 0
+            async def tab(pg, first: bool):
                 while not st.stopped:
                     if time.monotonic() > end - WAIT_SEC:
                         st.stopped = "시간 상한"
                         return
-                    if st.pages >= STOP_AFTER and st.ok < STOP_RATE * st.pages:
-                        st.stopped = f"성공률 낮음 ({st.ok}/{st.pages})"
-                        return
-                    r = await one(pg, best[0])
+                    if not gate["open"] and not first:
+                        await asyncio.sleep(IDLE)       # 닫힌 동안은 한 탭만 두드린다
+                        continue
+                    r = await one(pg, st.method)
                     if r is None:
                         if not q:
-                            return
-                        await asyncio.sleep(2)      # 다시 볼 때까지 기다리는 것만 남음
+                            if first or gate["open"]:
+                                return
+                        await asyncio.sleep(2)          # 다시 볼 때까지 기다리는 것만 남음
                         continue
-                    miss = 0 if r else miss + 1
-                    cool = COOL[min(miss, len(COOL)) - 1] if miss else 0
-                    await asyncio.sleep(cool + random.uniform(*GAP))
+                    if gate["open"] or r:
+                        gate["knock"] = 0
+                        gap = random.uniform(*GAP)
+                    else:
+                        gap = CLOSED_GAP[min(gate["knock"], len(CLOSED_GAP) - 1)] * random.uniform(0.8, 1.2)
+                        gate["knock"] += 1
+                    await asyncio.sleep(min(gap, max(0.0, end - time.monotonic())))
             pages = [page] + [await ctx.new_page() for _ in range(tabs - 1)]
-            res = await asyncio.gather(*(tab(p) for p in pages), return_exceptions=True)
+
+            async def guard(pg, first):
+                try:
+                    await tab(pg, first)
+                    if first and not st.stopped:
+                        st.stopped = "다 봄"
+                except CheckPage as e:
+                    st.stopped = f"중단: {e}"            # 다른 탭도 바로 멈춘다
+            res = await asyncio.gather(*(guard(p, k == 0) for k, p in enumerate(pages)),
+                                       return_exceptions=True)
             for e in res:
-                if isinstance(e, CheckPage):
-                    raise e
                 if isinstance(e, BaseException):
                     st.stopped = st.stopped or f"{type(e).__name__}: {str(e)[:120]}"
+            mark()
         except CheckPage as e:
             st.stopped = f"중단: {e}"
         finally:
-            for br, *_ in opened.values():
+            if br:
                 try:
                     await br.close()
                 except Exception:  # noqa: BLE001

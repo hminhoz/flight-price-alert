@@ -983,6 +983,11 @@ def failure_alert_needed(cfg: Settings, state: State) -> str | None:
     )
     if not bad:
         return None
+    # 하루 안에 제대로 읽은 실행이 있으면 경보가 아니다 (v2.76). 구글은 원래 열렸다 닫혔다 하고
+    # 가격은 5일 유효하다. 전엔 1차 시도 숫자만 봐서 200건 넘게 읽은 실행에서도 경보를 5번 보냈다.
+    good = state.meta.get("last_good_run")
+    if good and dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(good) < dt.timedelta(hours=24):
+        return None
     # 구글이 죽어도 네이버가 가격을 채우고 있으면 경보가 아니다 (v2.71)
     if (state.meta.get("last_run") or {}).get("nvi_ok", 0) >= 10:
         return None

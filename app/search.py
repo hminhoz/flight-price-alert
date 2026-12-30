@@ -340,6 +340,12 @@ def gate_reset(deadline: float | None = None) -> None:
         _gate.update(bad=0, level=0, until=0.0, deadline=deadline, row=0, shut=False, n=0, good=0)
 
 
+def gate_shut() -> None:
+    """요청 방식을 이번 실행에서 쓰지 않는다 — 한 건도 보내지 않는다 (v2.76)."""
+    with _gate_lock:
+        _gate["shut"] = True
+
+
 def google_shut() -> bool:
     return bool(_gate.get("shut"))
 
