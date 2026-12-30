@@ -1,13 +1,4 @@
 {
- "GMP-CJU|out|2026-12-30": {
-  "airline": "트리니티항공",
-  "at": "2026-12-26T20:41:26+00:00",
-  "card_cond": false,
-  "dep_time": "06:20",
-  "price": 147400,
-  "seat": "할인석",
-  "source": "naver"
- },
  "GMP-CJU|out|2026-12-31": {
   "airline": "트리니티항공",
   "at": "2026-12-29T21:45:58+00:00",
@@ -323,15 +314,6 @@
   "seat": "할인석",
   "source": "naver"
  },
- "GMP-CJU|ret|2026-12-30": {
-  "airline": "진에어",
-  "at": "2026-12-28T03:31:45+00:00",
-  "card_cond": false,
-  "dep_time": "20:30",
-  "price": 156400,
-  "seat": "할인석",
-  "source": "naver"
- },
  "GMP-CJU|ret|2026-12-31": {
   "airline": "파라타항공",
   "at": "2026-12-28T12:40:08+00:00",
@@ -504,12 +486,12 @@
   "source": "naver"
  },
  "GMP-CJU|ret|2027-01-19": {
-  "airline": "이스타항공",
-  "at": "2026-12-27T14:12:04+00:00",
+  "airline": "트리니티항공",
+  "at": "2026-12-30T18:43:25+00:00",
   "card_cond": false,
-  "dep_time": "21:10",
-  "price": 59400,
-  "seat": "특가석",
+  "dep_time": "19:55",
+  "price": 56200,
+  "seat": "할인석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-01-20": {
@@ -568,29 +550,29 @@
  },
  "GMP-CJU|ret|2027-01-26": {
   "airline": "파라타항공",
-  "at": "2026-12-27T06:49:35+00:00",
+  "at": "2026-12-30T18:42:05+00:00",
   "card_cond": false,
   "dep_time": "21:10",
-  "price": 62200,
+  "price": 54200,
   "seat": "특가석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-01-27": {
-  "airline": "에어부산",
-  "at": "2026-12-27T06:42:45+00:00",
+  "airline": "진에어",
+  "at": "2026-12-30T18:40:59+00:00",
   "card_cond": false,
   "dep_time": "21:15",
-  "price": 68600,
-  "seat": "할인석",
+  "price": 67600,
+  "seat": "특가석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-01-28": {
-  "airline": "이스타항공",
-  "at": "2026-12-27T06:43:06+00:00",
+  "airline": "파라타항공",
+  "at": "2026-12-30T18:41:20+00:00",
   "card_cond": false,
   "dep_time": "21:10",
-  "price": 64400,
-  "seat": "할인석",
+  "price": 50400,
+  "seat": "특가석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-01-29": {
@@ -603,30 +585,30 @@
   "source": "naver"
  },
  "GMP-CJU|ret|2027-01-30": {
-  "airline": "에어부산",
-  "at": "2026-12-27T14:15:33+00:00",
+  "airline": "진에어",
+  "at": "2026-12-30T18:47:18+00:00",
   "card_cond": false,
   "dep_time": "21:15",
-  "price": 88400,
-  "seat": "할인석",
+  "price": 77400,
+  "seat": "특가석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-01-31": {
-  "airline": "에어부산",
-  "at": "2026-12-27T14:15:56+00:00",
-  "card_cond": false,
-  "dep_time": "21:15",
-  "price": 187800,
+  "airline": "트리니티항공",
+  "at": "2026-12-30T18:47:42+00:00",
+  "card_cond": true,
+  "dep_time": "21:05",
+  "price": 194200,
   "seat": "할인석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-01": {
-  "airline": "진에어",
-  "at": "2026-12-27T14:11:02+00:00",
+  "airline": "트리니티항공",
+  "at": "2026-12-30T18:42:24+00:00",
   "card_cond": false,
-  "dep_time": "21:15",
-  "price": 78400,
-  "seat": "특가석",
+  "dep_time": "21:05",
+  "price": 70800,
+  "seat": "할인석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-02": {
@@ -648,12 +630,12 @@
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-04": {
-  "airline": "에어부산",
-  "at": "2026-12-27T14:14:01+00:00",
+  "airline": "진에어",
+  "at": "2026-12-30T18:46:00+00:00",
   "card_cond": false,
-  "dep_time": "20:00",
-  "price": 74400,
-  "seat": "할인석",
+  "dep_time": "21:15",
+  "price": 73400,
+  "seat": "특가석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-05": {
@@ -675,20 +657,20 @@
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-07": {
-  "airline": "에어부산",
-  "at": "2026-12-27T14:12:23+00:00",
+  "airline": "진에어",
+  "at": "2026-12-30T18:43:46+00:00",
   "card_cond": false,
   "dep_time": "21:15",
-  "price": 211200,
+  "price": 206400,
   "seat": "할인석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-08": {
-  "airline": "트리니티항공",
-  "at": "2026-12-27T14:12:43+00:00",
-  "card_cond": true,
-  "dep_time": "21:05",
-  "price": 261600,
+  "airline": "파라타항공",
+  "at": "2026-12-30T18:44:08+00:00",
+  "card_cond": false,
+  "dep_time": "21:10",
+  "price": 264400,
   "seat": "일반석",
   "source": "naver"
  },
@@ -720,12 +702,12 @@
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-12": {
-  "airline": "에어부산",
-  "at": "2026-12-27T14:16:37+00:00",
+  "airline": "진에어",
+  "at": "2026-12-30T18:48:24+00:00",
   "card_cond": false,
-  "dep_time": "19:20",
-  "price": 108200,
-  "seat": "할인석",
+  "dep_time": "20:30",
+  "price": 104400,
+  "seat": "특가석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-13": {
@@ -757,7 +739,7 @@
  },
  "GMP-CJU|ret|2027-02-16": {
   "airline": "파라타항공",
-  "at": "2026-12-27T14:11:22+00:00",
+  "at": "2026-12-30T18:42:48+00:00",
   "card_cond": false,
   "dep_time": "21:10",
   "price": 88400,
@@ -793,16 +775,16 @@
  },
  "GMP-CJU|ret|2027-02-20": {
   "airline": "제주항공",
-  "at": "2026-12-27T14:14:24+00:00",
+  "at": "2026-12-30T18:46:19+00:00",
   "card_cond": false,
   "dep_time": "20:55",
-  "price": 126800,
-  "seat": "할인석",
+  "price": 106000,
+  "seat": "특가석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-21": {
   "airline": "파라타항공",
-  "at": "2026-12-27T14:11:41+00:00",
+  "at": "2026-12-30T18:43:07+00:00",
   "card_cond": false,
   "dep_time": "21:10",
   "price": 252400,
@@ -810,11 +792,11 @@
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-22": {
-  "airline": "트리니티항공",
-  "at": "2026-12-27T06:49:15+00:00",
+  "airline": "에어서울",
+  "at": "2026-12-30T18:41:42+00:00",
   "card_cond": false,
-  "dep_time": "21:05",
-  "price": 134200,
+  "dep_time": "20:40",
+  "price": 134400,
   "seat": "할인석",
   "source": "naver"
  },
@@ -847,28 +829,28 @@
  },
  "GMP-CJU|ret|2027-02-26": {
   "airline": "트리니티항공",
-  "at": "2026-12-27T14:14:47+00:00",
+  "at": "2026-12-30T18:46:37+00:00",
   "card_cond": false,
   "dep_time": "21:05",
-  "price": 173600,
+  "price": 174400,
   "seat": "할인석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-27": {
   "airline": "트리니티항공",
-  "at": "2026-12-27T14:15:09+00:00",
+  "at": "2026-12-30T18:46:57+00:00",
   "card_cond": true,
   "dep_time": "19:55",
-  "price": 261600,
+  "price": 261400,
   "seat": "일반석",
   "source": "naver"
  },
  "GMP-CJU|ret|2027-02-28": {
   "airline": "트리니티항공",
-  "at": "2026-12-27T14:16:13+00:00",
+  "at": "2026-12-30T18:48:02+00:00",
   "card_cond": true,
   "dep_time": "19:55",
-  "price": 261600,
+  "price": 261400,
   "seat": "일반석",
   "source": "naver"
  }
