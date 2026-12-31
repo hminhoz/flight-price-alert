@@ -188,6 +188,7 @@ def main():
     test_naver_intl()
     test_google_browser_reading()
     test_google_waits_until_open()
+    test_dead_route_never_blocks_queue()
     test_no_false_failure_alert()
     test_gitsync()
     test_audit_rules()
@@ -2967,6 +2968,78 @@ def test_google_waits_until_open():
         S._get = old
         S.gate_reset(None)
     print("OK 구글 기다리기: 닫힘=한 탭 · 열림=두 탭 · 포기 안 함 · 사람 확인이면 중단")
+
+
+def test_dead_route_never_blocks_queue():
+    """원래 안 되는 노선이 줄 맨 앞에 몰려도 나머지를 읽는다 (v2.78). 12/31 세 실행이 0건이던 원인."""
+    import asyncio, types
+    from app import gbrowser as GB
+    keep = {k: getattr(GB, k) for k in ("read_page", "_open", "GAP", "CLOSED_GAP", "WAIT_SEC", "IDLE", "RETRY_AFTER")}
+    mods = {k: sys.modules.get(k) for k in ("playwright", "playwright.async_api")}
+
+    class PW:
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a): pass
+
+    class Ctx:
+        async def new_page(self): return types.SimpleNamespace(url="")
+
+    class Br:
+        async def close(self): pass
+
+    async def op(*a): return Br(), Ctx()
+
+    async def rp(page, job, wait_sec=None):
+        await asyncio.sleep(0)
+        if job.key.startswith("dead"):
+            return None, "구글 화면 오류", {}
+        if job.key.startswith("none"):
+            return [], GB.NONE, {}
+        return [1], "inline", {}
+    fake = types.ModuleType("playwright.async_api")
+    fake.async_playwright = PW
+    sys.modules["playwright"], sys.modules["playwright.async_api"] = types.ModuleType("playwright"), fake
+    got, bad = [], []
+    try:
+        (GB.read_page, GB._open, GB.GAP, GB.CLOSED_GAP, GB.WAIT_SEC, GB.IDLE, GB.RETRY_AFTER) = (
+            rp, op, (0, 0), (0.0001,), 1, 0.0001, 0)
+        names = [f"dead{i}" for i in range(20)] + ["none1", "none2"] + [f"good{i}" for i in range(80)]
+        st = GB.run([GB.Job(n, "u", "A", "B", "d") for n in names],
+                    lambda j, it, src: got.append((j.key, src, len(bad))) or True, 60, tabs=2,
+                    on_fail=lambda j, why: bad.append(j.key))
+    finally:
+        for k, v in keep.items():
+            setattr(GB, k, v)
+        for k, v in mods.items():
+            if v is None:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+    assert st.ok == 80 and st.none == 2, st.as_meta()
+    assert len(set(bad)) == 20 and st.stopped == "다 봄"
+    assert ("none1", GB.NONE) in [g[:2] for g in got]
+    # 안 되는 20건을 한 번씩만 지나고 바로 되는 것으로 (같은 것을 되묻지 않는다)
+    assert next(n for k, _, n in got if k.startswith("good")) == 20, got[:4]
+
+    # 줄 세우기: 운휴 노선은 빼고, 되는 노선이 서로 다르게 앞에, 운휴 확인은 한 건만
+    cfg, today = load(), dt.date.today()
+    s = State.__new__(State)
+    s.legs, s.meta, s.naver_legs, s.rt_prices, s.naver_rt = {}, {}, {}, {}, {}
+    legs = engine.all_legs(cfg, today)
+    assert cfg.known_empty and not any(x.route.key in cfg.known_empty for x in legs)
+    good = [x for x in legs if x.route.key in ("ICN-KIX", "ICN-FUK", "ICN-NRT")]
+    for x in good:
+        s.record_leg(x.key, price=200_000, airline="Jeju Air", dep_time="09:00", arr_time="11:00", carrier="7C")
+    q = engine.google_queue(cfg, s, legs, today)
+    head = [(x.route.key, x.direction) for x in q[:6]]
+    assert len(set(head)) == 6 and {k for k, _ in head} == {"ICN-KIX", "ICN-FUK", "ICN-NRT"}, head
+    assert sum(x.route.key in cfg.known_empty for x in q) == len(cfg.known_empty)
+    assert len(q) == len({x.key for x in q}) == len(legs) + len(cfg.known_empty)
+    # 못 읽은 것은 시도 시각이 찍혀 다음 줄에서 뒤로 간다
+    first = engine.order_legs(cfg, s, [x for x in legs if x not in good], today)[0]
+    s.mark_tried(first.key)
+    assert engine.order_legs(cfg, s, [x for x in legs if x not in good], today)[0].key != first.key
+    print("OK 안 되는 노선: 줄을 막지 않음 · '편 없음'은 답으로 · 운휴는 한 건만 확인")
 
 
 def test_no_false_failure_alert():

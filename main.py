@@ -71,8 +71,26 @@ def google_browser_legs(cfg, state, todo, stats, reserve_min: float = 26):
                 adults=cfg.adults, trip=2), cfg.currency),
                 x.origin, x.dest, x.date.isoformat(), x) for x in todo]
 
+    route_n: dict = {}
+
+    def tally(leg, i):
+        route_n.setdefault(f"{leg.route.key} {'가는편' if leg.direction == 'out' else '오는편'}",
+                           [0, 0, 0])[i] += 1
+
+    def on_fail(job, why):
+        state.mark_tried(job.key)         # 다음 실행에서도 맨 앞을 막지 않게 (v2.78)
+        tally(job.payload, 2)
+
     def on_items(job, items, src):
         leg = job.payload
+        if src == GB.NONE:
+            tally(leg, 1)
+            if (state.legs.get(leg.key) or {}).get("price"):
+                state.mark_tried(leg.key)      # 있던 가격을 이 답 하나로 지우지는 않는다
+            else:
+                state.record_leg(leg.key, price=None, seen=[])   # 가격이 없던 건에만
+            stats[leg.route.key][1] += 1
+            return True
         pref = cfg.window_for(leg.route.key, leg.direction)
         wide = cfg.fallback_window_for(leg.route.key, leg.direction)
         best, sure = pick_leg(
@@ -93,11 +111,16 @@ def google_browser_legs(cfg, state, todo, stats, reserve_min: float = 26):
                          dep_time=best.dep_time, arr_time=best.arr_time,
                          carrier=best.carrier, off_window=best.off_window)
         stats[leg.route.key][0] += 1
+        tally(leg, 0)
         return True
 
     # 남길 시간: 왕복 확인 12 + 제주(네이버) 10 + 정리 4분
     st = GB.run(jobs, on_items, min(cfg.google_browser_max_min, _left_min() - reserve_min) * 60, tabs=cfg.google_tabs,
-                prefer=state.meta.get("google_method", ""))
+                prefer=state.meta.get("google_method", ""), on_fail=on_fail)
+    # 다른 노선은 되는데 혼자 계속 안 읽히는 노선은 숨기지 않고 상태줄에 적는다 (v2.78)
+    state.meta["google_routes"] = route_n
+    state.meta["google_stuck"] = sorted(k for k, (a, b, c) in route_n.items()
+                                        if st.ok >= 30 and c >= 6 and not a and not b)
     if st.ok:
         state.meta["google_method"] = st.method
     state.meta["google_ratio"] = {k: {"n": len(v), "mid": sorted(v)[len(v) // 2]}
@@ -419,7 +442,7 @@ def main() -> int:
     # ---- 구글을 크롬으로 (v2.72) — 요청 방식으로 못 받은 다리 ----
     gb = None
     if cfg.google_browser and (skipped or failed) and os.environ.get("NO_VERIFY") != "1":
-        gb_todo = engine.fill_first(cfg, state, [x for x in legs if x.key not in got_keys], today)
+        gb_todo = engine.google_queue(cfg, state, [x for x in legs if x.key not in got_keys], today)
         gb = google_browser_legs(cfg, state, gb_todo, stats)
         if gb.asked:
             attempted, failed = len(got_keys) + gb.asked, gb.asked - gb.ok
@@ -646,6 +669,8 @@ def main() -> int:
         lr.pop(k)                     # 지난 실행의 값이 남아 있던 것
     if (gb and gb.asked and gb.ok < 20 and not gb.stopped.startswith("중단")
             and _left_min() > 5 + 3):
+        # 앞에서 못 읽은 것은 시도 시각이 찍혀 뒤로 가 있다 → 순서를 다시 짠다 (v2.78)
+        gb_todo = engine.google_queue(cfg, state, [x for x in legs if x.key not in got_keys], today)
         g2 = google_browser_legs(cfg, state, gb_todo, stats, reserve_min=5)
         log.info("구글 이어서: %d/%d", g2.ok, g2.asked)
         lr.update(gb2_asked=g2.asked, gb2_ok=g2.ok, gb2_stopped=g2.stopped, gb2_min=g2.min,
@@ -657,6 +682,7 @@ def main() -> int:
         if g2.stopped.startswith("중단"):
             gb.stopped = g2.stopped
 
+    lr["gb_stuck"] = (state.meta.get("google_stuck") or []) if gb else []
     # 최종 숫자로 이번 실행을 기록한다 (경보는 이걸 본다, v2.76)
     if state.meta.get("recent_runs") and lr.get("legs"):
         state.meta["recent_runs"][-1].update(attempted=lr["legs"], failed=lr.get("failed", 0))

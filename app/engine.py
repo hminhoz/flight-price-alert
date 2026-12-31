@@ -46,11 +46,18 @@ def is_excluded_departure(cfg: Settings, d: dt.date) -> bool:
     return any(a <= d <= b for a, b in cfg.exclude_departures)
 
 
-def all_legs(cfg: Settings, today: dt.date) -> list[Leg]:
-    """오늘 이후, 기간 내 유효한 모든 leg. 제외 출발일은 검색에서 뺀다."""
+def all_legs(cfg: Settings, today: dt.date, with_empty: bool = False) -> list[Leg]:
+    """오늘 이후, 기간 내 유효한 모든 leg. 제외 출발일은 검색에서 뺀다.
+
+    운휴가 확인된 노선(`known_empty`)도 뺀다 (v2.78). 없는 비행기를 72건씩 물으며 줄을 막았다.
+    재취항은 `reopen_probe`가 실행마다 한 건씩 확인한다.
+    """
     legs: list[Leg] = []
     start = max(cfg.period_start, today + dt.timedelta(days=1))   # 오늘 출발은 뺀다 (v2.74)
+    skip = set() if with_empty else set(cfg.known_empty or [])
     for route in cfg.routes:
+        if route.key in skip:
+            continue
         out_dates: set[dt.date] = set()
         ret_dates: set[dt.date] = set()
         d = start
@@ -503,6 +510,43 @@ def order_legs(cfg: Settings, state, legs: list[Leg], today: dt.date) -> list[Le
     return out
 
 
+def known_good_first(state, legs: list[Leg], n: int = 6) -> list[Leg]:
+    """**최근에 읽힌 노선**을 서로 다르게 n건 맨 앞에 (v2.78).
+
+    구글이 되는지 안 되는지는 되는 것이 확인된 노선으로 재야 한다. 원래 안 되는 노선으로
+    재면 구글이 멀쩡해도 '안 된다'가 나온다.
+    """
+    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).isoformat()
+    best: dict = {}
+    for x in legs:
+        e = state.legs.get(x.key) or {}
+        at = e.get("checked_at") or ""
+        if e.get("price") and at >= cut:
+            k = (x.route.key, x.direction)
+            if k not in best or at < best[k][0]:      # 어차피 볼 것 중 오래된 것부터
+                best[k] = (at, x)
+    front = [x for _, x in sorted(best.values(), key=lambda v: v[0])][:n]
+    keys = {x.key for x in front}
+    return front + [x for x in legs if x.key not in keys]
+
+
+def reopen_probe(cfg: Settings, state, today: dt.date) -> list[Leg]:
+    """운휴 노선마다 한 건: 다시 뜨는지 본다. 가격이 잡히면 그 노선 조합이 저절로 나온다 (v2.78)."""
+    out = []
+    for key in cfg.known_empty or []:
+        xs = [x for x in all_legs(cfg, today, with_empty=True) if x.route.key == key]
+        xs.sort(key=lambda x: ((state.legs.get(x.key) or {}).get("tried_at") or "", x.date))
+        out += xs[:1]
+    return out
+
+
+def google_queue(cfg: Settings, state, legs: list[Leg], today: dt.date) -> list[Leg]:
+    """크롬으로 볼 순서 (v2.78): 되는 노선 몇 건 → 빈 도시×월 → 오래된 것. 운휴 확인은 30번째쯤."""
+    q = known_good_first(state, fill_first(cfg, state, order_legs(cfg, state, legs, today), today))
+    keys = {x.key for x in q}
+    return q[:30] + [x for x in reopen_probe(cfg, state, today) if x.key not in keys] + q[30:]
+
+
 def audit_rules(cfg: Settings, combos: list[Combo], today: dt.date) -> tuple[list, dict]:
     """만들어진 조합을 **정한 규칙과 다시 대조**한다 (v2.74). (통과한 것, 위반별 건수).
 
@@ -662,6 +706,8 @@ def run_status(cfg: Settings, state, combos: list[Combo]) -> str:
     # 실패는 **0이어도 적는다.** 0을 봐야 정상임이 확인된다.
     # '실패'라고만 적으니 실행 자체가 실패한 것으로 읽혔다(12/24) → 무슨 숫자인지 적는다
     parts.append(f"못 읽음 {r.get('failed', 0):,}(다음에 재시도)" if r.get("failed") else "못 읽음 0")
+    if r.get("gb_stuck"):
+        parts.append("⚠ 계속 안 읽힘: " + ", ".join(r["gb_stuck"][:3]))
     if "rule_bad" in r:
         rb = r["rule_bad"]
         parts.append("규칙 점검 ✓" if not rb else

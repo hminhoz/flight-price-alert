@@ -53,6 +53,9 @@ CLOSE_LAST, CLOSE_MIN = 10, 2 # 최근 10건 중 2건도 안 되면 닫힌 것
 METHODS = (("chrome", "chrome"), ("chromium", "chromium"))
 
 
+NONE = "편 없음"
+
+
 class CheckPage(RuntimeError):
     """사람 확인 화면 — 풀지 않고 멈춘다."""
 
@@ -68,12 +71,14 @@ class Job:
     tries: int = 0
     not_before: float = 0.0
     counted: bool = False
+    seen: int = 0
 
 
 @dataclass
 class Stats:
     asked: int = 0
     ok: int = 0
+    none: int = 0
     pages: int = 0
     why: Counter = field(default_factory=Counter)
     src: Counter = field(default_factory=Counter)
@@ -86,7 +91,7 @@ class Stats:
     phases: list = field(default_factory=list)    # [분, 열림/닫힘, 누적 성공, 누적 쪽수]
 
     def as_meta(self) -> dict:
-        return {"gb_asked": self.asked, "gb_ok": self.ok, "gb_pages": self.pages,
+        return {"gb_asked": self.asked, "gb_ok": self.ok, "gb_none": self.none, "gb_pages": self.pages,
                 "gb_method": self.method, "gb_methods": self.methods,
                 "gb_why": dict(self.why), "gb_src": dict(self.src),
                 "gb_stopped": self.stopped, "gb_min": self.min, "gb_phases": self.phases[:20],
@@ -184,7 +189,7 @@ _CARDS_JS = """() => {
   if (!c.length) c = Array.from(document.querySelectorAll("li")).map(e => e.innerText)
       .filter(t => /\\d{1,2}:\\d{2}\\s?[AP]M/.test(t) && /(₩|KRW)/.test(t) && t.length < 600);
   return {cards: c.slice(0, 200), title: document.title,
-          text: (document.body ? document.body.innerText : "").slice(0, 400)};
+          text: (document.body ? document.body.innerText : "").slice(0, 1200)};
 }"""
 
 
@@ -241,6 +246,9 @@ async def read_page(page, job: Job, wait_sec: float = None) -> tuple[list | None
             if (time.monotonic() - t0 > min(WAIT_HOME, wait_sec / 2) and not n and not seen["rpc"]
                     and str(info.get("title", "")).startswith("Find Cheap Flights")):
                 return None, "첫 화면", info
+            # 구글이 '직항편 없음'이라고 답한 것은 실패가 아니라 **답**이다 (v2.78)
+            if not n and "No nonstop flights found" in str(info.get("text", "")):
+                return [], NONE, info
             if not n and "something went wrong" in str(info.get("text", "")):
                 return None, "구글 화면 오류", info
             await asyncio.sleep(0.5)
@@ -273,7 +281,7 @@ async def _open(pw, channel: str, headless: bool):
 
 
 async def _run(jobs: list[Job], on_items: Callable, budget_sec: float, tabs: int,
-               prefer: str, st: Stats, setup=None, headless: bool = False,
+               prefer: str, st: Stats, on_fail: Callable | None = None, setup=None, headless: bool = False,
                methods=METHODS) -> None:
     from playwright.async_api import async_playwright
     t0 = time.monotonic()
@@ -322,6 +330,11 @@ async def _run(jobs: list[Job], on_items: Callable, budget_sec: float, tabs: int
             raise
         except Exception as e:  # noqa: BLE001
             items, why, info = None, f"오류 {type(e).__name__}", {"text": str(e)[:200]}
+        if why == NONE and items == []:
+            # 답을 받았다. 가격은 아니니 열림·닫힘 판단에는 넣지 않고, 다시 묻지도 않는다
+            on_items(job, [], NONE)
+            st.none += 1
+            return True
         good = bool(items)
         if good:
             good = on_items(job, items, why) is not False
@@ -342,15 +355,16 @@ async def _run(jobs: list[Job], on_items: Callable, budget_sec: float, tabs: int
                             "url": str(page.url)[:200], "title": info.get("title"),
                             "text": info.get("text"),
                             "cards": (info.get("cards") or [])[:2]})
-        if not was_open:
-            # 닫혀 있어서 안 된 것은 그 건의 잘못이 아니다. 횟수를 세지 않고 앞쪽에 되돌린다
-            # (맨 앞은 아니다 — 원래 안 되는 한 건이 두드리기를 독차지하지 않게)
-            q.insert(min(4, len(q)), job)
-        else:
+        # 못 읽은 것은 **언제나 맨 뒤로** (v2.78). v2.76~77은 닫혔을 때 앞쪽에 되돌려서, 맨 앞에
+        # 원래 안 되는 노선(운휴 중인 돈므앙) 5건이 몰리자 1시간 내내 그 5건만 되물었다.
+        if on_fail:
+            on_fail(job, why)
+        job.seen += 1
+        if was_open:
             job.tries += 1
-            if job.tries < TRIES:
-                job.not_before = time.monotonic() + RETRY_AFTER
-                q.append(job)
+        if job.tries < TRIES and job.seen < 10:      # 짧은 줄을 끝없이 돌지 않게
+            job.not_before = time.monotonic() + (RETRY_AFTER if was_open else 0)
+            q.append(job)
         return False
 
     async with async_playwright() as pw:
