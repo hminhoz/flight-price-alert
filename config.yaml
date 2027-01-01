@@ -27,6 +27,8 @@ search:
   google_browser_max_min: 36  # 크롬 조회 시간 상한(분). 실행 전체는 62분(main.py RUN_BUDGET_MIN)을 넘지 않고,
                               # GitHub은 75분에 강제 종료한다. 순서: 크롬 36 → 제주 네이버 → 왕복 15
   naver_intl: true            # 국제선 네이버는 **예비**: 이번 실행 구글 성공이 20건 미만일 때만
+  naver_card_note: true       # 구글이 쉬는 동안 도시×월 최저 2개씩만 네이버로 대본다 (v2.79).
+                              # 3% 넘게 싸면 그 줄 밑에 "↳ 네이버 …"로 표시. 순위·알림은 구글 기준 그대로
   naver_intl_max_min: 5       # 그때도 최대 5분(구글이 다시 열릴 시간을 남긴다, v2.76). false로 두면 국제선은 구글만 쓴다
   naver_rt_fresh_days: 5      # 네이버 왕복 값을 믿는 기간. 같은 조합의 구글 값이 있으면 늘 구글이 우선
   naver_routes: ["GMP-CJU"]   # 비우면 네이버 수집을 하지 않는다

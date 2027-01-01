@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import os
+import pathlib
 import sys
 
 from app import engine, notify
@@ -37,6 +38,8 @@ log = logging.getLogger("main")
 
 
 _RUN = {"t0": None, "state": None}
+SCHEDULE_GAP_H = 1.5     # 예약 실행은 앞 실행이 끝난 뒤 이만큼 지나야 돈다 (v2.80)
+REST_MIN = 15           # 구글이 닫힌 뒤 물러나 있는 시간(분) (v2.79)
 GOOD_RUN = 50           # 한 실행에서 이만큼 읽으면 제대로 된 실행 (v2.76)
 RUN_BUDGET_MIN = 62     # 실행 전체 상한(분). 워크플로 제한 75분 − 준비·커밋 여유 (v2.69)
 
@@ -56,20 +59,36 @@ def _gb_ratio(ratios: dict, src: str, new: int, old) -> bool:
     return not (src == "dom" and r < 0.6)
 
 
-def google_browser_legs(cfg, state, todo, stats, reserve_min: float = 26):
-    """편도 다리를 크롬으로 조회해 state에 기록한다 (v2.72). reserve_min: 뒤에 남길 분."""
-    from app import gbrowser as GB, tfs as TFS
+def google_browser_legs(cfg, state, todo, stats, reserve_min: float = 26,
+                        rts: list | None = None, front: tuple = ((), ()), second: bool = False):
+    """편도 다리(+왕복 확인)를 크롬으로 조회해 state에 기록한다 (v2.72).
+
+    reserve_min: 뒤에 남길 분. rts: 같은 몫 안에서 함께 물을 왕복 조합 (v2.79).
+    front: 먼저 볼 (편도, 왕복) — 고정판 상위 것들 (v2.80). second: 쉬고 난 둘째 몫 —
+    고정판 상위 중 새로 올라온 것과 왕복 위주.
+    """
+    from app import engine, gbrowser as GB, tfs as TFS
     from app.search import pick_leg, pop_rejected
     if not GB.prepare():
         st = GB.Stats()
         st.stopped = "브라우저 준비 실패"
         return st
     ratios: dict = {}
-    jobs = [GB.Job(x.key, GB.search_url(TFS.build_tfs(
-                [TFS.flight_data(x.date.isoformat(), x.origin, x.dest,
-                                 max_stops=0 if cfg.direct_only else None)],
-                adults=cfg.adults, trip=2), cfg.currency),
-                x.origin, x.dest, x.date.isoformat(), x) for x in todo]
+    def leg_job(x):
+        return GB.Job(x.key, GB.search_url(TFS.build_tfs(
+            [TFS.flight_data(x.date.isoformat(), x.origin, x.dest,
+                             max_stops=0 if cfg.direct_only else None)],
+            adults=cfg.adults, trip=2), cfg.currency), x.origin, x.dest, x.date.isoformat(), x)
+
+    head = 2 if second else 6             # 맨 앞 몇 건은 구글이 되는지 재는 용도
+    keys = {x.key for x in todo[:head]} | {x.key for x in front[0]} | {c.key for c in front[1]}
+    jobs = ([leg_job(x) for x in todo[:head]]
+            + engine.mix_jobs([leg_job(x) for x in front[0] if x.key not in {y.key for y in todo[:head]}],
+                              [_rt_job(cfg, c) for c in front[1]], head=0)
+            + engine.mix_jobs([leg_job(x) for x in todo if x.key not in keys],
+                              [_rt_job(cfg, c) for c in rts or [] if c.key not in keys],
+                              head=0, n_leg=2 if second else 5, n_rt=5 if second else 3))
+    seen = {"leg": set(), "leg_ok": set(), "rt": set(), "rt_ok": set()}
 
     route_n: dict = {}
 
@@ -78,10 +97,24 @@ def google_browser_legs(cfg, state, todo, stats, reserve_min: float = 26):
                            [0, 0, 0])[i] += 1
 
     def on_fail(job, why):
+        if isinstance(job.payload, engine.Combo):
+            seen["rt"].add(job.key)
+            _rt_failed(state, job.key)
+            return
+        seen["leg"].add(job.key)
         state.mark_tried(job.key)         # 다음 실행에서도 맨 앞을 막지 않게 (v2.78)
         tally(job.payload, 2)
 
     def on_items(job, items, src):
+        kind = "rt" if isinstance(job.payload, engine.Combo) else "leg"
+        seen[kind].add(job.key)
+        good = (_rt_store(cfg, state, job.payload, items, src) if kind == "rt"
+                else on_leg(job, items, src))
+        if good:
+            seen[kind + "_ok"].add(job.key)
+        return good
+
+    def on_leg(job, items, src):
         leg = job.payload
         if src == GB.NONE:
             tally(leg, 1)
@@ -116,8 +149,14 @@ def google_browser_legs(cfg, state, todo, stats, reserve_min: float = 26):
 
     # 남길 시간: 왕복 확인 12 + 제주(네이버) 10 + 정리 4분
     st = GB.run(jobs, on_items, min(cfg.google_browser_max_min, _left_min() - reserve_min) * 60, tabs=cfg.google_tabs,
-                prefer=state.meta.get("google_method", ""), on_fail=on_fail)
+                prefer=state.meta.get("google_method", ""), on_fail=on_fail,
+                stop_on_close=60 if second else 100)
+    st.leg_asked, st.leg_ok = len(seen["leg"]), len(seen["leg_ok"])
+    st.rt_asked, st.rt_ok = len(seen["rt"]), len(seen["rt_ok"])
     # 다른 노선은 되는데 혼자 계속 안 읽히는 노선은 숨기지 않고 상태줄에 적는다 (v2.78)
+    if second:
+        for k, v in (state.meta.get("google_routes") or {}).items():
+            route_n[k] = [a + b for a, b in zip(v, route_n.get(k, [0, 0, 0]))]
     state.meta["google_routes"] = route_n
     state.meta["google_stuck"] = sorted(k for k, (a, b, c) in route_n.items()
                                         if st.ok >= 30 and c >= 6 and not a and not b)
@@ -146,39 +185,65 @@ def http_canary(cfg, legs, n: int = 3) -> bool:
     return ok >= 2
 
 
-def google_browser_roundtrips(cfg, state, cs) -> int:
-    """왕복 실가를 크롬으로 확인한다. 가는·오는 편 시각 조건은 주소에 심는다 (v2.72)."""
-    from app import engine, gbrowser as GB, tfs as TFS
+def _rt_job(cfg, c):
+    """왕복 확인 한 건. 가는·오는 편 시각 조건은 주소에 심는다 (v2.72)."""
+    from app import gbrowser as GB, tfs as TFS
+    w = [cfg.effective_window(c.route.key, d) for d in ("out", "ret")]
+    a, b = c.route.origin, c.route.destination
+    stop = 0 if cfg.direct_only else None
+    legs = [TFS.flight_data(c.dep.isoformat(), a, b, max_stops=stop,
+                            dep_window=(w[0][0].hour, w[0][1].hour)),
+            TFS.flight_data(c.ret.isoformat(), b, a, max_stops=stop,
+                            dep_window=(w[1][0].hour, w[1][1].hour))]
+    return GB.Job(c.key, GB.search_url(TFS.build_tfs(legs, adults=cfg.adults, trip=1),
+                                       cfg.currency), a, b, c.dep.isoformat(), c)
+
+
+def _rt_store(cfg, state, c, items, src) -> bool:
     from app.search import pick_roundtrip
-    targets = [c for c in engine.verify_targets(cfg, cs) if not c.is_cross]
+    p = pick_roundtrip(items, cfg.effective_window(c.route.key, "out"), cfg.direct_only)
+    if not p or (src == "dom" and p < 0.35 * c.price):
+        return False
+    c.rt_price = p
+    state.rt_prices[c.key] = {"price": p, "at": dt.datetime.now(
+        dt.timezone.utc).isoformat(timespec="seconds")}
+    (state.meta.get("rt_tried") or {}).pop(c.key, None)
+    return True
 
-    def job(c):
-        w = [cfg.effective_window(c.route.key, d) for d in ("out", "ret")]
-        a, b = c.route.origin, c.route.destination
-        stop = 0 if cfg.direct_only else None
-        legs = [TFS.flight_data(c.dep.isoformat(), a, b, max_stops=stop,
-                                dep_window=(w[0][0].hour, w[0][1].hour)),
-                TFS.flight_data(c.ret.isoformat(), b, a, max_stops=stop,
-                                dep_window=(w[1][0].hour, w[1][1].hour))]
-        return GB.Job(c.key, GB.search_url(TFS.build_tfs(legs, adults=cfg.adults, trip=1),
-                                           cfg.currency), a, b, c.dep.isoformat(), c)
 
-    def on_items(j, items, src):
-        c = j.payload
-        p = pick_roundtrip(items, cfg.effective_window(c.route.key, "out"), cfg.direct_only)
-        if not p or (src == "dom" and p < 0.35 * c.price):
-            return False
-        c.rt_price = p
-        state.rt_prices[c.key] = {"price": p, "at": dt.datetime.now(
-            dt.timezone.utc).isoformat(timespec="seconds")}
-        return True
+def _rt_failed(state, key: str) -> None:
+    """못 읽은 왕복은 12시간 동안 뒤로 — 안 되는 한 건이 늘 맨 앞을 막지 않게 (v2.79)."""
+    state.meta.setdefault("rt_tried", {})[key] = dt.datetime.now(
+        dt.timezone.utc).isoformat(timespec="seconds")
 
-    st = GB.run([job(c) for c in targets], on_items,
-                min(cfg.verify_budget_min, _left_min() - 4) * 60, tabs=cfg.google_tabs,
-                prefer=state.meta.get("google_method", ""))
-    state.meta.setdefault("last_run", {}).update({
-        "rt_asked": st.asked, "rt_ok": st.ok, "rt_pages": st.pages, "rt_stopped": st.stopped, "rt_phases": st.phases[:20],
-        "rt_cheaper": sum(1 for c in targets if c.rt_price and c.rt_price < c.price),
+
+def rt_targets(cfg, state, cs) -> list:
+    from app import engine
+    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=12)).isoformat()
+    tried = {k: v for k, v in (state.meta.get("rt_tried") or {}).items() if v >= cut}
+    state.meta["rt_tried"] = tried
+    for c in cs:
+        if not c.is_cross:
+            c.rt_last = (state.rt_prices.get(c.key) or {}).get("price")
+    todo = [c for c in engine.verify_targets(cfg, cs) if not c.is_cross]
+    return [c for c in todo if c.key not in tried] + [c for c in todo if c.key in tried]
+
+
+def google_browser_roundtrips(cfg, state, cs) -> int:
+    """왕복 실가를 크롬으로 확인한다 — 두 번째 몫 (v2.72, v2.79)."""
+    from app import engine, gbrowser as GB
+    targets = rt_targets(cfg, state, cs)
+    st = GB.run([_rt_job(cfg, c) for c in targets],
+                lambda j, items, src: _rt_store(cfg, state, j.payload, items, src),
+                min(25, _left_min() - 4) * 60, tabs=cfg.google_tabs,
+                prefer=state.meta.get("google_method", ""), stop_on_close=60,
+                on_fail=lambda j, why: _rt_failed(state, j.key))
+    lr = state.meta.setdefault("last_run", {})
+    lr.update({
+        "rt_asked": lr.get("rt_asked", 0) + st.asked, "rt_ok": lr.get("rt_ok", 0) + st.ok,
+        "rt2_ok": st.ok, "rt_pages": st.pages, "rt_stopped": st.stopped,
+        "rt_phases": st.phases[:20],
+        "rt_cheaper": sum(1 for c in cs if c.rt_price and c.rt_price < c.price),
         "rt_pool": len([c for c in engine.verify_pool(cfg, cs) if not c.is_cross])})
     return st.ok
 
@@ -443,9 +508,12 @@ def main() -> int:
     gb = None
     if cfg.google_browser and (skipped or failed) and os.environ.get("NO_VERIFY") != "1":
         gb_todo = engine.google_queue(cfg, state, [x for x in legs if x.key not in got_keys], today)
-        gb = google_browser_legs(cfg, state, gb_todo, stats)
+        _pre = engine.build_combos(cfg, state, today) if cfg.verify_roundtrip else []
+        gb = google_browser_legs(cfg, state, gb_todo, stats, rts=rt_targets(cfg, state, _pre),
+                                 front=engine.top_refresh(cfg, _pre, legs))
+        gb_end = _time.monotonic()
         if gb.asked:
-            attempted, failed = len(got_keys) + gb.asked, gb.asked - gb.ok
+            attempted, failed = len(got_keys) + gb.leg_asked, gb.leg_asked - gb.leg_ok
             skipped = len(legs) - attempted
         if google_shut():
             state.meta["google_http_ok"] = False
@@ -456,9 +524,11 @@ def main() -> int:
         "legs": attempted, "legs_ok": sum(v[0] for v in stats.values()),
         "failed": failed, "blocked": blocked, "skipped": skipped,
         "stopped": brk["why"], "google_shut": google_shut(), **gate_stats(),
-        "rt_asked": 0, "rt_ok": 0, "rt_cheaper": 0,      # 확인을 건너뛰면 지난 값이 남던 것
+        "rt_asked": gb.rt_asked if gb else 0, "rt_ok": gb.rt_ok if gb else 0, "rt1_ok": gb.rt_ok if gb else 0,
+        "rt2_ok": 0, "rt_pages": 0, "rt_stopped": "", "rt_phases": [], "rt_cheaper": 0,      # 확인을 건너뛰면 지난 값이 남던 것
         "synced": os.environ.get("FPA_SYNC_NOTE", ""),
         "search_min": round((_time.monotonic() - _t0) / 60, 1),
+        "gb3_ok": 0, "gb3_pages": 0, "gb3_stopped": "", "gb3_phases": [], "nvc_asked": 0, "nvc_ok": 0,
         **(gb.as_meta() if gb else {"gb_asked": 0, "gb_ok": 0, "gb_pages": 0}),
     })
     if gb:
@@ -662,6 +732,45 @@ def main() -> int:
             for b in state.baselines.values():
                 b["_seeded"] = today.isoformat()
 
+    # ---- 쉬는 동안 네이버와 값 대보기 (v2.79) ----
+    # 구글이 몫을 다 쓰고 닫히면 15분쯤 물러나 있는다. 그 시간에 도시×월 최저 것들만 네이버로
+    # 확인한다 — 일반 결제는 구글과 비슷하지만(중앙 +2%) 카드 조건은 9%쯤 쌌다(1/1, 하루 안 비교).
+    gb_second = False
+    if gb and gb.stopped == "닫힘" and not (dry or brief or digest or naver_probe or tfs_probe):
+        rest = lambda: min(REST_MIN - (_time.monotonic() - gb_end) / 60, _left_min() - 16)
+        if cfg.naver_card_note and rest() >= 2:
+            from app import naver_intl as NVI
+            try:
+                state.naver_rt = NVI.prune(state.naver_rt, today)
+                ns = NVI.collect(cfg, state.naver_rt, today, min(10, rest()) * 60,
+                                 tuple(cfg.naver_delay_sec), jobs=engine.naver_check_jobs(
+                                     cfg, state, engine.build_combos(cfg, state, today), today))
+                state.meta.setdefault("last_run", {}).update(
+                    nvc_asked=ns["asked"], nvc_ok=ns["ok"], nvc_stopped=ns["stopped"])
+            except Exception as e:  # noqa: BLE001 - 참고값 실패가 본 작업을 막지 않는다
+                log.info("네이버 대보기 오류: %s", str(e)[:200])
+        if rest() > 0:
+            log.info("구글이 닫혀 %.1f분 더 쉰다", rest())
+            _time.sleep(rest() * 60)
+        # 둘째 몫 (v2.80): 첫 몫에서 값이 바뀌어 **새로 상위로 올라온 것**을 먼저, 그다음 왕복 위주
+        if _left_min() > 4 + 3:
+            _mid = engine.build_combos(cfg, state, today)
+            g3 = google_browser_legs(
+                cfg, state, engine.google_queue(cfg, state, legs, today), stats, reserve_min=4,
+                rts=rt_targets(cfg, state, _mid), front=engine.top_refresh(cfg, _mid, legs), second=True)
+            gb_second = True
+            lr = state.meta.setdefault("last_run", {})
+            _mid = engine.build_combos(cfg, state, today)
+            lr.update(gb3_ok=g3.ok, gb3_pages=g3.pages, gb3_stopped=g3.stopped, gb3_min=g3.min,
+                      gb3_phases=g3.phases[:20], legs=lr.get("legs", 0) + g3.leg_asked,
+                      legs_ok=sum(v[0] for v in stats.values()),
+                      failed=lr.get("failed", 0) + g3.leg_asked - g3.leg_ok,
+                      skipped=max(0, lr.get("skipped", 0) - g3.leg_asked),
+                      rt_asked=lr.get("rt_asked", 0) + g3.rt_asked, rt_ok=lr.get("rt_ok", 0) + g3.rt_ok,
+                      rt2_ok=g3.rt_ok, rt_stopped=g3.stopped,
+                      rt_cheaper=sum(1 for c in _mid if c.rt_price and c.rt_price < c.price),
+                      rt_pool=len([c for c in engine.verify_pool(cfg, _mid) if not c.is_cross]))
+
     # ---- 구글 이어서 (v2.76) — 아직 안 열렸으면 남은 시간을 여기에 다 쓴다. 왕복 확인은
     # 어차피 다리 값이 있어야 의미가 있다. 사람 확인 화면이 떴던 실행에서는 하지 않는다.
     lr = state.meta.setdefault("last_run", {})
@@ -674,10 +783,10 @@ def main() -> int:
         g2 = google_browser_legs(cfg, state, gb_todo, stats, reserve_min=5)
         log.info("구글 이어서: %d/%d", g2.ok, g2.asked)
         lr.update(gb2_asked=g2.asked, gb2_ok=g2.ok, gb2_stopped=g2.stopped, gb2_min=g2.min,
-                  gb2_phases=g2.phases[:20], legs=lr.get("legs", 0) + g2.asked, gb_ok=gb.ok + g2.ok,
+                  gb2_phases=g2.phases[:20], legs=lr.get("legs", 0) + g2.leg_asked, gb_ok=gb.ok + g2.ok,
                   legs_ok=sum(v[0] for v in stats.values()),
-                  failed=lr.get("failed", 0) + g2.asked - g2.ok,
-                  skipped=max(0, lr.get("skipped", 0) - g2.asked))
+                  failed=lr.get("failed", 0) + g2.leg_asked - g2.leg_ok,
+                  skipped=max(0, lr.get("skipped", 0) - g2.leg_asked))
         gb.ok, gb.asked = gb.ok + g2.ok, gb.asked + g2.asked
         if g2.stopped.startswith("중단"):
             gb.stopped = g2.stopped
@@ -732,6 +841,8 @@ def main() -> int:
         """
         if not (cs and cfg.verify_roundtrip) or dry_skip_network():
             return 0
+        if gb_second:
+            return 0        # 둘째 몫에서 이미 왕복까지 봤다 (v2.80)
         if gb and gb.stopped.startswith("중단"):
             log.info("사람 확인 화면이 떠서 왕복 확인도 이번엔 하지 않는다")
             return 0
@@ -1140,8 +1251,22 @@ def main() -> int:
         state.meta["google_http_ok"] = http_canary(cfg, legs)
     state.meta.setdefault("last_run", {})["total_min"] = round(RUN_BUDGET_MIN - _left_min(), 1)
     state.meta.pop("last_crash", None)
+    if not (brief or digest or naver_probe or tfs_probe):
+        state.meta["last_end"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     state.save()
     return 0
+
+
+def too_soon(meta: dict, event: str, now: dt.datetime | None = None) -> bool:
+    """예약 실행인데 앞 실행이 끝난 지 얼마 안 됐나 (v2.80).
+
+    예약을 촘촘히 걸어 GitHub이 건너뛰는 몫을 메우더라도 구글을 연달아 두드리지 않게 한다.
+    수동 실행(workflow_dispatch)은 언제나 돈다.
+    """
+    if event != "schedule" or not meta.get("last_end"):
+        return False
+    gone = (now or dt.datetime.now(dt.timezone.utc)) - dt.datetime.fromisoformat(meta["last_end"])
+    return dt.timedelta(0) <= gone < dt.timedelta(hours=SCHEDULE_GAP_H)
 
 
 def _run_guarded() -> int:
@@ -1178,4 +1303,12 @@ if __name__ == "__main__":
     if gitsync.prepare():
         sys.stdout.flush()
         os.execv(sys.executable, [sys.executable, *sys.argv])
+    try:
+        import json as _json
+        _meta = _json.loads((pathlib.Path(__file__).parent / "data" / "meta.json").read_text())
+    except Exception:  # noqa: BLE001
+        _meta = {}
+    if too_soon(_meta, os.environ.get("GITHUB_EVENT_NAME", "")):
+        log.info("앞 실행이 끝난 지 %.1f시간이 안 돼 이번 예약은 쉰다", SCHEDULE_GAP_H)
+        sys.exit(0)
     sys.exit(_run_guarded())

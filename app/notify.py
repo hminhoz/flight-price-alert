@@ -118,8 +118,23 @@ def entry_lines(cfg, c, *, pay: int | None = None, airport: bool = True,
     head = (f"<b>{round(price / n):,}</b>  {when} {c.nights}박"
             + (_airport_note(c) if airport else ""))
     body = (f"    {_leg_time(c.out_leg, ow)}/{_leg_time(c.ret_leg, rw)} "
-            f"{_airlines(c)}{_cond(c)}{_buy_note(cfg, c)}{note}")
+            f"{_airlines(c)}{_cond(c)}{_buy_note(cfg, c)}{note}{_age(c)}{_naver_hint(cfg, c, price)}")
     return [head, body]
+
+
+def _naver_hint(cfg, c, price: int) -> str:
+    """네이버가 3% 넘게 싸면 참고로 붙인다 (v2.79). 대개 특정 카드로 낼 때의 값이다.
+
+    순위·기준가·알림은 여전히 구글 값으로 한다. 같은 날짜·박수지만 비행기는 다를 수 있다.
+    """
+    v = getattr(c, "naver", None)
+    if not v or not v.get("price") or v["price"] >= price * 0.97:
+        return ""
+    from html import escape
+    from .links import naver_url as _nurl
+    url = escape(_nurl(c.route, c.dep, c.ret, cfg.adults))
+    return (f'\n    ↳ <a href="{url}">네이버 {round(v["price"] / max(cfg.adults, 1)):,}</a>'
+            + (" 카드조건" if v.get("card_cond") else ""))
 
 
 def _date_links(cfg, c, rt_cheaper: bool) -> str:
@@ -442,6 +457,17 @@ def _ko_air(name: str, code: str = "") -> str:
 
 
 
+
+
+def _age(c, hours: float = 12) -> str:
+    """값을 본 지 반나절이 넘었으면 몇 시간 전 것인지 적는다 (v2.80). 하루면 절반이 바뀐다."""
+    try:
+        h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(c.seen_at)).total_seconds() / 3600
+    except (TypeError, ValueError):
+        return ""
+    if h < hours:
+        return ""
+    return f" · {round(h)}시간 전" if h < 48 else f" · {round(h / 24)}일 전"
 
 
 def _cond(c) -> str:

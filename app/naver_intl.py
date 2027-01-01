@@ -224,9 +224,9 @@ def _browser_reader(adults: int):
 
 
 def collect(cfg, known: dict, today: dt.date, budget_sec: float,
-            delay: tuple = (8, 16), reader=None) -> dict:
+            delay: tuple = (8, 16), reader=None, jobs: list | None = None) -> dict:
     """known을 **그 자리에서** 채운다(중간에 죽어도 모은 것은 남는다). 통계를 돌려준다."""
-    jobs = plan(cfg, known, today)
+    jobs = plan(cfg, known, today) if jobs is None else jobs
     st = {"asked": 0, "ok": 0, "none": 0, "unsure": 0, "total": len(candidates(cfg, today)),
           "stopped": "", "diag": []}
     if not jobs or budget_sec < 120:

@@ -189,6 +189,8 @@ def main():
     test_google_browser_reading()
     test_google_waits_until_open()
     test_dead_route_never_blocks_queue()
+    test_roundtrip_share_and_naver_hint()
+    test_top_refresh_and_age()
     test_no_false_failure_alert()
     test_gitsync()
     test_audit_rules()
@@ -1648,7 +1650,15 @@ def test_call_signatures():
 
     # main.py 안의 NVC.collect(...) 호출에서 쓰는 키워드를 모은다
     used = set()
+    from app import naver_intl as NVI
+    for node in _ast.walk(tree):         # 국제선 수집기(NVI.collect)도 같은 방식으로 (v2.79)
+        if (isinstance(node, _ast.Call) and getattr(node.func, "attr", "") == "collect"
+                and getattr(getattr(node.func, "value", None), "id", "") == "NVI"):
+            bad = {k.arg for k in node.keywords if k.arg} - set(inspect.signature(NVI.collect).parameters)
+            assert not bad, f"NVI.collect가 안 받는 인자: {bad}"
     for node in _ast.walk(tree):
+        if getattr(getattr(getattr(node, "func", None), "value", None), "id", "") == "NVI":
+            continue
         if not isinstance(node, _ast.Call):
             continue
         f = node.func
@@ -2955,6 +2965,10 @@ def test_google_waits_until_open():
     assert [p[1] for p in st.phases] == ["닫힘", "열림", "닫힘", "닫힘"], st.phases
     assert live["max_closed"] == 1 and live["max_open"] == 2, live
     assert st.stopped.startswith("중단") and live["n"] <= 141     # 사람 확인이 뜨면 바로 멈춘다
+    # 몫을 쓰고 닫히면 물러난다 (v2.79)
+    import inspect
+    src = inspect.getsource(GB._run)
+    assert "stop_on_close and st.ok >= stop_on_close" in src
     # 요청 방식은 문을 닫아 두면 한 건도 나가지 않는다
     from app import search as S
     S.gate_reset(None); S.gate_shut()
@@ -3040,6 +3054,100 @@ def test_dead_route_never_blocks_queue():
     s.mark_tried(first.key)
     assert engine.order_legs(cfg, s, [x for x in legs if x not in good], today)[0].key != first.key
     print("OK 안 되는 노선: 줄을 막지 않음 · '편 없음'은 답으로 · 운휴는 한 건만 확인")
+
+
+def test_roundtrip_share_and_naver_hint():
+    """왕복 확인이 굶지 않는다 · 싼 순위부터 묻는다 · 네이버 참고값 (v2.79)."""
+    from app import notify as N
+    import main as M
+    cfg, today = load(), dt.date.today()
+    # 한 몫(240건) 안에 왕복이 80건 넘게 들어간다, 앞 6건은 편도
+    mixed = engine.mix_jobs([f"L{i}" for i in range(900)], [f"R{i}" for i in range(300)])
+    assert all(x[0] == "L" for x in mixed[:6]) and len(set(mixed)) == 1200
+    assert 80 <= sum(x[0] == "R" for x in mixed[:240]) <= 95
+    assert engine.mix_jobs([], ["R1"]) == ["R1"] and engine.mix_jobs(["L1"], []) == ["L1"]
+
+    rt = next(x for x in cfg.routes if x.key == "ICN-KIX")
+    rt2 = next(x for x in cfg.routes if x.key == "ICN-FUK")
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    first = dt.date(2027, 2, 3)          # 수요일
+
+    def mk(r, i, price, skew=1.0):
+        o = {"price": int(price / (1 + skew)), "dep_time": "09:00", "arr_time": "11:00", "airline": "Jeju Air", "checked_at": now}
+        b = {**o, "price": price - o["price"], "dep_time": "18:00", "arr_time": "20:00"}
+        return engine.Combo(route=r, dep=first + dt.timedelta(days=i), nights=3, price=price, out_leg=o,
+                            ret_leg=b, city=engine._seoul_group(cfg, r))
+    cs = ([mk(rt, i, 400_000 + i * 10_000) for i in range(20)]
+          + [mk(rt2, i, 900_000 + i * 10_000) for i in range(20)] + [mk(rt2, 21, 2_500_000, 9.0)])
+    q = engine.verify_targets(cfg, cs)
+    assert {c.price for c in q[:2]} == {400_000, 900_000}, [c.price for c in q[:4]]   # 도시마다 1등부터
+    assert q[4].price == 2_500_000                                                     # 다섯 번째는 왜곡 큰 것
+    # 못 읽은 왕복은 다음에 맨 앞을 막지 않는다
+    st = State.__new__(State)
+    st.legs, st.meta, st.naver_legs, st.rt_prices, st.naver_rt = {}, {}, {}, {}, {}
+    M._rt_failed(st, q[0].key)
+    q2 = M.rt_targets(cfg, st, cs)
+    assert q2[0].key != q[0].key and q2[-1].key == q[0].key and len(q2) == len(q)
+    # 기한 지난 왕복값이 제일 쌌던 것은 편도합이 비싸도 먼저 다시 본다
+    old = cs[15]
+    st.rt_prices[old.key] = {"price": 300_000, "at": "2026-12-01T00:00:00+00:00"}
+    assert old in M.rt_targets(cfg, st, cs)[:2]
+    st.rt_prices.clear()
+    old.rt_last = None
+    # 네이버로 대볼 것: 도시×월마다 두 개, 이틀 안에 본 것은 뺀다
+    jobs = engine.naver_check_jobs(cfg, st, cs, today)
+    assert len(jobs) == 4 and {j[0].key for j in jobs[:2]} == {"ICN-KIX", "ICN-FUK"}
+    from app.naver_intl import key_of
+    k = key_of(*[jobs[0][0].key, jobs[0][1], jobs[0][2]])
+    st.naver_rt[k] = {"tried_at": now, "at": now, "price": 300_000, "card_cond": True, "airline": "x",
+                      "out_dep": "09:00", "out_arr": "11:00", "ret_dep": "18:00", "ret_arr": "20:00"}
+    assert len(engine.naver_check_jobs(cfg, st, cs, today)) == 3
+    # 표시: 싸면 밑줄 하나, 순위·가격은 구글 그대로
+    c = next(x for x in cs if x.key == k)
+    plain = "\n".join(N.entry_lines(cfg, c))
+    assert "↳" not in plain
+    engine.merge_naver_rt(cfg, st, cs, today)
+    txt = "\n".join(N.entry_lines(cfg, c))
+    assert "↳" in txt and "네이버 150,000" in txt and "카드조건" in txt and c.pay != 300_000, txt
+    c.naver = {**c.naver, "price": int(c.pay * 0.99)}
+    assert "↳" not in "\n".join(N.entry_lines(cfg, c))
+    print("OK 왕복 몫 보장 · 싼 순위부터 · 못 읽은 왕복은 뒤로 · 네이버 참고값")
+
+
+def test_top_refresh_and_age():
+    """고정판 상위 것을 매 실행 먼저 다시 본다 · 오래된 값엔 시각 표시 · 잦은 예약은 쉰다 (v2.80)."""
+    from app import notify as N
+    import main as M
+    cfg, today = load(), dt.date.today()
+    now = dt.datetime.now(dt.timezone.utc)
+    ago = lambda h: (now - dt.timedelta(hours=h)).isoformat(timespec="seconds")
+    legs = engine.all_legs(cfg, today)
+    rt = next(x for x in cfg.routes if x.key == "ICN-KIX")
+    days = [x.date for x in legs if x.route.key == rt.key and x.direction == "out"
+            and x.date.month == 2 and (x.date + dt.timedelta(days=3)).month == 2][:5]
+
+    def mk(d, price, h, **kw):
+        o = {"price": price // 2, "dep_time": "09:00", "arr_time": "11:00", "airline": "Jeju Air", "checked_at": ago(h)}
+        return engine.Combo(route=rt, dep=d, nights=3, price=price, out_leg=o,
+                            ret_leg={**o, "dep_time": "18:00", "arr_time": "20:00"},
+                            city=engine._seoul_group(cfg, rt), **kw)
+    cs = [mk(days[0], 400_000, 30), mk(days[1], 600_000, 30, rt_price=420_000, rt_at=ago(20)),
+          mk(days[2], 440_000, 1), mk(days[3], 460_000, 50)]
+    fl, fr = engine.top_refresh(cfg, cs, legs)
+    assert [x.key for x in fl] == [f"ICN-KIX|out|{days[0]}", f"ICN-KIX|ret|{days[0] + dt.timedelta(days=3)}"]
+    assert fr == [cs[1]]                    # 왕복이 싼 것은 왕복으로, 방금 본 3등과 4등은 안 본다
+    assert sum(map(len, engine.top_refresh(cfg, cs, legs, cap=1))) <= 2
+    age = lambda c: "\n".join(N.entry_lines(cfg, c))
+    assert "30시간 전" in age(cs[0]) and "20시간 전" in age(cs[1]) and "2일 전" in age(cs[3])
+    assert "전" not in age(cs[2]).replace("오전", "")
+    # 둘째 몫은 왕복 위주
+    m = engine.mix_jobs(["L"] * 70, ["R"] * 70, head=0, n_leg=2, n_rt=5)[:70]
+    assert m.count("R") == 50
+    # 예약 간격
+    meta = {"last_end": ago(1)}
+    assert M.too_soon(meta, "schedule") and not M.too_soon(meta, "workflow_dispatch")
+    assert not M.too_soon({"last_end": ago(2)}, "schedule") and not M.too_soon({}, "schedule")
+    print("OK 상위 먼저 갱신 · 값 나이 표시 · 둘째 몫 왕복 위주 · 예약 간격")
 
 
 def test_no_false_failure_alert():

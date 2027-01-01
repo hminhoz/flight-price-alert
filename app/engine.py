@@ -129,6 +129,8 @@ class Combo:
     ret_route: Route | None = None   # 오는 편 노선. None이면 route와 동일(왕복)
     city: str = ""                   # 기준가 단위용 도시 키 (build_combos가 채운다)
     rt_price: int | None = None      # 왕복 실가 (확인된 조합만)
+    rt_last: int | None = None       # 기한이 지났더라도 마지막으로 본 왕복값 (v2.79)
+    naver: dict | None = None        # 네이버 왕복 참고값 (v2.79). 순위·알림에는 쓰지 않는다
     rt_at: str = ""                  # 그 값을 언제 확인했는지 (오래된 것부터 갱신)
 
     @property
@@ -140,6 +142,18 @@ class Combo:
         **왕복이 싼 조합은 순위에서 밀려 후보에도 못 오른다** (v2.09).
         """
         return min(self.price, self.rt_price) if self.rt_price else self.price
+
+    @property
+    def seen_at(self) -> str:
+        """지금 보여 주는 값(pay)을 확인한 시각. 편도 두 장이면 더 오래된 쪽 (v2.80)."""
+        if self.rt_price and self.rt_price < self.price:
+            return self.rt_at or ""
+        return min(x.get("checked_at") or x.get("at") or "" for x in (self.out_leg, self.ret_leg))
+
+    @property
+    def last_pay(self) -> int:
+        """마지막으로 알던 왕복값(기한 지난 것 포함)까지 친 값. 확인 순서에만 쓴다 (v2.79)."""
+        return min(self.pay, self.rt_last) if self.rt_last else self.pay
 
     @property
     def back(self) -> Route:
@@ -331,6 +345,8 @@ def merge_naver_rt(cfg: Settings, state: State, combos: list[Combo],
                 or is_excluded_departure(cfg, dep)
                 or dep + dt.timedelta(days=nights) > cfg.period_end):
             continue
+        if k in by_key and v.get("at", "") >= (now - dt.timedelta(days=3)).isoformat():
+            by_key[k].naver = v      # 참고로만 붙인다: 더 싸면 화면에 '네이버 …(카드조건)' (v2.79)
         if k in by_key:          # 국제선은 구글 우선 (사용자 결정). 네이버는 빈 곳만 채운다 (v2.72)
             continue
         base = {"airline": v.get("airline", ""), "carrier": "", "source": "naver",
@@ -417,7 +433,7 @@ def verify_pool(cfg: Settings, combos: list[Combo]) -> list[Combo]:
     for c in pool:
         by_city[c.unit].append(c)
     for items in by_city.values():
-        for c in sorted(items, key=lambda x: x.price)[: cfg.verify_per_city]:
+        for c in sorted(items, key=lambda x: x.last_pay)[: cfg.verify_per_city]:
             picked[id(c)] = c
 
     # **이미 아는 값은 다시 묻지 않는다.**
@@ -449,10 +465,105 @@ def verify_targets(cfg: Settings, combos: list[Combo]) -> list[Combo]:
            - dt.timedelta(days=cfg.rt_freshness_days)).isoformat()
     todo = [c for c in verify_pool(cfg, combos)
             if not (c.rt_price and (c.rt_at or "") >= cut)]
-    # 줄 세우기는 예전 그대로 — **모르는 것 먼저, 아는 것끼리는 오래된 것부터,**
-    # 같으면 왜곡이 큰 것부터. 바뀐 건 '신선한 것을 아예 빼는' 것뿐이다.
-    return sorted(todo, key=lambda c: (c.rt_price is not None, c.rt_at,
-                                       -ratio(c)))[: cfg.verify_max_queries]
+    # 줄 세우기 (v2.79): **도시×월마다 싼 순위대로 돌아가며**, 다섯 번째마다 배율 큰 것 하나.
+    # 전엔 배율(오는편/가는편) 큰 순이었다. 확인된 왕복값 628건으로 되짚어 보니 60건 물어 찾은
+    # 도시×월 최저가가 배율 순 2/29, 순위 순 24/29였다. 배율 몫은 나고야 8/8 같은 왜곡을 위해 남긴다.
+    # 순위는 **기한이 지난 왕복값까지** 쳐서 매긴다(last_pay). 왕복이 싸서 1등이던 것이 이틀 뒤
+    # 편도 합산으로 돌아가 순위에서 밀리면 다시 확인받지도 못하기 때문이다.
+    units: dict[str, list[Combo]] = {}
+    for c in verify_pool(cfg, combos):
+        units.setdefault(c.unit, []).append(c)
+    rank: dict[int, tuple] = {}
+    for cs in units.values():
+        cs.sort(key=lambda c: (c.last_pay, c.key))
+        for k, c in enumerate(cs):
+            rank[id(c)] = (k, c.last_pay / max(cs[0].last_pay, 1), c.key)
+    main = sorted(todo, key=lambda c: (c.rt_price is not None, c.rt_at if c.rt_price else "", rank[id(c)]))
+    skew = sorted((c for c in todo if c.rt_price is None and ratio(c) >= cfg.verify_skew_ratio),
+                  key=lambda c: (-ratio(c), c.key))
+    out: list[Combo] = []
+    used: set[int] = set()
+    a, b = iter(main), iter(skew)
+    while len(out) < min(len(todo), cfg.verify_max_queries):
+        it = b if len(out) % 5 == 4 else a
+        c = next((x for x in it if id(x) not in used), None)
+        if c is None:
+            c = next((x for x in a if id(x) not in used), None)
+            if c is None:
+                break
+        used.add(id(c))
+        out.append(c)
+    return out
+
+
+def top_refresh(cfg: Settings, combos: list[Combo], legs: list[Leg], per_unit: int = 3,
+                fresh_hours: float = 3, cap: int = 130) -> tuple[list[Leg], list[Combo]]:
+    """**보이는 것부터 다시 본다** (v2.80). 도시×월 상위 몇 개의 값을 이루는 (편도 다리, 왕복).
+
+    12/24~1/1 편도 1,723쌍: 하루 안에 다시 봐도 절반이 5% 넘게 달라져 있었다(되돌아온 것은 12%
+    → 읽기 흔들림이 아니라 진짜 변동). 전체를 고르게 도는 방식으로는 고정판 값이 중앙 28시간
+    묵는다. 상위 것은 160쪽쯤이면 다 볼 수 있으니 매 실행 여기부터 쓴다. 오래되어 싸 보이는
+    값도 상위로 올라온 순간 확인되므로 저절로 걸러진다.
+    """
+    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=fresh_hours)).isoformat()
+    by_key = {x.key: x for x in legs}
+    units: dict[str, list[Combo]] = {}
+    for c in combos:
+        if not c.route.domestic:
+            units.setdefault(c.unit, []).append(c)
+    for cs in units.values():
+        cs.sort(key=lambda c: (c.pay, c.key))
+    out_l, out_r, used = [], [], set()
+    for k in range(per_unit):
+        for cs in units.values():
+            if k >= len(cs) or len(out_l) + len(out_r) >= cap:
+                continue
+            c = cs[k]
+            if c.seen_at >= cut:
+                continue
+            if c.rt_price and c.rt_price < c.price:
+                if c.key not in used:
+                    used.add(c.key)
+                    out_r.append(c)
+                continue
+            for lk, lg in ((f"{c.route.key}|out|{c.dep.isoformat()}", c.out_leg),
+                           (f"{c.back.key}|ret|{c.ret.isoformat()}", c.ret_leg)):
+                if lk in by_key and lk not in used and (lg.get("checked_at") or "") < cut:
+                    used.add(lk)
+                    out_l.append(by_key[lk])
+    return out_l, out_r
+
+
+def mix_jobs(legs: list, rts: list, head: int = 6, n_leg: int = 5, n_rt: int = 3) -> list:
+    """편도 5 : 왕복 3으로 섞는다 (v2.79). 맨 앞은 구글이 되는지 재는 편도 몇 건.
+
+    구글은 한 번 열리면 약 240건 답하고 닫힌다(12/31~1/1 다섯 실행 239~251). 전엔 편도가 이
+    몫을 다 써서 왕복 확인이 세 실행 내리 0건이었다. 편도는 한 바퀴가 1.5일이라 나눠도 남는다.
+    """
+    out, a, b = list(legs[:head]), iter(legs[head:]), iter(rts)
+    while True:
+        chunk = [x for _, x in zip(range(n_leg), a)] + [x for _, x in zip(range(n_rt), b)]
+        if not chunk:
+            return out
+        out += chunk
+
+
+def naver_check_jobs(cfg: Settings, state, combos: list[Combo], today: dt.date,
+                     per_unit: int = 2) -> list[tuple]:
+    """네이버로 값을 대볼 것: 도시×월 최저 몇 개 중 이틀 안에 안 본 것 (v2.79)."""
+    from .naver_intl import key_of
+    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=2)).isoformat()
+    units: dict[str, list[Combo]] = {}
+    for c in combos:
+        if not (c.is_cross or c.route.domestic or c.route.key in (cfg.known_empty or [])):
+            units.setdefault(c.unit, []).append(c)
+    out = []
+    for cs in units.values():
+        for k, c in enumerate(sorted(cs, key=lambda c: (c.pay, c.key))[:per_unit]):
+            at = (state.naver_rt.get(key_of(c.route.key, c.dep, c.nights)) or {}).get("tried_at", "")
+            if at < cut:
+                out.append((k, at, c.key, (c.route, c.dep, c.nights)))
+    return [x[-1] for x in sorted(out, key=lambda x: x[:3])]
 
 
 def empty_slots(cfg: Settings, state, today: dt.date) -> list[dict]:

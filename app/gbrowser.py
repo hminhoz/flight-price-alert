@@ -54,6 +54,7 @@ METHODS = (("chrome", "chrome"), ("chromium", "chromium"))
 
 
 NONE = "편 없음"
+CLOSED = "닫힘"
 
 
 class CheckPage(RuntimeError):
@@ -79,6 +80,10 @@ class Stats:
     asked: int = 0
     ok: int = 0
     none: int = 0
+    leg_asked: int = 0            # 그중 편도 다리 (나머지는 왕복 확인)
+    leg_ok: int = 0
+    rt_asked: int = 0
+    rt_ok: int = 0
     pages: int = 0
     why: Counter = field(default_factory=Counter)
     src: Counter = field(default_factory=Counter)
@@ -281,7 +286,7 @@ async def _open(pw, channel: str, headless: bool):
 
 
 async def _run(jobs: list[Job], on_items: Callable, budget_sec: float, tabs: int,
-               prefer: str, st: Stats, on_fail: Callable | None = None, setup=None, headless: bool = False,
+               prefer: str, st: Stats, on_fail: Callable | None = None, stop_on_close: int = 0, setup=None, headless: bool = False,
                methods=METHODS) -> None:
     from playwright.async_api import async_playwright
     t0 = time.monotonic()
@@ -313,6 +318,10 @@ async def _run(jobs: list[Job], on_items: Callable, budget_sec: float, tabs: int
         elif gate["open"] and len(gate["last"]) == CLOSE_LAST and sum(gate["last"]) < CLOSE_MIN:
             gate["open"], gate["row"] = False, 0
             mark()
+            # 이번 몫(약 240건)을 다 썼다. 닫힌 문을 계속 두드리면 사람 확인 화면이 뜬다
+            # (12/31~1/1 다섯 번 중 두 번) → 물러나고, 쉬었다가 다음 단계에서 다시 온다 (v2.79)
+            if stop_on_close and st.ok >= stop_on_close:
+                st.stopped = CLOSED
 
     async def one(page, name: str) -> bool | None:
         job = take()

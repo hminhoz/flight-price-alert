@@ -81,6 +81,7 @@ class Settings:
     google_browser: bool = True    # 요청 방식이 막히면 크롬으로 연다 (v2.72)
     google_tabs: int = 2
     google_browser_max_min: int = 36
+    naver_card_note: bool = True   # 도시×월 최저 것에 네이버 값을 참고로 (v2.79)
     naver_intl_max_min: int = 10   # 구글이 거의 안 될 때만, 최대 이만큼
     naver_intl: bool = True        # 국제선을 네이버 왕복으로 수집 (v2.71)
     naver_rt_fresh_days: int = 5   # 그 값을 며칠까지 믿을지
@@ -254,6 +255,7 @@ def load(path: Path | None = None) -> Settings:
         google_browser=bool(s.get("google_browser", True)),
         google_browser_max_min=max(5, int(s.get("google_browser_max_min", 36))),
         google_tabs=min(4, max(1, int(s.get("google_tabs", 2)))),
+        naver_card_note=bool(s.get("naver_card_note", True)),
         naver_intl_max_min=max(3, int(s.get("naver_intl_max_min", 10))),
         naver_intl=bool(s.get("naver_intl", True)),
         naver_rt_fresh_days=max(1, int(s.get("naver_rt_fresh_days", 5))),
